@@ -1,5 +1,127 @@
 [
   {
+    "slug": "seven-input-family",
+    "title": "Adding one term cuts a Boolean circuit from 11 gates to 8",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A seven-input Boolean function B needs 11 gates. B OR (x₃ AND x₆) needs only eight, while B OR (x₂ AND x₄ AND x₅) needs twelve. Locally checked Lean proofs establish the exact minimum for all 16 ways to include four optional terms.",
+    "detail": "In the eight-gate construction, two branches share x₄ AND x₅. The matching lower bound rules out seven gates even when wires can be reused. The full family also covers input permutations and Boolean duals. The two 11-gate endpoint submissions received upstream checker credit and closed without a merge. Inputs are numbered from zero.",
+    "links": [
+      [
+        "See the circuit and all 16 gate counts",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/seven-input-family/README.md"
+      ],
+      [
+        "Read the exact-minimum theorem",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/seven-input-family/CompleteProfile.lean"
+      ],
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/seven-input-family.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/seven-input-family.md"
+      ],
+      [
+        "Mask 0 checker receipt",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121145#issuecomment-7362891806"
+      ],
+      [
+        "Mask 15 checker receipt",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120215#issuecomment-7362753513"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/seven-input-family.zip",
+      "solves/circuits/highlights/seven-input-family/README.md",
+      "solves/circuits/highlights/seven-input-family/CompleteProfile.lean",
+      "solves/circuits/highlights/seven-input-family/ElevenGateFamily.lean"
+    ],
+    "discovery": true,
+    "featured": true,
+    "teaser": "Across 16 related seven-input functions, adding one term lowers the exact minimum to eight gates. A different term raises it to twelve."
+  },
+  {
+    "slug": "lucas-collatz",
+    "title": "Lucas–Collatz orbits through five billion",
+    "topic": "Number theory",
+    "kind": "Finite computation and Lean certificate",
+    "status": "Locally reproduced",
+    "date": "2026-12-06",
+    "authors": [
+      "Sunidhi Ashtekar"
+    ],
+    "summary": "A scan covered all one billion positive multiples of five through 5,000,000,000. Each reached the cycle containing 5 or the cycle containing 70 under the Lucas–Collatz map. A separate Lean certificate traces one starting value through a long excursion.",
+    "detail": "The scan used the scaled integer map, with 2,131 deferred starting values replayed using arbitrary-precision arithmetic. The certificate checks the original Lucas-digit rule directly. It follows 13,838,815 for 154 steps to 2,034,704,335,577,806,130, then 684 more steps to 70. The conjecture for arbitrarily large starts remains open.",
+    "links": [
+      [
+        "Replay the scan and certificate",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/lucas-collatz/REPLAY.md"
+      ],
+      [
+        "Read the Lean certificate",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/lucas-collatz/Excursion.lean"
+      ],
+      [
+        "OEIS A399308",
+        "https://oeis.org/A399308"
+      ],
+      [
+        "Integer reduction by Oceanswave",
+        "https://github.com/lefttosolve2/open-math-agents/blob/f1075cf690f96270a51e1579a7e0558a91ad537f/reductions/oeis-a399308.R1.lean"
+      ]
+    ],
+    "artifacts": [
+      "solves/lucas-collatz/Excursion.lean",
+      "solves/lucas-collatz/REPLAY.md",
+      "solves/lucas-collatz/replay_deferred.py",
+      "solves/lucas-collatz/scan-output.txt",
+      "solves/lucas-collatz/search.cpp"
+    ],
+    "discovery": true,
+    "featured": true,
+    "teaser": "A reproducible scan follows a billion starting values to two known cycles. A Lean proof traces one 838-step orbit."
+  },
+  {
+    "slug": "inversion-gap-count",
+    "title": "Counting paths in an inversion-sequence gap tree",
+    "topic": "Combinatorics",
+    "kind": "Lean theorem and finite enumeration",
+    "status": "Locally reproduced",
+    "date": "2026-12-06",
+    "authors": [
+      "Sunidhi Ashtekar"
+    ],
+    "summary": "An abstract tree that arises in the study of pattern-avoiding inversion sequences has exactly binomial(2k, k) choice paths of length k. Its first five path counts are 1, 2, 6, 20 and 70. Lean verifies the formula for every nonnegative k.",
+    "detail": "A separate enumeration checks the original pattern sets of Callan, Jelínek and Mansour through length 14. At that length the two Class 110 sets each give 10,400,600 sequences. Proving that the tree counts the original sequences at every length remains open in this work.",
+    "links": [
+      [
+        "Read the theorem and replay",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/inversion-gap-count/REPLAY.md"
+      ],
+      [
+        "Inspect the Lean source",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/inversion-gap-count/Class110GapFormula.lean"
+      ],
+      [
+        "Original conjecture",
+        "https://doi.org/10.37236/11603"
+      ]
+    ],
+    "artifacts": [
+      "solves/inversion-gap-count/Class110Counting.lean",
+      "solves/inversion-gap-count/Class110FormalRecurrence.lean",
+      "solves/inversion-gap-count/Class110GapFormula.lean",
+      "solves/inversion-gap-count/Class110Kernel.lean",
+      "solves/inversion-gap-count/REPLAY.md",
+      "solves/inversion-gap-count/check.py"
+    ],
+    "discovery": true
+  },
+  {
     "slug": "delacorte-grid-certificate",
     "title": "An 11 × 11 Delacorte grid certificate",
     "topic": "Combinatorics",
@@ -32,8 +154,40 @@
       "solves/delacorte-grid-certificate/verify_grid.py"
     ],
     "discovery": true,
-    "featured": true,
     "teaser": "A formal check of a contest grid gives an upper bound of 429,647."
+  },
+  {
+    "slug": "monotone-construction-benchmark",
+    "title": "Factoring finds seven more minimum-size circuits",
+    "topic": "Circuit complexity",
+    "kind": "Construction benchmark",
+    "status": "Independently replayed",
+    "date": "2026-12-02",
+    "summary": "On 75 previously solved six-input monotone functions, the baseline search matched 13 published gate counts. Factoring the function or its Boolean dual raised that to 20. All 20 circuits were checked on every one of their 64 inputs.",
+    "detail": "This is a retrospective construction test against published exact minima. The 55 misses give no lower bounds. The replay includes the sample selection rule, gate programs and links to the upstream proofs.",
+    "links": [
+      [
+        "Reproduce the benchmark",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/monotone-construction-benchmark/README.md"
+      ],
+      [
+        "Inspect the circuits",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/monotone-construction-benchmark/results.json"
+      ],
+      [
+        "Upstream proof revision",
+        "https://github.com/open-goat/pequalnp-proofs/tree/188887411f8e7ef41e37cab73ab32f1052228a52/lean/PEqualNP/Outside"
+      ]
+    ],
+    "artifacts": [
+      "solves/monotone-construction-benchmark/README.md",
+      "solves/monotone-construction-benchmark/cases.json",
+      "solves/monotone-construction-benchmark/construct.py",
+      "solves/monotone-construction-benchmark/replay.py",
+      "solves/monotone-construction-benchmark/results.json",
+      "solves/monotone-construction-benchmark/simplify.cpp"
+    ],
+    "discovery": true
   },
   {
     "slug": "three-signed-families",
@@ -63,7 +217,6 @@
       "solves/circuits/highlights/three-signed-families/ThreeSignedFamilies.lean"
     ],
     "discovery": true,
-    "featured": true,
     "teaser": "Six labeled functions need ten gates apiece. The other 46 each need eleven."
   },
   {
@@ -832,8 +985,8 @@
     "kind": "Lean submission",
     "status": "Merged",
     "date": "2026-12-01",
-    "summary": "The specified relation on 5 Boolean coordinates differs from its affine hull modulo 4.",
-    "detail": "L-lib-4642 · Affine hulls. The upstream project merged this proof.",
+    "summary": "For one relation on five Boolean coordinates, taking its affine hull modulo four adds a Boolean point. The Lean proof gives the extra point and the coefficients that produce it.",
+    "detail": "Encode each five-bit vector as an integer. The relation excludes 1, 3, 28 and 30. The permitted vectors 0, 4 and 5 with coefficients 1, 3 and 1 sum coordinate by coordinate to the excluded vector 1 modulo four. The coefficients also sum to one modulo four.",
     "links": [
       [
         "Pull request #128262",
@@ -847,7 +1000,8 @@
     "project": "small-circuits",
     "artifacts": [
       "evidence/small-circuits/upstream/128262/L_lib_4642.lean"
-    ]
+    ],
+    "discovery": true
   },
   {
     "slug": "open-goat-140258",
@@ -2102,37 +2256,6 @@
     ]
   },
   {
-    "slug": "seven-input-family",
-    "title": "Exact gate counts across a seven-input Boolean family",
-    "topic": "Circuit complexity",
-    "kind": "Lean proof collection",
-    "status": "Locally checked",
-    "date": "2026-12-02",
-    "summary": "A 16-member family between two 11-gate endpoints has exact physical gate counts, including every input permutation and Boolean dual. The proof also shows how each valid fresh-input split increases the optimum by one.",
-    "detail": "The collection contains 118 Lean source files. The bundle index identifies individual files and their checksums.",
-    "links": [
-      [
-        "Proof bundle",
-        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/seven-input-family.zip"
-      ],
-      [
-        "Collection contents",
-        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/seven-input-family.md"
-      ],
-      [
-        "Related upstream source",
-        "https://github.com/open-goat/pequalnp-proofs/pull/120215"
-      ],
-      [
-        "Related upstream record",
-        "https://github.com/open-goat/pequalnp-proofs/pull/121145"
-      ]
-    ],
-    "artifacts": [
-      "solves/circuits/seven-input-family.zip"
-    ]
-  },
-  {
     "slug": "whole-table-search",
     "title": "Exact minima for L-meta-127608 and L-meta-127864",
     "topic": "Circuit complexity",
@@ -3341,8 +3464,8 @@
     "kind": "Lean submission",
     "status": "Merged",
     "date": "2026-12-03",
-    "summary": "Every fan-in-two circuit computing the specified six-input truth table requires at least two NOT gates.",
-    "detail": "L-meta-131287 · Negation lower bounds. The upstream project merged this proof.",
+    "summary": "On four successively larger sets of active inputs, this six-input function alternates 1, 0, 1, 0. AND and OR preserve input order, and one NOT gate cannot account for both drops. Any circuit for this table therefore needs at least two NOT gates.",
+    "detail": "The Lean proof checks the increasing input masks 2, 34, 38 and 55. A second merged proof uses masks 4, 5, 7 and 55 for a different table. Each theorem establishes a lower bound on the number of NOT gates.",
     "links": [
       [
         "Pull request #146921",
@@ -3351,12 +3474,18 @@
       [
         "Pinned Lean source",
         "https://github.com/open-goat/pequalnp-proofs/blob/f23c7e408e8fb4cf078c5a89d19f7102ec164127/lean/PEqualNP/Outside/L_meta_131287.lean"
+      ],
+      [
+        "Companion merged proof #146893",
+        "https://github.com/open-goat/pequalnp-proofs/pull/146893"
       ]
     ],
     "project": "small-circuits",
     "artifacts": [
       "evidence/small-circuits/upstream/146921/L_meta_131287.lean"
-    ]
+    ],
+    "discovery": true,
+    "shortTitle": "Why one NOT gate cannot suffice"
   },
   {
     "slug": "open-goat-146893",

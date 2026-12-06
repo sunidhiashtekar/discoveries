@@ -2,6 +2,8 @@
 
 Public submissions by Sunidhi Ashtekar. Each entry links to its upstream decision and evidence.
 
+[What the 37 merged proofs establish](results.md) · December 6, 2026
+
 - [Two NOT gates are necessary for L-meta-131287](https://github.com/open-goat/pequalnp-proofs/pull/146921) · Merged · [Evidence](../../catalog/records/open-goat-146921.md)
 - [Two NOT gates are necessary for L-meta-131304](https://github.com/open-goat/pequalnp-proofs/pull/146893) · Merged · [Evidence](../../catalog/records/open-goat-146893.md)
 - [An exact 11-gate minimum for L-meta-130539](https://github.com/open-goat/pequalnp-proofs/pull/146154) · Merged · [Evidence](../../catalog/records/open-goat-146154.md)

@@ -47,6 +47,8 @@ def outputs():
     for group in sorted({r["project"] for r in submissions}):
         entries = [r for r in submissions if r["project"] == group]
         lines = ["# " + entries[0]["projectName"], "", "Public submissions by Sunidhi Ashtekar. Each entry links to its upstream decision and evidence.", ""]
+        if group == "small-circuits":
+            lines.extend(["[What the 37 merged proofs establish](results.md) · December 6, 2026", ""])
         for r in entries:
             lines.append("- " + markdown_link(r["title"], r["url"]) + " · " + r["status"] + " · " + markdown_link("Evidence", "../../catalog/records/" + r["slug"] + ".md"))
         out[f"community/{group}/README.md"] = "\n".join(lines) + "\n"

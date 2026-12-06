@@ -2,9 +2,9 @@
 
 Lean submission · Merged
 
-The specified relation on 5 Boolean coordinates differs from its affine hull modulo 4.
+For one relation on five Boolean coordinates, taking its affine hull modulo four adds a Boolean point. The Lean proof gives the extra point and the coefficients that produce it.
 
-L-lib-4642 · Affine hulls. The upstream project merged this proof.
+Encode each five-bit vector as an integer. The relation excludes 1, 3, 28 and 30. The permitted vectors 0, 4 and 5 with coefficients 1, 3 and 1 sum coordinate by coordinate to the excluded vector 1 modulo four. The coefficients also sum to one modulo four.
 
 ## Evidence
 

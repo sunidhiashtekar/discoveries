@@ -8,19 +8,23 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 | Result | What the evidence establishes |
 | --- | --- |
+| [Adding one term cuts a circuit from 11 gates to 8](solves/circuits/highlights/seven-input-family/README.md) | A locally checked proof gives exact gate counts for 16 related functions. The eight-gate circuit reuses an intermediate result in both output branches. |
 | [Gate counts for 52 signed six-input functions](catalog/records/three-signed-families.md) | Explicit circuits and matching lower bounds give an exact minimum of ten gates for six labeled functions and eleven for the other 46. The record links to the local Lean proof collection. |
+| [Lucas–Collatz orbits through five billion](solves/lucas-collatz/REPLAY.md) | The search checked one billion starting values. A separate Lean certificate traces one orbit for 838 steps. |
 | [An 11 × 11 Delacorte grid](solves/delacorte-grid-certificate/REPLAY.md) | A Lean certificate verifies the cost of a layout from Al Zimmermann’s contest archive. An independent Python calculation gives the same 429,647. The conjectured minimum of 429,467 remains open. |
 | [Recognizing cyclists’ hand signals](catalog/records/vulnerable-road-users-hand-signals.md) | In our published evaluation, the pose-based system recognized six gestures with 92% accuracy at ten frames per second. The paper record names the coauthors and links to the original IEEE publication. |
 
 ## What is in the archive?
 
-As of December 6, 2026, the catalog contains 131 records. The entries count papers, submissions, and locally verified collections. A theorem can appear in a collection and in a later submission.
+As of December 6, 2026, the catalog contains 134 records. The entries count papers, submissions, and locally verified collections. A theorem can appear in a collection and in a later submission.
 
 | Collection | Contents |
 | --- | --- |
-| [Small Circuits](community/small-circuits/README.md) | 75 public submissions. Upstream merged 37. The checker accepted 31 more whose pull requests closed without merging. Six stopped at intake and one unit retired before checking. Individual records link to the upstream decisions. |
+| [Small Circuits](community/small-circuits/README.md) | 75 public submissions. Upstream [merged 37 proofs](community/small-circuits/results.md), including 19 exact minima. The checker accepted 31 more whose pull requests closed without merging. Six stopped at intake and one unit retired before checking. Individual records link to the upstream decisions. |
 | [Local proof and certificate collections](solves/circuits/README.md) | 46 collections with source, checksums, and a declaration index. Bounds, exact minima, and unresolved cases are described individually. |
+| [Circuit construction benchmark](solves/monotone-construction-benchmark/README.md) | On 75 reference functions, factoring increased the number of matching constructions from 13 to 20. All gate programs and the search are available for replay. |
 | [Left to Solve](community/left-to-solve/README.md) | Two merged Lean reductions and two literature reviews. One review was recorded as settled elsewhere. The other awaits independent confirmation. |
+| [Gap-tree path counts](solves/inversion-gap-count/REPLAY.md) | A Lean theorem counts paths of every length in an abstract tree. A separate computation enumerates the original pattern-avoiding sequences through length 14. |
 | [Delacorte certificate](catalog/records/delacorte-grid-certificate.md) | A separate, locally checked certificate for a particular grid. |
 | [Biodivine](community/biodivine/README.md) | An independently replayed consistency audit of Boolean model 097. The pull request remains open. |
 | [Published papers](data/papers.json) | Four coauthored IEEE conference papers, with author lists, evaluation details, and DOI links. |

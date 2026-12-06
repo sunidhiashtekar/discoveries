@@ -2,14 +2,10 @@
 
 Results and research contributions grouped by subject. Each record links to the source of its claim.
 
-## Combinatorics
-
-- [An 11 × 11 Delacorte grid certificate](records/delacorte-grid-certificate.md) · Locally checked certificate
-- [Limits of area and fooling-set bounds for a rectangle cover](records/plane-cover-limits.md) · Locally checked
-- [Nine six-bit subcube-cover certificates](records/checked-subcubes.md) · Locally checked
-
 ## Circuit complexity
 
+- [Adding one term cuts a Boolean circuit from 11 gates to 8](records/seven-input-family.md) · Locally checked
+- [Factoring finds seven more minimum-size circuits](records/monotone-construction-benchmark.md) · Independently replayed
 - [Gate counts for 52 signed six-input functions](records/three-signed-families.md) · Locally checked
 - [A 20-gate circuit for the Petersen edge predicate](records/petersen-front.md) · Locally checked
 - [An exact 11-gate minimum for L-meta-130539](records/open-goat-146154.md) · Merged
@@ -72,7 +68,6 @@ Results and research contributions grouped by subject. Each record links to the 
 - [Eliminating inversions for L-meta-115305](records/open-goat-120547.md) · Merged
 - [Eliminating inversions for L-meta-115320](records/open-goat-120323.md) · Accepted without merge
 - [Eliminating inversions for L-meta-115497](records/open-goat-120636.md) · Merged
-- [Exact gate counts across a seven-input Boolean family](records/seven-input-family.md) · Locally checked
 - [Exact minima for L-meta-127608 and L-meta-127864](records/whole-table-search.md) · Locally checked
 - [Five exact six-input circuit sizes](records/batch1918-exact.md) · Locally checked
 - [Four six-input circuit constructions](records/additional-six-input-constructions.md) · Locally checked
@@ -125,6 +120,19 @@ Results and research contributions grouped by subject. Each record links to the 
 - [Eliminating inversions for L-meta-115389](records/open-goat-120440.md) · Intake declined
 - [Eliminating inversions for L-meta-115430](records/open-goat-120037.md) · Intake declined
 
+## Number theory
+
+- [Lucas–Collatz orbits through five billion](records/lucas-collatz.md) · Locally reproduced
+- [Prime shifts and repeated large prime factors](records/prime-shifts.md) · Merged reduction
+- [Why two OEIS sequences agree at squarefree indices](records/squarefree-sequence-identity.md) · Recorded as settled elsewhere
+
+## Combinatorics
+
+- [Counting paths in an inversion-sequence gap tree](records/inversion-gap-count.md) · Locally reproduced
+- [An 11 × 11 Delacorte grid certificate](records/delacorte-grid-certificate.md) · Locally checked certificate
+- [Limits of area and fooling-set bounds for a rectangle cover](records/plane-cover-limits.md) · Locally checked
+- [Nine six-bit subcube-cover certificates](records/checked-subcubes.md) · Locally checked
+
 ## Computer vision
 
 - [Computer Vision Based Vulnerable Road Users Hand Signal Recognition](records/vulnerable-road-users-hand-signals.md) · Published
@@ -136,11 +144,6 @@ Results and research contributions grouped by subject. Each record links to the 
 - [Second neighbors on the integer line](records/integer-line-neighbors.md) · Merged reduction
 - [A proposed obstruction to 5-connected planar perfect graphs](records/planar-perfect-graphs.md) · Open community review
 - [Nonbacktracking traces on covers of a six-cycle](records/graph-library-lemmas.md) · Locally checked
-
-## Number theory
-
-- [Prime shifts and repeated large prime factors](records/prime-shifts.md) · Merged reduction
-- [Why two OEIS sequences agree at squarefree indices](records/squarefree-sequence-identity.md) · Recorded as settled elsewhere
 
 ## Algebra
 
