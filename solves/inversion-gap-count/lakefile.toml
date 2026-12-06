@@ -1,0 +1,27 @@
+name = "class110"
+defaultTargets = ["Class110Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Class110Solution"
+roots = [
+  "Class110",
+  "Class110Cardinality",
+  "Class110Counting",
+  "Class110FormalRecurrence",
+  "Class110GapFormula",
+  "Class110GapMoves",
+  "Class110Kernel",
+  "Class110Left",
+  "Class110RightFormula",
+  "Class110RightMoves",
+  "Class110Solution",
+  "Class110Words",
+]
+
+[[lean_lib]]
+name = "Challenge"

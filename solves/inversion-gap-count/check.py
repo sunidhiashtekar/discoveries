@@ -1,6 +1,6 @@
 """Exact counts for Conjecture 2 of Callan, Jelínek and Mansour (2023).
 
-Run with Python 3: python3 check.py
+Run with Python 3: python3 research/inversion-sequences/check.py
 """
 
 from collections import Counter, defaultdict

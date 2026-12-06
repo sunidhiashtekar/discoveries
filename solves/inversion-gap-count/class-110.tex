@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.08in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\Inv}{\mathcal{I}}
+\newcommand{\Cat}{\operatorname{Cat}}
+
+\title{A central binomial enumeration for two classes of inversion sequences}
+\author{Sunidhi Ashtekar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that, for every \(n\ge 1\), the number of length-\(n\) inversion
+sequences avoiding \(101,102,110\) is \(\binom{2n-2}{n-1}\). This agrees
+with the count for the avoidance class of \(021,100,101\) and proves
+Conjecture~2(1) of Callan, Jel\'inek, and Mansour. For the first class we
+encode legal extensions by the gaps between values already seen and
+solve the resulting generating-function equations by a kernel substitution.
+A second enumeration of the \(021,100,101\) class uses the position of
+the optional zero after the first positive entry. Both enumerations and
+their equality are formalized in Lean~4.
+\end{abstract}
+
+\section{The conjecture}
+
+An inversion sequence of length \(n\) is a word \(e_0e_1\cdots e_{n-1}\)
+with \(0\le e_i\le i\). A word contains a pattern \(p_1p_2p_3\) if
+the entries at some three increasing positions have exactly the same strict
+comparisons and equalities as \(p_1,p_2,p_3\). For a set \(P\) of patterns,
+let \(\Inv_n(P)\) be the inversion sequences that avoid every member of \(P\).
+
+Callan, Jel\'inek, and Mansour \cite{cjm} left two comparisons unresolved
+in their classification of triples of length-three patterns. The first,
+Class~110, asks whether
+\(\lvert\Inv_n(101,102,110)\rvert=\lvert\Inv_n(021,100,101)\rvert\)
+for every \(n\). Callan and Mansour previously enumerated the second
+class \cite{cm}. We give proofs of the counts on both sides.
+
+\begin{theorem}
+For every \(n\ge1\),
+\[
+\lvert\Inv_n(101,102,110)\rvert
+=\lvert\Inv_n(021,100,101)\rvert
+=\binom{2n-2}{n-1}.
+\]
+At \(n=0\) each class contains the empty word.
+\end{theorem}
+
+\section{The class avoiding \(101,102,110\)}
+
+\subsection{The extension rules}
+
+An earlier equal pair \(a,a\) requires the next value to be at least \(a\),
+by avoidance of \(110\). An earlier descending pair \(a,b\) requires it
+to be strictly below \(a\), by avoidance of \(101\) and \(102\). Every
+forbidden triple involving the next value is covered by one of these
+conditions, so the legal choices form an interval after imposing the
+position bound. Its lower endpoint is the largest value of any earlier
+equal pair, or \(0\) if there is no such pair. After the compulsory
+initial \(0\) this endpoint has always been seen.
+
+Partition the interval into gaps, beginning a gap at every seen value.
+Each gap consists of one seen value followed by some unused values.
+The state is \emph{bounded} if an earlier descending pair has imposed a
+strict upper bound. Otherwise it is \emph{growing}, so the position bound
+can extend the interval by one on the next move.
+
+Suppose the next value \(x\) lies in a gap of width \(g\).
+The first seen value larger than \(x\), if present in the interval, gives
+the new strict upper bound. This discards all later gaps. Any already
+seen value outside the interval is irrelevant to this update: a value
+below the interval cannot exceed \(x\), and a value above it cannot
+improve the existing upper bound. If \(x\) is the first value of its gap,
+the new equal pair raises the lower endpoint to \(x\), discarding all
+earlier gaps. Otherwise, writing \(d\) for the distance from the first
+value to \(x\), the earlier gaps survive and the chosen gap splits into
+gaps of widths \(d\) and \(g-d\). Here \(1\le d<g\).
+
+The only moves that leave a growing state growing are choices in its
+last gap. In these moves one additional unused value is included at the
+right. Thus the ordered gap widths and the bounded or growing status
+determine all continuation counts.
+
+\subsection{Continuation series}
+
+Use \(z\) to mark continuation length. Let \(f(\alpha)\) be the
+continuation series for a bounded list of gaps \(\alpha\), and let
+\(u(\alpha,g)\) be the growing series with last gap \(g\) and earlier gaps
+\(\alpha\). Write \(u_g=u(\varnothing,g)\) and \(f(\varnothing)=1\).
+The part \(f(\alpha)\) counts the empty continuation and all choices
+in gaps strictly before \(g\). The extension rules give
+\begin{align}
+ f(\alpha,g)&=f(\alpha)+z f(g)
+    +z\sum_{d=1}^{g-1}f(\alpha,d,g-d),\label{eq:f}\\
+ u(\alpha,g)&=f(\alpha)+z u_{g+1}
+    +z\sum_{d=1}^{g-1}u(\alpha,d,g-d+1).\label{eq:u}
+\end{align}
+These recurrences determine the continuation series by coefficient
+induction on the number of moves.
+
+Define \(A_g,B_g,C_g,D_g\) for \(g\ge1\) by
+\begin{align*}
+A_g&=1+z\sum_{d=1}^{g-1}A_dA_{g-d},\\
+B_g&=z(A_g+B_g)+z\sum_{d=1}^{g-1}(A_{g-d} B_d+B_{g-d}),\\
+C_g&=1+z\sum_{d=1}^{g-1}C_{g-d+1} A_d,\\
+D_g&=z(C_{g+1}+D_{g+1})
+    +z\sum_{d=1}^{g-1}(C_{g-d+1} B_d+D_{g-d+1}).
+\end{align*}
+These equations define the coefficients simultaneously starting with
+degree zero, since each recursive term is multiplied by \(z\).
+The formulas
+\[
+ f(\alpha,g)=A_g f(\alpha)+B_g,\qquad
+ u(\alpha,g)=C_g f(\alpha)+D_g
+\]
+follow by inserting the affine expressions in \eqref{eq:f}
+and \eqref{eq:u}. In particular, applying two successive bounded
+extensions gives
+\(f(\alpha,d,h)=A_h A_d f(\alpha)+A_h B_d+B_h\).
+Applying a growing extension after a bounded one gives
+\(u(\alpha,d,h)=C_h A_d f(\alpha)+C_h B_d+D_h\).
+These identities yield the four coefficient equations above, and
+uniqueness of \eqref{eq:f} and \eqref{eq:u} identifies the constructed series.
+
+Immediately after the initial \(0\), the interval consists of the values
+\(0,1\), giving a growing single gap of width two. Since \(C_1=1\),
+we have \(D_1=z(C_2+D_2)=zu_2\). The enumerating series including the
+empty word is therefore \(1+D_1\).
+
+\subsection{Kernel substitution}
+
+Write \(A=\sum_{g\ge1}A_g t^{g-1}\), with analogous notation
+for \(B,C,D\). The equations become
+\begin{align*}
+A&=(1-t)^{-1}+zt A^2,\\
+B&= z A+z(1-t)^{-1}B+zt A B,\\
+C&=(1-t)^{-1}+z(C-1)A,\\
+D&=z(C+D-1-D_1)/t+z(C-1)B+z(D-D_1)/(1-t).
+\end{align*}
+The quotient by \(t\) is defined because its numerator has zero constant
+coefficient in \(t\). Let \(T\) be the series with \(T(0)=0\) and
+\(T(1-T)=z\). Multiplying the last equation by \(t(1-t)\) and substituting
+\(t=T\) cancels \(D\). Substitution is well defined because \(T\) has
+positive order. After cancellation of \(z\), the result is
+\[
+D_1=(C-1)(1-T+zB),
+\]
+where \(B,C\) now denote their evaluations at \(T\). Put \(Y=(1-T)A\)
+with \(A\) evaluated at \(T\). The other three equations give
+\[
+Y=1+T^2Y^2,\qquad
+B=\frac{TY}{1-T-T^2Y},\qquad
+C-1=\frac{T}{(1-T)(1-TY)}.
+\]
+It follows that
+\[
+D_1=\frac{z}{(1-TY)(1-T-T^2Y)}
+   =\frac{z}{1-2T}.
+\]
+Indeed the denominator product is \(1-T-TY+T^3Y^2=1-2T\).
+All denominators inverted have constant coefficient one.
+
+The identity \(T(1-T)=z\) implies \(T'=(1-2T)^{-1}\).
+Writing \(T=zK\), we have \(K=1+zK^2\), so \(K\) is the Catalan
+series. Thus for \(n\ge1\) the coefficient of \(z^n\) in \(D_1=zT'\)
+is \(n\,\Cat_{n-1}=\binom{2n-2}{n-1}\).
+
+\section{The class avoiding \(021,100,101\)}
+
+The initial zero means that avoidance of \(021\) forces all positive
+entries to be weakly increasing. Avoidance of \(100\) then allows at
+most one zero after the first positive value, and \(101\) requires that
+the positive entries on opposite sides of this zero be strictly separated.
+These three conditions also suffice. An occurrence of \(021\) would
+give a descending pair of positive values. An occurrence of \(100\)
+would have two smaller equal values after a positive entry, so both
+would have to be zero. In \(101\), the middle value would have to be
+zero and the two equal positive values would violate strict separation.
+
+Once the first positive value has been placed, let \(g\) denote the
+number of legal positive choices for the next entry. The positive
+choices are consecutive. If they are read from largest to smallest,
+they lead to states indexed by \(2,\ldots,g+1\). This rule holds whether
+or not the late zero is available. Choosing the zero, if available,
+increments both the lower positive bound and the position bound,
+keeping \(g\) fixed and disabling any further late zero.
+
+Let \(P_g\) be the continuation series with the late zero unavailable,
+and \(Q_g\) the series with the zero still available. The first satisfies
+\[
+ P_g=1+z\sum_{j=2}^{g+1}P_j.
+\]
+The unique solution is \(P_g=K^g\), by summing the geometric progression
+and using \(K-1=zK^2\). For each continuation of \(k\) positive moves,
+the optional zero can be inserted in any of its \(k+1\) gaps. Inserting
+it leaves the index \(g\) at that step unchanged, so this operation is
+bijective on the labeled choices with the insertion place recorded.
+Consequently \(Q_g=P_g+z(zP_g)'\).
+
+Let \(R_m\) be the continuation series after \(m\ge1\) zeros and no
+positives. Appending zero moves to \(R_{m+1}\). The first positive
+choice leads to one state of each index \(2,\ldots,m+1\), giving
+\[
+R_m=1+zR_{m+1}+z\sum_{j=2}^{m+1}Q_j
+    =K^m+z^2(K^m)'+zR_{m+1}.
+\]
+The second equality follows by differentiating
+\(z\sum_{j=2}^{m+1}P_j=K^m-1\).
+Substitution and \(K-1=z K^2\) give the solution
+\[
+ R_m=K^{m+1}+z^2 K'\bigl(mK^m+zK^{m+2}\bigr).
+\]
+To check this, subtract \(zR_{m+1}\) from the displayed expression
+and collect the terms involving \(K'\). The difference is
+\(K^m+z^2mK^{m-1}K'\). Coefficient induction gives uniqueness.
+
+At \(m=1\), \(K+zK^3=K^2\), so \(R_1=K^2+z^2K'K^2\).
+Differentiating \((1-T)K=1\) yields \((1-2T)K'=K^2\).
+Therefore
+\[
+ (1-2T)R_1=(1-2T)K^2+z^2K^4=(1-T)^2K^2=1.
+\]
+The complete series is \(1+zR_1=1+z/(1-2T)\), as required.
+
+\section*{Formal verification and provenance}
+
+The Lean project uses finite inversion sequences with entry \(i\) in
+\(\mathrm{Fin}(i+1)\) and quantifies over every triple of increasing
+indices. The finite words of both labeled trees are shown to enumerate
+the respective avoidance classes without duplicates. The formal series
+calculations use rational power series. The concluding declaration
+\texttt{Class110.class110} proves a bijection exists for every length.
+The main theorem and both counting theorems depend only on
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The sources and replay instructions are in
+\href{https://github.com/sunidhiashtekar/discoveries/tree/main/solves/inversion-gap-count}
+{the Discoveries repository}.
+
+OpenAI Codex developed the enumeration arguments and Lean formalization
+and drafted this manuscript under Sunidhi Ashtekar's research direction.
+
+\begin{thebibliography}{9}
+\bibitem{cjm}
+D. Callan, V. Jel\'inek, and T. Mansour,
+Inversion sequences avoiding a triple of patterns of 3 letters,
+\emph{Electron. J. Combin.} \textbf{30} (2023), no.~3, Paper~P3.19.
+\href{https://doi.org/10.37236/11603}{doi:10.37236/11603}.
+
+\bibitem{cm}
+D. Callan and T. Mansour,
+Restricted inversion sequences and Schr\"oder paths,
+\emph{Quaest. Math.} \textbf{46} (2023), no.~11, 2327--2338.
+\href{https://doi.org/10.2989/16073606.2022.2152399}{doi:10.2989/16073606.2022.2152399}.
+\end{thebibliography}
+
+\end{document}

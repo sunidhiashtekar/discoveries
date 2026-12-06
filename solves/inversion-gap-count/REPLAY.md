@@ -1,33 +1,61 @@
-# Counting paths in an inversion-sequence gap tree
+# Class 110 of the inversion-sequence conjecture
 
-The Lean theorem `Class110.initial_gap_count` gives exactly `binomial(2k, k)` distinct choice paths of length `k` from the tree's initial state. Paths retain multiplicity when different choices reach the same state. The first five counts, starting at zero steps, are 1, 2, 6, 20 and 70.
+For every positive length $n$, there are exactly $\binom{2n-2}{n-1}$
+inversion sequences avoiding `101`, `102`, and `110`, and the same number
+avoiding `021`, `100`, and `101`. At length zero each class contains the
+empty sequence. This proves Conjecture 2(1) of Callan, Jelínek, and Mansour.
+[Original problem](https://doi.org/10.37236/11603)
 
-This abstract tree arose in Sunidhi Ashtekar's work with Codex on [Conjecture 2 of Callan, Jelínek, and Mansour (2023)](https://doi.org/10.37236/11603). The theorem counts paths in the tree for every length. The correspondence with the original inversion sequences is a further mathematical step. This record presents the completed tree theorem and a separate finite enumeration.
+- [Manuscript draft](class-110.pdf) and [LaTeX source](class-110.tex)
+- [Exact conjecture and solution](Class110Solution.lean)
+- [Independent statement for Comparator](Challenge.lean)
+- [Detailed proof notes](class-110-proof.md)
 
-## Reproduce the theorem
+The left-hand enumeration uses a generating tree that tracks which values
+have already appeared in the interval of legal next entries. The
+formalization proves that the labeled tree enumerates exactly the
+original inversion sequences, and evaluates its generating series.
+The right-hand enumeration instead tracks the availability of a zero
+after the first positive value.
 
-Use Git, Elan, and Lake. Starting from the directory containing the four `.lean` files, run
+## Replay the Lean proof
+
+With Git and Elan installed, run these commands from this directory.
+The project pins Lean 4.33.1 and Mathlib revision
+`0df444a360eaa60ab8c11dca51a86af692955474`.
 
 ```sh
-proofs="$PWD"
-git clone https://github.com/google-deepmind/formal-conjectures.git formal-conjectures
-cd formal-conjectures
-git checkout --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
 lake exe cache get
-objects="$(mktemp -d)"
-lake env sh -ec '
-  export LEAN_PATH="$2:$LEAN_PATH"
-  for module in Class110Counting Class110FormalRecurrence Class110Kernel Class110GapFormula; do
-    lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
-  done
-  printf "%s\n" "import Class110GapFormula" "#print axioms Class110.initial_gap_count" | lean --stdin
-' replay "$proofs" "$objects"
+lake build
+lake env leanchecker Class110Solution
+lake env lean --stdin <<'LEAN'
+module
+
+import Class110Solution
+
+#check Class110.class110
+#print axioms Class110.class110
+#print axioms Class110.left_count
+#print axioms Class110.right_count
+LEAN
 ```
 
-The four source files compiled from scratch with Lean 4.33.1 on December 6, 2026. The theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
+The axiom audit should report only `propext`, `Classical.choice`, and
+`Quot.sound` for each theorem. The default build checks the solution.
+Building the separate `Challenge` target prints warnings for its
+three intentional statement holes. It is independent of the solution
+and is provided with [Comparator settings](comparator.json).
 
-## Reproduce the finite enumeration
+## Reproduce the finite cross-check
 
-Run `python3 check.py` from this directory with Python 3.9 or later. The program builds sequences one entry at a time and tracks which future values would complete a forbidden triple. It checks the dynamic counts against direct enumeration through length seven.
+Run `python3 check.py` with Python 3.9 or later. The program compares the
+dynamic enumeration with direct enumeration through length seven and
+checks both original Class 110 pattern sets through length 14. It also
+reports finite counts for the separate Class 129 problem.
 
-For each length through 14, the two lists of forbidden triples in Class 110 give the same count. At length 14, each side has 10,400,600 sequences. The two lists in Class 129 each give 266,023,710 sequences at length 14. These computations use the pattern sets specified by Callan, Jelínek, and Mansour. The all-length equivalences in their conjecture are outside the scope of this record.
+## Provenance
+
+Sunidhi Ashtekar set and directed the research objective. OpenAI Codex
+developed the counting arguments and Lean proofs, ran the checks, and
+drafted the manuscript. The manuscript is a research draft pending
+external review.

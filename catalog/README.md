@@ -128,7 +128,7 @@ Results and research contributions grouped by subject. Each record links to the 
 
 ## Combinatorics
 
-- [Counting paths in an inversion-sequence gap tree](records/inversion-gap-count.md) · Locally reproduced
+- [A central binomial enumeration for two classes of inversion sequences](records/inversion-gap-count.md) · Lean checked
 - [An 11 × 11 Delacorte grid certificate](records/delacorte-grid-certificate.md) · Locally checked certificate
 - [Limits of area and fooling-set bounds for a rectangle cover](records/plane-cover-limits.md) · Locally checked
 - [Nine six-bit subcube-cover certificates](records/checked-subcubes.md) · Locally checked

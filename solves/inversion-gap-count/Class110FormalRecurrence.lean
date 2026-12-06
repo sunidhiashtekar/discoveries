@@ -1,5 +1,9 @@
-import Mathlib.Algebra.BigOperators.Ring.List
-import Mathlib.RingTheory.PowerSeries.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.List
+public import Mathlib.RingTheory.PowerSeries.Basic
+
+@[expose] public section
 
 open PowerSeries
 
@@ -94,7 +98,7 @@ private noncomputable def update (f : Component × ℕ → QSeries) (i : Compone
 /-- The four recurrence equations have a simultaneous solution in formal
 series. In each index, the actual gap width is g+1. -/
 theorem auxiliary_series_exist :
-    ∃ a b c d : ℕ → QSeries,
+    ∃ a b c d : ℕ → PowerSeries ℚ,
       (∀ g, a g = 1 + X * ((List.range g).map (fun j => a (g - (j + 1)) * a j)).sum) ∧
       (∀ g, b g = X * (a g + b g +
         ((List.range g).map (fun j => a (g - (j + 1)) * b j + b (g - (j + 1)))).sum)) ∧
