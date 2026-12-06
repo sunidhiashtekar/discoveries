@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "A central binomial enumeration for two classes of inversion sequences"
+  description: >-
+    The two length-three pattern avoidance classes in Callan, Jelínek, and
+    Mansour's Class 110 have the same size at every length. For each
+    positive n the common count is the central binomial coefficient
+    binomial(2n−2,n−1). Labeled generating trees and formal power series
+    give both enumerations.
+  authors:
+    - name: "Sunidhi Ashtekar"
+      orcid: "0009-0006-9378-2567"
+  responsible_maintainers:
+    - name: "Sunidhi Ashtekar"
+      orcid: "0009-0006-9378-2567"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05A05", "05A15", "03B35"]
+
+sources:
+  - title: "Inversion Sequences Avoiding a Triple of Patterns of 3 Letters"
+    authors: ["David Callan", "Vít Jelínek", "Toufik Mansour"]
+    id: "doi:10.37236/11603"
+    location: "https://doi.org/10.37236/11603"
+    type: "article"
+    relationship: "formalizes"
+    note: "Conjecture 2(1), Class 110. The earlier paper poses the equality."
+    author_endorsement: "not-contacted"
+  - title: "Restricted inversion sequences and Schröder paths"
+    authors: ["David Callan", "Toufik Mansour"]
+    id: "doi:10.2989/16073606.2022.2152399"
+    location: "https://doi.org/10.2989/16073606.2022.2152399"
+    type: "article"
+    relationship: "independently-proves"
+    note: "Previously enumerates the 021, 100, 101 class. The present Lean development independently proves that class's count."
+    author_endorsement: "not-contacted"
+  - title: "Gap-tree enumeration for 101, 102, 110"
+    type: "original-proof"
+    relationship: "other"
+    note: "First presented in the manuscript included with the formalization."
+
+status:
+  scope: >-
+    Proves the original Class 110 equality for all lengths, including
+    zero, and separate closed counts for both classes at every positive
+    length. Class 129 is outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.2 Sol"]
+      framework: "OpenAI Codex"
+      tool_setup: "Codex with local Lean, Mathlib, Lake, and Python enumeration"
+  hardware: "Local Mac"
+  spend_usd: "not tracked"
+  notes: >-
+    Sunidhi Ashtekar selected and directed the research objective.
+    Codex developed the counting arguments and formalization, checked
+    the exact statements, and drafted the manuscript.
+
+fidelity:
+  divergences: >-
+    Positions are zero-based. The finite entry bound is equivalently
+    0 ≤ e_i ≤ i. Conjecture 2(1) is expressed as a bijection between the
+    original finite avoidance classes.
+
+review:
+  status: "self-assessed"
+  notes: "Lean kernel checked the exact theorem and both formulas. Human and registry review are pending."
+
+alignment:
+  namespace: "Class110"
+  statements:
+    - source: "Callan–Jelínek–Mansour, Conjecture 2(1)"
+      lean: "Class110.class110"
+      module: "Class110Solution"
+      status: "proved"
+      note: "The original equality for every length."
+    - source: "New enumeration of the 101, 102, 110 class"
+      lean: "Class110.left_count"
+      module: "Class110Left"
+      status: "proved"
+      note: "The count is central binomial at every positive length."
+    - source: "Enumeration of the 021, 100, 101 class"
+      lean: "Class110.right_count"
+      module: "Class110RightFormula"
+      status: "proved"
+      note: "An independent count giving the same formula."
+
+acknowledgements: "Callan, Jelínek, and Mansour for the conjecture, and Lean and Mathlib contributors for the formal libraries."
