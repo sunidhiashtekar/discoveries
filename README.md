@@ -1,0 +1,43 @@
+# Sunidhi Ashtekar’s research archive
+
+Proofs, published papers, and reproducible research records in circuit complexity, combinatorics, graph theory, perception, and signal processing.
+
+[Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
+
+## Start with a result
+
+| Result | What the evidence establishes |
+| --- | --- |
+| [Gate counts for 52 signed six-input functions](catalog/records/three-signed-families.md) | Explicit circuits and matching lower bounds give an exact minimum of ten gates for six labeled functions and eleven for the other 46. The record links to the local Lean proof collection. |
+| [An 11 × 11 Delacorte grid](solves/delacorte-grid-certificate/REPLAY.md) | A Lean certificate verifies the cost of a layout from Al Zimmermann’s contest archive. An independent Python calculation gives the same 429,647. The conjectured minimum of 429,467 remains open. |
+| [Recognizing cyclists’ hand signals](catalog/records/vulnerable-road-users-hand-signals.md) | In our published evaluation, the pose-based system recognized six gestures with 92% accuracy at ten frames per second. The paper record names the coauthors and links to the original IEEE publication. |
+
+## What is in the archive?
+
+As of December 6, 2026, the catalog contains 131 records. The entries count papers, submissions, and locally verified collections. A theorem can appear in a collection and in a later submission.
+
+| Collection | Contents |
+| --- | --- |
+| [Small Circuits](community/small-circuits/README.md) | 75 public submissions. Upstream merged 37. The checker accepted 31 more whose pull requests closed without merging. Six stopped at intake and one unit retired before checking. Individual records link to the upstream decisions. |
+| [Local proof and certificate collections](solves/circuits/README.md) | 46 collections with source, checksums, and a declaration index. Bounds, exact minima, and unresolved cases are described individually. |
+| [Left to Solve](community/left-to-solve/README.md) | Two merged Lean reductions and two literature reviews. One review was recorded as settled elsewhere. The other awaits independent confirmation. |
+| [Delacorte certificate](catalog/records/delacorte-grid-certificate.md) | A separate, locally checked certificate for a particular grid. |
+| [Biodivine](community/biodivine/README.md) | An independently replayed consistency audit of Boolean model 097. The pull request remains open. |
+| [Published papers](data/papers.json) | Four coauthored IEEE conference papers, with author lists, evaluation details, and DOI links. |
+
+## Reproduce and inspect
+
+- [Catalog](catalog/) contains a readable page per result, including the scope of the claim and its sources.
+- [Community registers](community/) link public submissions to upstream decisions.
+- [Solves](solves/) contains local proofs, replay guides, and an independently executable grid check.
+- [Evidence](evidence/) contains pinned upstream proof files. The [submission data](data/submissions.json) links the source revisions, decisions, and checker receipts.
+- [Data](data/) contains machine-readable records and the [SHA-256 manifest](data/artifacts.sha256). Separate [upstream references](upstream.json) identify the source projects.
+
+Run the integrity check from the repository root with Python 3.10 or later.
+
+```sh
+python3 scripts/verify.py
+python3 solves/delacorte-grid-certificate/verify_grid.py
+```
+
+The integrity check validates the catalog, evidence hashes, and record relationships. To replay a proof, use its recorded Lean toolchain and the instructions beside the source. See [Updating a record](CONTRIBUTING.md) to add or refresh evidence.

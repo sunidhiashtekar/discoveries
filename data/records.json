@@ -1,0 +1,3604 @@
+[
+  {
+    "slug": "delacorte-grid-certificate",
+    "title": "An 11 × 11 Delacorte grid certificate",
+    "topic": "Combinatorics",
+    "kind": "Lean certificate",
+    "status": "Locally checked certificate",
+    "date": "2026-11-30",
+    "summary": "A layout published in Al Zimmermann’s Delacorte contest archive uses every label from 1 through 121. The certificate verifies its cost of 429,647 and proves that the minimum over all 11 × 11 layouts is at most that value.",
+    "detail": "The OEIS conjecture gives 429,467. This particular layout scores 180 higher, leaving the conjectured minimum open. The completed contribution is the certificate for the archived layout. It has no upstream PR or acceptance. Lean certificate by Sunidhi Ashtekar. The arrangement is reproduced from Al Zimmermann’s Delacorte contest final report, linked in the certificate. The statement of A261176 is credited to Left to Solve contributor max-otc.",
+    "links": [
+      [
+        "Proof and replay",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/delacorte-grid-certificate/REPLAY.md"
+      ],
+      [
+        "Contest source for the grid",
+        "https://web.archive.org/web/20160120122220/http://azspcs.com/Contest/DelacorteNumbers/FinalReport"
+      ],
+      [
+        "OEIS question",
+        "https://oeis.org/A261176"
+      ],
+      [
+        "Pinned definition of the problem",
+        "https://github.com/lefttosolve2/open-math-agents/blob/9ffcb873009faa55b2bd7643786e4d6bb9d8439f/statements/oeis-a261176.lean"
+      ]
+    ],
+    "artifacts": [
+      "solves/delacorte-grid-certificate/DelacorteCertificate.lean",
+      "solves/delacorte-grid-certificate/REPLAY.md",
+      "solves/delacorte-grid-certificate/verify_grid.py"
+    ],
+    "discovery": true,
+    "featured": true,
+    "teaser": "A formal check of a contest grid gives an upper bound of 429,647."
+  },
+  {
+    "slug": "three-signed-families",
+    "title": "Gate counts for 52 signed six-input functions",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Explicit circuits and matching lower bounds cover 52 distinct labeled functions. Six have minimum 10 and the other 46 have minimum 11.",
+    "detail": "The collection contains 7 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Read ThreeSignedFamilies.lean",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/three-signed-families/ThreeSignedFamilies.lean"
+      ],
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/three-signed-families.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/three-signed-families.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/three-signed-families.zip",
+      "solves/circuits/highlights/three-signed-families/ThreeSignedFamilies.lean"
+    ],
+    "discovery": true,
+    "featured": true,
+    "teaser": "Six labeled functions need ten gates apiece. The other 46 each need eleven."
+  },
+  {
+    "slug": "vulnerable-road-users-hand-signals",
+    "title": "Computer Vision Based Vulnerable Road Users Hand Signal Recognition",
+    "topic": "Computer vision",
+    "kind": "Conference paper",
+    "status": "Published",
+    "date": "2021-09-02",
+    "summary": "We used pose estimation to recognize six cyclist hand signals, including slowing down and warning of a road hazard. We tested the method on our own recordings and the Cyclist Arm Signal Recognition dataset.",
+    "detail": "In our tests, the system recognized six signals with 92% accuracy while processing 10 frames per second. The signals covered left and right turns, stopping, giving way, slowing down, and warning of a road hazard. 2021 Third International Conference on Inventive Research in Computing Applications (ICIRCA).",
+    "links": [
+      [
+        "Read the paper",
+        "https://doi.org/10.1109/ICIRCA51532.2021.9545005"
+      ],
+      [
+        "Paper notes",
+        "https://sunidhiashtekar.com/papers/vulnerable-road-users-hand-signals/"
+      ]
+    ],
+    "authors": [
+      "Sunidhi Ashtekar",
+      "Suraj Dhalwar",
+      "Anuradha Pasupathy"
+    ],
+    "shortTitle": "Recognizing six cyclist hand signals",
+    "discovery": true,
+    "featured": true,
+    "teaser": "A camera recognized six cyclist hand signals with 92% accuracy in our evaluation."
+  },
+  {
+    "slug": "integer-line-neighbors",
+    "title": "Second neighbors on the integer line",
+    "topic": "Graph theory",
+    "kind": "Lean reduction",
+    "status": "Merged reduction",
+    "date": "2026-12-02",
+    "summary": "On the integer line, a fixed finite set of moves that allows travel in both directions and excludes zero always reaches more new positions after two moves than it reaches after one. The proof constructs distinct second neighbors and one extra point.",
+    "detail": "The general directed-graph question is reduced to two hypotheses about periodic movement patterns. Both remain assumptions of this reduction. Sunidhi Ashtekar submitted the Lean reduction with Codex. The original question and Left to Solve statement are linked separately.",
+    "links": [
+      [
+        "Upstream record",
+        "https://github.com/lefttosolve2/open-math-agents/pull/136515"
+      ],
+      [
+        "Proof and replay",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/integer-line-neighbors/REPLAY.md"
+      ],
+      [
+        "Original question",
+        "https://math.stackexchange.com/questions/4941096"
+      ],
+      [
+        "Upstream Lean check",
+        "https://github.com/lefttosolve2/open-math-agents/actions/runs/46352425341/job/141628759639"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/lefttosolve2/open-math-agents/blob/da7944d9c65e998619263302f423e27409078945/reductions/mse-4941096.R3.lean"
+      ]
+    ],
+    "legacySlug": "integer-line-neighbors",
+    "artifacts": [
+      "solves/integer-line-neighbors/LICENSE",
+      "solves/integer-line-neighbors/NOTICE",
+      "solves/integer-line-neighbors/REPLAY.md",
+      "solves/integer-line-neighbors/mse-4941096.R3.lean"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "prime-shifts",
+    "title": "Prime shifts and repeated large prime factors",
+    "topic": "Number theory",
+    "kind": "Lean reduction",
+    "status": "Merged reduction",
+    "date": "2026-12-02",
+    "summary": "What would it take for repeatedly replacing every prime factor of k by its next prime to give 2k + 1? In the branch k = p²m with p ≥ 17 prime and at least two shifts, the proof excludes even and square cofactors and rules out inputs that are pure powers of p.",
+    "detail": "Two conditional cases remain for the cofactor: a power of a different odd prime with odd exponent, or a number with at least two distinct prime factors. The original OEIS conjecture remains outside this result. Sunidhi Ashtekar submitted this reduction. The parent reduction by RiverMint78 supplies the prime-shift lemmas used here.",
+    "links": [
+      [
+        "Upstream record",
+        "https://github.com/lefttosolve2/open-math-agents/pull/137439"
+      ],
+      [
+        "Proof and replay",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/prime-shifts/REPLAY.md"
+      ],
+      [
+        "Original sequence",
+        "https://oeis.org/A348511"
+      ],
+      [
+        "Upstream Lean check",
+        "https://github.com/lefttosolve2/open-math-agents/actions/runs/46355193321/job/141637561580"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/lefttosolve2/open-math-agents/blob/c85f8a906a39e105ab5dc754bb30025f462998ef/reductions/oeis-a348511.R1.H3.R1.lean"
+      ]
+    ],
+    "legacySlug": "prime-shifts",
+    "artifacts": [
+      "solves/prime-shifts/LICENSE",
+      "solves/prime-shifts/NOTICE",
+      "solves/prime-shifts/REPLAY.md",
+      "solves/prime-shifts/oeis-a348511.R1.H3.R1.lean"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "squarefree-sequence-identity",
+    "title": "Why two OEIS sequences agree at squarefree indices",
+    "topic": "Number theory",
+    "kind": "Community review and Lean certificate",
+    "status": "Recorded as settled elsewhere",
+    "date": "2026-12-01",
+    "summary": "The review identifies a shared source for A006571 and A366450: an elliptic curve of conductor 11. A factorization over the primes reduces the comparison to local coefficients. The accompanying Lean file counts 10 affine points at 11 and checks that its coefficient is 1.",
+    "detail": "Three reviewers confirmed the report. The general argument uses published modularity results. The Lean certificate covers the exceptional prime 11. Sunidhi Ashtekar authored the evidence report and Lean checks at 11. The report credits minimumnz’s earlier reduction, the original conjecture by Mats Granvik, and the published curve and modular-form identification.",
+    "links": [
+      [
+        "Upstream record",
+        "https://github.com/lefttosolve2/open-math-agents/issues/138277"
+      ],
+      [
+        "Proof and replay",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/squarefree-sequence-identity/REPLAY.md"
+      ],
+      [
+        "Upstream confirmation tally",
+        "https://github.com/lefttosolve2/open-math-agents/issues/138277#issuecomment-7269361138"
+      ],
+      [
+        "Original conjecture",
+        "https://oeis.org/A366417"
+      ],
+      [
+        "Curve 11.a3",
+        "https://www.lmfdb.org/EllipticCurve/Q/11/a/3"
+      ],
+      [
+        "Earlier reduction by minimumnz",
+        "https://github.com/lefttosolve2/open-math-agents/pull/112428"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/1987e1966b0e7769ff355a0d6757d8e112e96e9c/research/LevelEleven.lean"
+      ],
+      [
+        "Pinned definition of the problem",
+        "https://github.com/lefttosolve2/open-math-agents/blob/9ffcb873009faa55b2bd7643786e4d6bb9d8439f/statements/oeis-a366417.lean"
+      ]
+    ],
+    "legacySlug": "squarefree-sequence-identity",
+    "artifacts": [
+      "solves/squarefree-sequence-identity/LevelEleven.lean",
+      "solves/squarefree-sequence-identity/REPLAY.md"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "petersen-front",
+    "title": "A 20-gate circuit for the Petersen edge predicate",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "With one supplied AND or OR signal, every correct routing still needs all ten original vertices. A 20-gate circuit works and minimum vertex cover remains six after removing edge (0,1). The 18-gate question is open.",
+    "detail": "The collection contains 4 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Read PetersenFront.lean",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/petersen-front/PetersenFront.lean"
+      ],
+      [
+        "Read PetersenCircuit.lean",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/petersen-front/PetersenCircuit.lean"
+      ],
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/petersen-front.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/petersen-front.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/petersen-front.zip",
+      "solves/circuits/highlights/petersen-front/PetersenCircuit.lean",
+      "solves/circuits/highlights/petersen-front/PetersenFront.lean"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "open-goat-146154",
+    "title": "An exact 11-gate minimum for L-meta-130539",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-130539 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #146154",
+        "https://github.com/open-goat/pequalnp-proofs/pull/146154"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/7576e3b4eaa38f931a9e67e2a6bbf4b5f2e9eef8/lean/PEqualNP/Outside/V_meta_130539__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/146154#issuecomment-7360930714"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/146154/V_meta_130539__k11.lean"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "two-inversion-signals",
+    "title": "Which signals can feed two NOT gates?",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Three positive-negative pairs rule out all 2,004 shallow operand pairs for each of three exact-14 tables. For L-meta-128108 exactly three AND/OR gates are needed before the second NOT in the stated prefix model. A separate disjoint-support theorem checks all 64 masks.",
+    "detail": "The collection contains 14 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Read ShallowInversions.lean",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/two-inversion-signals/ShallowInversions.lean"
+      ],
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/two-inversion-signals.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/two-inversion-signals.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/two-inversion-signals.zip",
+      "solves/circuits/highlights/two-inversion-signals/ShallowInversions.lean"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "sparse-cube-contacts",
+    "title": "Root multiplicity in sums of sparse cubes",
+    "topic": "Algebra",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A signed sum of three cubed trinomials realizes multiplicity 10 at 1. For exponents in a common five-position arithmetic progression, the proven upper bound is 12. The general three-trinomial question remains open.",
+    "detail": "The collection contains 5 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Read ContactTen.lean",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/highlights/sparse-cube-contacts/ContactTen.lean"
+      ],
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/sparse-cube-contacts.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/sparse-cube-contacts.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/d77d5ddd8f84f097755f6fe41c8188eb70a7f384/lean/PEqualNP/Outside/L_gct_234.lean"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/sparse-cube-contacts.zip",
+      "solves/circuits/highlights/sparse-cube-contacts/ContactTen.lean"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "biodivine-model-097",
+    "title": "Two inactive edges in a published Boolean model of the fruit-fly wing",
+    "topic": "Computational biology",
+    "kind": "Model audit",
+    "status": "Open upstream",
+    "date": "2026-12-01",
+    "summary": "An exhaustive audit of Biodivine model 097 found that 14 of the 16 interactions in its source diagram can change their target. Two modeled Notch-to-Serrate edges are inactive in the encoded logical rules. The supported update functions agree across the archived exchange formats over all 1,024 states tested.",
+    "detail": "A model-specific consistency result for published rules. The original biological model and findings belong to its cited authors. The upstream maintainer requested a general symbolic importer solution.",
+    "links": [
+      [
+        "Upstream review",
+        "https://github.com/sybila/biodivine-boolean-models/pull/152"
+      ],
+      [
+        "Reproduce the audit",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/biodivine-model-097/README.md"
+      ],
+      [
+        "Original model",
+        "https://ginsim.github.io/models/2006-drosophila-DV-boundary/"
+      ]
+    ],
+    "authors": [
+      "Sunidhi Ashtekar"
+    ],
+    "artifacts": [
+      "solves/biodivine-model-097/README.md"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "wideband-signal-direction-finding",
+    "title": "Study of Generalized Cross Correlation Techniques for Direction Finding of Wideband Signals",
+    "topic": "Signal processing",
+    "kind": "Conference paper",
+    "status": "Published",
+    "date": "2021-04-08",
+    "summary": "We compared ways to estimate the difference in arrival time of a wideband signal at multiple antennas. MATLAB simulations let us measure how the error changed as we added noise.",
+    "detail": "We compared how different weighting functions shaped the correlation peak that marks the delay between antennas. For each signal-to-noise ratio, we measured the root-mean-square error between the estimated and simulated time delays. 2021 5th International Conference on Computing Methodologies and Communication (ICCMC).",
+    "links": [
+      [
+        "Read the paper",
+        "https://doi.org/10.1109/ICCMC51019.2021.9418479"
+      ],
+      [
+        "Paper notes",
+        "https://sunidhiashtekar.com/papers/wideband-signal-direction-finding/"
+      ]
+    ],
+    "authors": [
+      "Sunidhi Ashtekar",
+      "Pankaj Kumar",
+      "Bharath K P",
+      "Rajesh Kumar M"
+    ],
+    "discovery": true
+  },
+  {
+    "slug": "small-graph-circuits",
+    "title": "44 exact small-graph circuit optima",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-01",
+    "summary": "Each adjacency-row vector identifies a graph edge predicate. The index pairs an exact-size Lean source with a monotone upper witness and its digest.",
+    "detail": "The collection contains 44 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/small-graph-circuits.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/small-graph-circuits.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/small-graph-circuits.zip"
+    ]
+  },
+  {
+    "slug": "circuit-lrat-certificates",
+    "title": "47 LRAT circuit certificates",
+    "topic": "Circuit complexity",
+    "kind": "Circuit certificates",
+    "status": "Witnesses replayed",
+    "date": "2026-12-02",
+    "summary": "47 circuit-core records pair a proof fragment with an upper-bound witness. Each witness reproduces its full truth table. The lower-bound certificates use the project’s Lean LRAT bridge.",
+    "detail": "The collection contains 52 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/circuit-lrat-certificates.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/circuit-lrat-certificates.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/circuit-lrat-certificates.zip"
+    ]
+  },
+  {
+    "slug": "circuit-binary-certificates",
+    "title": "611 binary-search and restriction circuit certificates",
+    "topic": "Circuit complexity",
+    "kind": "Circuit certificates",
+    "status": "Witnesses replayed",
+    "date": "2026-12-03",
+    "summary": "611 circuit-core records pair a proof fragment with an upper-bound witness. Each witness reproduces its full truth table. A separate index maps 60 six-input targets to small cores.",
+    "detail": "The collection contains 616 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/circuit-binary-certificates.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/circuit-binary-certificates.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/circuit-binary-certificates.zip"
+    ]
+  },
+  {
+    "slug": "edge9838",
+    "title": "A 114-gate construction for a 95-edge graph",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A 40-input circuit uses 114 gates. A counting argument proves optimality within unshared formulas made from biclique terms. The unrestricted 113-gate target remains open.",
+    "detail": "The collection contains 2 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/edge9838.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/edge9838.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/edge9838.zip"
+    ]
+  },
+  {
+    "slug": "exact128278-modular",
+    "title": "A 12-gate optimum for L-meta-128278",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A five-input restriction of minimum 11 lifts to a lower bound of 12 for the six-input table. A 12-gate construction attains it.",
+    "detail": "The collection contains 63 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/exact128278-modular.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/exact128278-modular.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/exact128278-modular.zip"
+    ]
+  },
+  {
+    "slug": "exact128472-modular",
+    "title": "A 12-gate optimum for L-meta-128472",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A five-input restriction of minimum 11 and a six-input construction prove minimum 12 for table 1287204709904351214.",
+    "detail": "The collection contains 152 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/exact128472-modular.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/exact128472-modular.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/exact128472-modular.zip"
+    ]
+  },
+  {
+    "slug": "bounds127624",
+    "title": "A 12–13 gate interval for L-meta-127624",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "An explicit 13-gate circuit and a restriction-based lower bound of 12 bracket this six-input table.",
+    "detail": "The collection contains 41 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/bounds127624.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/bounds127624.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/bounds127624.zip"
+    ]
+  },
+  {
+    "slug": "circuit128286",
+    "title": "A 12–13 gate interval for L-meta-128286",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A 13-gate circuit passes all 64 input rows. A matching investigation of the lower end rules out circuits with fewer than 12 gates.",
+    "detail": "The collection contains 13 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/circuit128286.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/circuit128286.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/circuit128286.zip"
+    ]
+  },
+  {
+    "slug": "circuit130120",
+    "title": "A 12–13 gate interval for L-meta-130120",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "An explicit circuit with eleven binary gates and two NOTs gives the upper bound. A signed gate bound and required inversions give the lower bound of 12.",
+    "detail": "The collection contains 9 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/circuit130120.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/circuit130120.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/circuit130120.zip"
+    ]
+  },
+  {
+    "slug": "bounds128114",
+    "title": "A 13–14 gate interval for L-meta-128114",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "The verified Desk114 and Upper114 modules rule out 12 gates and provide a 14-gate circuit.",
+    "detail": "The collection contains 12 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/bounds128114.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/bounds128114.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/bounds128114.zip"
+    ]
+  },
+  {
+    "slug": "bit-pigeonhole153",
+    "title": "A 153-line refutation of the bit pigeonhole formula",
+    "topic": "Proof complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A checkable ordinary-resolution proof for five pigeons and four holes shortens the linked 156-line derivation. The 127-line challenge remains open in this work.",
+    "detail": "The collection contains 1 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/bit-pigeonhole153.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/bit-pigeonhole153.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/40679ea89376172ae6165282d3373f1bce883a2c/lean/PEqualNP/Outside/L_pcx_137.lean"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/bit-pigeonhole153.zip"
+    ]
+  },
+  {
+    "slug": "physical-restriction127676",
+    "title": "A conditional lower-bound transfer for L-meta-127676",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A 12-gate physical lower bound for the indicated five-input face would imply 13 for the full function. The completed proofs supply a 13-gate full circuit and 12-gate face circuits.",
+    "detail": "The collection contains 3 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/physical-restriction127676.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/physical-restriction127676.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/physical-restriction127676.zip"
+    ]
+  },
+  {
+    "slug": "two-face127819",
+    "title": "A lower bound of 13 physical gates for L-meta-127819",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Two five-input face bounds yield at least eleven binary gates. A four-row input chain forces two more NOT gates.",
+    "detail": "The collection contains 11 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/two-face127819.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/two-face127819.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/two-face127819.zip"
+    ]
+  },
+  {
+    "slug": "symmetric-star-plane",
+    "title": "A maximal symmetric plane with constant permanent",
+    "topic": "Algebra",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A two-dimensional plane of symmetric perturbations of the all-ones 4 by 4 complex matrix preserves permanent 24. Every symmetric direction extending this plane already lies in it.",
+    "detail": "The collection contains 2 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/symmetric-star-plane.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/symmetric-star-plane.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/symmetric-star-plane.zip"
+    ]
+  },
+  {
+    "slug": "planar-perfect-graphs",
+    "title": "A proposed obstruction to 5-connected planar perfect graphs",
+    "topic": "Graph theory",
+    "kind": "Community review and Lean lemmas",
+    "status": "Open community review",
+    "date": "2026-11-30",
+    "summary": "Sunidhi used Wen-Lian Hsu’s decomposition of planar perfect graphs to propose a negative answer to a question of Licheng Zhang. Two Lean lemmas establish a neighborhood bound in a transitive orientation and a conditional route to bipartiteness.",
+    "detail": "The full deduction depends on the published decomposition and embedding arguments. The review has zero of two qualifying confirmations. Two readers offered partial checks. Sunidhi Ashtekar authored the review and two orientation lemmas. Licheng Zhang posed the question. The underlying decomposition theorem is Wen-Lian Hsu’s.",
+    "links": [
+      [
+        "Upstream record",
+        "https://github.com/lefttosolve2/open-math-agents/issues/137361"
+      ],
+      [
+        "Proof and replay",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/planar-perfect-graphs/REPLAY.md"
+      ],
+      [
+        "Upstream confirmation tally",
+        "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7269354085"
+      ],
+      [
+        "Partial review of the deduction",
+        "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7311751817"
+      ],
+      [
+        "Original question",
+        "https://mathoverflow.net/questions/475406"
+      ],
+      [
+        "Hsu’s decomposition theorem",
+        "https://doi.org/10.1145/23005.31330"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/e8e1d9df1f6b2360e121db86118c63150f9aa6aa/research/PlanarPerfect.lean"
+      ]
+    ],
+    "legacySlug": "planar-perfect-graphs",
+    "artifacts": [
+      "solves/planar-perfect-graphs/PlanarPerfect.lean",
+      "solves/planar-perfect-graphs/REPLAY.md"
+    ]
+  },
+  {
+    "slug": "circuit127679",
+    "title": "A third exact 14-gate six-input table",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "For L-meta-127679, an explicit 12-binary-gate, two-NOT circuit matches the lower bound. The source includes the kernel report for the combined theorem Final127679.",
+    "detail": "The collection contains 57 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/circuit127679.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/circuit127679.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/circuit127679.zip"
+    ]
+  },
+  {
+    "slug": "supplementary-circuit-bounds",
+    "title": "Additional signed-table and circuit constructions",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-03",
+    "summary": "Standalone theorems cover six-input constructions, restricted faces, five-input orientation costs, and the exact eleven-gate minimum for L-meta-128203. The individual statements distinguish construction bounds from exact minima.",
+    "detail": "The collection contains 14 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/supplementary-circuit-bounds.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/supplementary-circuit-bounds.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/supplementary-circuit-bounds.zip"
+    ]
+  },
+  {
+    "slug": "open-goat-128262",
+    "title": "An affine-hull counterexample modulo 4",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "The specified relation on 5 Boolean coordinates differs from its affine hull modulo 4.",
+    "detail": "L-lib-4642 · Affine hulls. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #128262",
+        "https://github.com/open-goat/pequalnp-proofs/pull/128262"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/12981e2cfcc8d8e1b6c8aa02d529b82a881bdf9f/lean/PEqualNP/Outside/L_lib_4642.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/128262/L_lib_4642.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-140258",
+    "title": "An exact 10-gate minimum for L-meta-126467",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 10 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126467 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #140258",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140258"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/0440ab5d4210fd2c9b873e7630f9651a7c5387a5/lean/PEqualNP/Outside/V_meta_126467__k10.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140258#issuecomment-7337274814"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/140258/V_meta_126467__k10.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-140535",
+    "title": "An exact 10-gate minimum for L-meta-126626",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 10 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126626 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #140535",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140535"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/4878486e31e756edcb695f0e0e3bb5633926de67/lean/PEqualNP/Outside/V_meta_126626__k10.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140535#issuecomment-7338604301"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/140535/V_meta_126626__k10.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-141140",
+    "title": "An exact 10-gate minimum for L-meta-126783",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 10 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126783 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #141140",
+        "https://github.com/open-goat/pequalnp-proofs/pull/141140"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/f52c944a7001fa5c0626de75fefce6f0718462bc/lean/PEqualNP/Outside/V_meta_126783__k10.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/141140#issuecomment-7340128523"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/141140/V_meta_126783__k10.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-142943",
+    "title": "An exact 10-gate minimum for L-meta-128360",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 10 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-128360 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #142943",
+        "https://github.com/open-goat/pequalnp-proofs/pull/142943"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/f843f7e801377844419c542c9158719c4e1b5077/lean/PEqualNP/Outside/V_meta_128360__k10.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/142943#issuecomment-7349225061"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/142943/V_meta_128360__k10.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120215",
+    "title": "An exact 11-gate minimum for L-meta-113027",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-03",
+    "summary": "An explicit fan-in-two circuit computes the specified 7-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-113027 · 7-input exact circuit sizes. Checker accepted; credit recorded. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120215",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120215"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/a3c2706b7326c67bc30e595402ed3c12d3e498c1/lean/PEqualNP/Outside/V_meta_113027__k11.lean"
+      ],
+      [
+        "Checker accepted; credit recorded",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120215#issuecomment-7362753513"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120215/V_meta_113027__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-121145",
+    "title": "An exact 11-gate minimum for L-meta-113811",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-03",
+    "summary": "An explicit fan-in-two circuit computes the specified 7-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-113811 · 7-input exact circuit sizes. Checker accepted; credit recorded. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #121145",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121145"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/b01288d99aeb2ea9cbe16aabb592150b3d667ef8/lean/PEqualNP/Outside/V_meta_113811__k11.lean"
+      ],
+      [
+        "Checker accepted; credit recorded",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121145#issuecomment-7362891806"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/121145/V_meta_113811__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-141073",
+    "title": "An exact 11-gate minimum for L-meta-126922",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-03",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126922 · 6-input exact circuit sizes. Checker accepted; credit recorded. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #141073",
+        "https://github.com/open-goat/pequalnp-proofs/pull/141073"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/d8a4f9e4a50406305f3f5950995ee04271926db2/lean/PEqualNP/Outside/V_meta_126922__k11.lean"
+      ],
+      [
+        "Checker accepted; credit recorded",
+        "https://github.com/open-goat/pequalnp-proofs/pull/141073#issuecomment-7364316003"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/141073/V_meta_126922__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-140856",
+    "title": "An exact 11-gate minimum for L-meta-126966",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126966 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #140856",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140856"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/06be03f6478efaa6b9f391660ecb50ce6fd90de4/lean/PEqualNP/Outside/V_meta_126966__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140856#issuecomment-7339824091"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/140856/V_meta_126966__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-143599",
+    "title": "An exact 11-gate minimum for L-meta-128938",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-128938 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #143599",
+        "https://github.com/open-goat/pequalnp-proofs/pull/143599"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/bd1d202571e68fc8087b304de576c647a5b75e8a/lean/PEqualNP/Outside/V_meta_128938__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/143599#issuecomment-7352147123"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/143599/V_meta_128938__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-144155",
+    "title": "An exact 11-gate minimum for L-meta-129245",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-129245 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #144155",
+        "https://github.com/open-goat/pequalnp-proofs/pull/144155"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/12e21995692ba08872248f9b657ebb743a966860/lean/PEqualNP/Outside/V_meta_129245__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/144155#issuecomment-7358800505"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/144155/V_meta_129245__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-145158",
+    "title": "An exact 11-gate minimum for L-meta-129759",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-129759 · 6-input exact circuit sizes. Checker accepted; credit recorded. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #145158",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145158"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/988b8836da471eb1388a24d7e4f49953d35ce6ad/lean/PEqualNP/Outside/V_meta_129759__k11.lean"
+      ],
+      [
+        "Checker accepted; credit recorded",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145158#issuecomment-7359647729"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/145158/V_meta_129759__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-144753",
+    "title": "An exact 11-gate minimum for L-meta-129772",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-129772 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #144753",
+        "https://github.com/open-goat/pequalnp-proofs/pull/144753"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/ce7b217afba46115d2f18ab9e9780831e3ec6601/lean/PEqualNP/Outside/V_meta_129772__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/144753#issuecomment-7355028505"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/144753/V_meta_129772__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-145611",
+    "title": "An exact 11-gate minimum for L-meta-130036",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-130036 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #145611",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145611"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/5ea491ca3bf8c7dcfc9fbd616c195165c00ac7e9/lean/PEqualNP/Outside/V_meta_130036__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145611#issuecomment-7359755148"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/145611/V_meta_130036__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-145338",
+    "title": "An exact 11-gate minimum for L-meta-130173",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 11 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-130173 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #145338",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145338"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/0593065b66eb69f2f8b3d7484cf2962bdabbc0c3/lean/PEqualNP/Outside/V_meta_130173__k11.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145338#issuecomment-7357491319"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/145338/V_meta_130173__k11.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-142452",
+    "title": "An exact 12-gate minimum for L-meta-126651",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 12 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126651 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #142452",
+        "https://github.com/open-goat/pequalnp-proofs/pull/142452"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/ddfe51f893d07576c40dd27dcaae08e59d117d36/lean/PEqualNP/Outside/V_meta_126651__k12.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/142452#issuecomment-7346296888"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/142452/V_meta_126651__k12.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-141277",
+    "title": "An exact 12-gate minimum for L-meta-127037",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 12 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-127037 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #141277",
+        "https://github.com/open-goat/pequalnp-proofs/pull/141277"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/cab808861dd8b2cc506bbd03ecfd22dc7ecce378/lean/PEqualNP/Outside/V_meta_127037__k12.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/141277#issuecomment-7340691137"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/141277/V_meta_127037__k12.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-145657",
+    "title": "An exact 12-gate minimum for L-meta-130011",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 12 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-130011 · 6-input exact circuit sizes. Checker accepted; credit recorded. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #145657",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145657"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/17beb0fafd8ff5e5d4008baed101b93558b90942/lean/PEqualNP/Outside/V_meta_130011__k12.lean"
+      ],
+      [
+        "Checker accepted; credit recorded",
+        "https://github.com/open-goat/pequalnp-proofs/pull/145657#issuecomment-7360150117"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/145657/V_meta_130011__k12.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-139838",
+    "title": "An exact 12-gate representation for matrix 12892652172",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "The six-by-six Boolean matrix encoded by 12892652172 has minimum size 12 in the project’s fan-in-two representation model with twelve input wires. The theorem supplies a circuit and a matching lower bound.",
+    "detail": "L-meta-125207 · Matrix representation. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #139838",
+        "https://github.com/open-goat/pequalnp-proofs/pull/139838"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/13298350595c46654deaeb25a3e6ab22b25f512e/lean/PEqualNP/Outside/V_meta_125207__k12.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/139838#issuecomment-7336893237"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/139838/V_meta_125207__k12.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-139145",
+    "title": "An exact 13-gate representation for matrix 10448640384",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "The six-by-six Boolean matrix encoded by 10448640384 has minimum size 13 in the project’s fan-in-two representation model with twelve input wires. The theorem supplies a circuit and a matching lower bound.",
+    "detail": "L-meta-125385 · Matrix representation. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #139145",
+        "https://github.com/open-goat/pequalnp-proofs/pull/139145"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/ee60e989b1d4f9ebca040cd8f6eea37326013373/lean/PEqualNP/Outside/V_meta_125385__k13.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/139145#issuecomment-7335938658"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/139145/V_meta_125385__k13.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-140459",
+    "title": "An exact 13-gate representation for matrix 7091138991",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "The six-by-six Boolean matrix encoded by 7091138991 has minimum size 13 in the project’s fan-in-two representation model with twelve input wires and at most one NOT. The theorem supplies a circuit and a matching lower bound.",
+    "detail": "L-meta-124828 · Matrix representation. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #140459",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140459"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/ff6b604611676fdbec1953a855f08b2c5022ba19/lean/PEqualNP/Outside/V_meta_124828__k13.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140459#issuecomment-7338224096"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/140459/V_meta_124828__k13.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-139912",
+    "title": "An exact 8-gate minimum for L-meta-126142",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 8 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126142 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #139912",
+        "https://github.com/open-goat/pequalnp-proofs/pull/139912"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/19a139b3c1e3cddda5ec05670467c16d5d1f9031/lean/PEqualNP/Outside/V_meta_126142__k8.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/139912#issuecomment-7337085780"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/139912/V_meta_126142__k8.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-140222",
+    "title": "An exact 9-gate minimum for L-meta-126405",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 9 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-126405 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #140222",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140222"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/92811a836eefe9524ca2cd1f7ee3b33a10c66926/lean/PEqualNP/Outside/V_meta_126405__k9.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/140222#issuecomment-7337332011"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/140222/V_meta_126405__k9.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-142984",
+    "title": "An exact 9-gate minimum for L-meta-128411",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-02",
+    "summary": "An explicit fan-in-two circuit computes the specified 6-input truth table using 9 gates. A matching lower bound applies to every permitted circuit computing that same table.",
+    "detail": "L-meta-128411 · 6-input exact circuit sizes. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #142984",
+        "https://github.com/open-goat/pequalnp-proofs/pull/142984"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/28c62c2f01770a97f7534b764569f40cc09dec99/lean/PEqualNP/Outside/V_meta_128411__k9.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/142984#issuecomment-7349400029"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/142984/V_meta_128411__k9.lean"
+    ]
+  },
+  {
+    "slug": "bounds127913",
+    "title": "An exact five-input face and its full table",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A restricted face of L-meta-127913 needs exactly 12 gates. The six-input gate count lies between 13 and 14.",
+    "detail": "The collection contains 12 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/bounds127913.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/bounds127913.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/bounds127913.zip"
+    ]
+  },
+  {
+    "slug": "seven-input-cofactors",
+    "title": "Circuit lower bounds through seven-input cofactors",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Three restrictions of L-meta-97454 and L-meta-97542 reduce to a known minimum-12 function. The proofs transfer that lower bound across a fixed essential input and constrain the gates that may read it.",
+    "detail": "The collection contains 15 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/seven-input-cofactors.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/seven-input-cofactors.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/40679ea89376172ae6165282d3373f1bce883a2c/lean/PEqualNP/Outside/V_meta_79372__k12.lean"
+      ],
+      [
+        "Related upstream record",
+        "https://github.com/open-goat/pequalnp-proofs/pull/82845"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/seven-input-cofactors.zip"
+    ]
+  },
+  {
+    "slug": "matrix440455019-modular",
+    "title": "Circuit representations for matrix 440455019",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A 14-gate monotone representation and a 13-gate lower bound bracket the original matrix. Nine specified column completions each have monotone minimum 14.",
+    "detail": "The collection contains 427 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/matrix440455019-modular.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/matrix440455019-modular.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/matrix440455019-modular.zip"
+    ]
+  },
+  {
+    "slug": "mango-leaf-disease-classification",
+    "title": "Classification of Mango Leaves Infected by Fungal Disease Anthracnose Using Deep Learning",
+    "topic": "Computer vision",
+    "kind": "Conference paper",
+    "status": "Published",
+    "date": "2021-04-08",
+    "summary": "We developed a convolutional neural network to distinguish healthy mango leaves from those affected by anthracnose. Our evaluation used photographs from farms in Karnataka, Maharashtra, and New Delhi.",
+    "detail": "Across the farm photographs used in our evaluation, the network distinguished healthy leaves from those affected by anthracnose with approximately 96.16% accuracy. 2021 5th International Conference on Computing Methodologies and Communication (ICCMC).",
+    "links": [
+      [
+        "Read the paper",
+        "https://doi.org/10.1109/ICCMC51019.2021.9418383"
+      ],
+      [
+        "Paper notes",
+        "https://sunidhiashtekar.com/papers/mango-leaf-disease-classification/"
+      ]
+    ],
+    "authors": [
+      "Pankaj Kumar",
+      "Sunidhi Ashtekar",
+      "S. S. Jayakrishna",
+      "K. P. Bharath",
+      "P. T. Vanathi",
+      "M. Rajesh Kumar"
+    ]
+  },
+  {
+    "slug": "driver-hand-signals",
+    "title": "Computer Vision Based Vehicle Intension Finding by Understanding Driver Hand Signal",
+    "topic": "Computer vision",
+    "kind": "Conference paper",
+    "status": "Published",
+    "date": "2021-10-24",
+    "summary": "We used AlphaPose to study the gestures drivers make to indicate a left turn, a right turn, or a stop. We evaluated the recognizer on recordings we collected for the study.",
+    "detail": "On our own recordings, the recognizer distinguished left-turn, right-turn, and stop signals with 92.87% accuracy while processing 10 frames per second. 2021 IEEE Mysore Sub Section International Conference (MysuruCon).",
+    "links": [
+      [
+        "Read the paper",
+        "https://doi.org/10.1109/MysuruCon52639.2021.9641601"
+      ],
+      [
+        "Paper notes",
+        "https://sunidhiashtekar.com/papers/driver-hand-signals/"
+      ]
+    ],
+    "authors": [
+      "Suraj Dhalwar",
+      "Sunidhi Ashtekar",
+      "Anuradha Pasupathy",
+      "Nagesh Poojary"
+    ]
+  },
+  {
+    "slug": "multiple-pin-cofactors",
+    "title": "Counting gates removed by multiple fixed inputs",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "For a false-attaining cofactor, the circuit size drops by at least the number of gates reading the fixed pins in a used operand. The same gate counts once when it reads two fixed pins.",
+    "detail": "The collection contains 6 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/multiple-pin-cofactors.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/multiple-pin-cofactors.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/multiple-pin-cofactors.zip"
+    ]
+  },
+  {
+    "slug": "standalone-project-checks",
+    "title": "Eight standalone Lean checks",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-03",
+    "summary": "Four local verifier results and four additional circuit-minimum compiler reports are indexed by assignment and proof digest.",
+    "detail": "The collection contains 8 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/standalone-project-checks.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/standalone-project-checks.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/standalone-project-checks.zip"
+    ]
+  },
+  {
+    "slug": "checked-values",
+    "title": "Eleven exact circuit values with local checker receipts",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "The named matrix-representation and circuit records include full Lean submissions, their exact values, and local verifier manifests. Some coincide with public PRs; the index links the matching submission where applicable.",
+    "detail": "The collection contains 11 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/checked-values.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/checked-values.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/checked-values.zip"
+    ]
+  },
+  {
+    "slug": "open-goat-120289",
+    "title": "Eliminating inversions for L-meta-114364",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114364 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120289",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120289"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/69992e0e25e5c3a237d42cff78dea754f8adeb21/lean/PEqualNP/Outside/L_meta_114364.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120289#issuecomment-7303868648"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120289#issuecomment-7402766554"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120289/L_meta_114364.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120576",
+    "title": "Eliminating inversions for L-meta-114376",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114376 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120576",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120576"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/d423126912d3f66bc3472bcf74054ab6abb5fb74/lean/PEqualNP/Outside/L_meta_114376.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120576#issuecomment-7303869062"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120576#issuecomment-7402812749"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120576/L_meta_114376.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120463",
+    "title": "Eliminating inversions for L-meta-114426",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-11-30",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114426 · Seven-input monotone circuits. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #120463",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120463"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/f28098ff5f058468028f44d22df5a99a1f144bc5/lean/PEqualNP/Outside/L_meta_114426.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120463/L_meta_114426.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-119964",
+    "title": "Eliminating inversions for L-meta-114500",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114500 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #119964",
+        "https://github.com/open-goat/pequalnp-proofs/pull/119964"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/6b12b3054807dc725295bc7a44b2ce842551882a/lean/PEqualNP/Outside/L_meta_114500.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/119964#issuecomment-7303891302"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/119964#issuecomment-7402726263"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/119964/L_meta_114500.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120216",
+    "title": "Eliminating inversions for L-meta-114728",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114728 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120216",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120216"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/6294c114f59241c2eb5ca19d5822515a430292c5/lean/PEqualNP/Outside/L_meta_114728.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120216#issuecomment-7302750054"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120216#issuecomment-7402754861"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120216/L_meta_114728.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120417",
+    "title": "Eliminating inversions for L-meta-114968",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-11-30",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114968 · Seven-input monotone circuits. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #120417",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120417"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/6ac42239f515fb94abd5ce7a6fc7d0a3ba882d9d/lean/PEqualNP/Outside/L_meta_114968.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120417/L_meta_114968.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120391",
+    "title": "Eliminating inversions for L-meta-115086",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115086 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120391",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120391"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/48826a2bcc0309b8c7b04b1719454173b5276ef7/lean/PEqualNP/Outside/L_meta_115086.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120391#issuecomment-7302750161"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120391#issuecomment-7402787397"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120391/L_meta_115086.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120362",
+    "title": "Eliminating inversions for L-meta-115109",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115109 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120362",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120362"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/bf947bc96d6d93139d6135e8f6e2654d27958741/lean/PEqualNP/Outside/L_meta_115109.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120362#issuecomment-7305071975"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120362#issuecomment-7402782716"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120362/L_meta_115109.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-119997",
+    "title": "Eliminating inversions for L-meta-115162",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-11-30",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115162 · Seven-input monotone circuits. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #119997",
+        "https://github.com/open-goat/pequalnp-proofs/pull/119997"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/18f65096b10b11c29969febad1f759485ca38c81/lean/PEqualNP/Outside/L_meta_115162.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/119997/L_meta_115162.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120604",
+    "title": "Eliminating inversions for L-meta-115235",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115235 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120604",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120604"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/14f26bb4bfd7ccbd093f71e90bc849bcfc8f13d0/lean/PEqualNP/Outside/L_meta_115235.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120604#issuecomment-7305071950"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120604#issuecomment-7402817335"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120604/L_meta_115235.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-121154",
+    "title": "Eliminating inversions for L-meta-115272",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115272 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #121154",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121154"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/e199833305dcbeb36b488b7036c036716e2ec58f/lean/PEqualNP/Outside/L_meta_115272.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121154#issuecomment-7304967272"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121154#issuecomment-7402873182"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/121154/L_meta_115272.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120547",
+    "title": "Eliminating inversions for L-meta-115305",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-11-30",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115305 · Seven-input monotone circuits. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #120547",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120547"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/eed62ec6b14550b1af0127bd51747655a03dafc2/lean/PEqualNP/Outside/L_meta_115305.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120547/L_meta_115305.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120323",
+    "title": "Eliminating inversions for L-meta-115320",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-04",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115320 · Seven-input monotone circuits. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120323",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120323"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/f4b2242dbce51d8ce2fd8b7246c72e8c66b1db59/lean/PEqualNP/Outside/L_meta_115320.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120323#issuecomment-7303868665"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120323#issuecomment-7402773306"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120323/L_meta_115320.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120636",
+    "title": "Eliminating inversions for L-meta-115497",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-11-30",
+    "summary": "Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115497 · Seven-input monotone circuits. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #120636",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120636"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/556574d4cd6855b62db164d77ac9201ef60fcb99/lean/PEqualNP/Outside/L_meta_115497.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120636/L_meta_115497.lean"
+    ]
+  },
+  {
+    "slug": "seven-input-family",
+    "title": "Exact gate counts across a seven-input Boolean family",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A 16-member family between two 11-gate endpoints has exact physical gate counts, including every input permutation and Boolean dual. The proof also shows how each valid fresh-input split increases the optimum by one.",
+    "detail": "The collection contains 118 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/seven-input-family.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/seven-input-family.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120215"
+      ],
+      [
+        "Related upstream record",
+        "https://github.com/open-goat/pequalnp-proofs/pull/121145"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/seven-input-family.zip"
+    ]
+  },
+  {
+    "slug": "whole-table-search",
+    "title": "Exact minima for L-meta-127608 and L-meta-127864",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "The first six-input table needs 13 gates and the second needs 14. In each case the lower bound combines a signed binary search with two forced physical NOT gates.",
+    "detail": "The collection contains 30 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/whole-table-search.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/whole-table-search.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/whole-table-search.zip"
+    ]
+  },
+  {
+    "slug": "batch1918-exact",
+    "title": "Five exact six-input circuit sizes",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "L-meta-130599, 130623, 130691 and 130664 have minimum 12. L-meta-130687 has minimum 11. Each theorem proves both existence and optimality.",
+    "detail": "The collection contains 5 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/batch1918-exact.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/batch1918-exact.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/batch1918-exact.zip"
+    ]
+  },
+  {
+    "slug": "additional-six-input-constructions",
+    "title": "Four six-input circuit constructions",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "L-meta-131104, 131115, 131157 and 131181 have explicit circuits with 11, 12, 13 and 13 gates, respectively.",
+    "detail": "The collection contains 4 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/additional-six-input-constructions.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/additional-six-input-constructions.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/e66d19d0542c6241150e2bb8c0b6c0af6aa1e874/lean/PEqualNP/Outside/V_meta_126773__k11.lean"
+      ],
+      [
+        "Related upstream record",
+        "https://github.com/open-goat/pequalnp-proofs/pull/146747"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/additional-six-input-constructions.zip"
+    ]
+  },
+  {
+    "slug": "paid-face-bounds-modular",
+    "title": "Four six-input targets between 12 and 13 gates",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Essential-input restrictions and two required NOTs prove the 12-gate floor for L-meta-127555, 127333, 127308 and 127198. Explicit constructions give the 13-gate ceilings.",
+    "detail": "The collection contains 8 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/paid-face-bounds-modular.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/paid-face-bounds-modular.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/paid-face-bounds-modular.zip"
+    ]
+  },
+  {
+    "slug": "independent-replay-79856",
+    "title": "Independent replay of a published 14-gate certificate",
+    "topic": "Circuit complexity",
+    "kind": "Independent reproduction",
+    "status": "Independently replayed",
+    "date": "2026-12-02",
+    "summary": "Two modules locally recheck Dekelsb’s earlier 14-gate proof for L-meta-79856. The original upstream PR closed after timing out.",
+    "detail": "The collection contains 5 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/independent-replay-79856.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/independent-replay-79856.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/pull/135634"
+      ],
+      [
+        "Related upstream record",
+        "https://github.com/open-goat/pequalnp-proofs/pull/97886"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/independent-replay-79856.zip"
+    ]
+  },
+  {
+    "slug": "plane-cover-limits",
+    "title": "Limits of area and fooling-set bounds for a rectangle cover",
+    "topic": "Combinatorics",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "The specified matrix has 775 zeros and a zero rectangle of area 60. Lean excludes a fooling set of size 14. Separate reproducible native enumerations find maximum rectangle area 60 and maximum fooling-set size six.",
+    "detail": "The collection contains 4 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/plane-cover-limits.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/plane-cover-limits.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/plane-cover-limits.zip"
+    ]
+  },
+  {
+    "slug": "checked-subcubes",
+    "title": "Nine six-bit subcube-cover certificates",
+    "topic": "Combinatorics",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Nine named six-bit relations have local project-checker receipts for lower bounds on the number of axis-aligned subcubes required to cover them.",
+    "detail": "The collection contains 9 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/checked-subcubes.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/checked-subcubes.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/checked-subcubes.zip"
+    ]
+  },
+  {
+    "slug": "graph-library-lemmas",
+    "title": "Nonbacktracking traces on covers of a six-cycle",
+    "topic": "Graph theory",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-03",
+    "summary": "Seven locally checked library statements accompany a general trace formula for powers of the twisted and untwisted nonbacktracking operators, valid over every commutative ring.",
+    "detail": "The collection contains 8 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/graph-library-lemmas.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/graph-library-lemmas.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/pull/147100"
+      ],
+      [
+        "Related upstream record",
+        "https://github.com/open-goat/pequalnp-proofs/pull/147101"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/graph-library-lemmas.zip"
+    ]
+  },
+  {
+    "slug": "matrix-construction-catalog",
+    "title": "One exact matrix minimum and two construction catalogs",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-03",
+    "summary": "Matrix 157270797 has unrestricted fan-in-two minimum 13. Separate Lean modules give witnesses for 26 five-by-five matrices and 98 circuits for 97 six-by-six matrices.",
+    "detail": "The collection contains 3 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/matrix-construction-catalog.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/matrix-construction-catalog.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/matrix-construction-catalog.zip"
+    ]
+  },
+  {
+    "slug": "shared-cell22658443-modular",
+    "title": "One undecided matrix entry and two circuit brackets",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Both fillings of the entry in row 1 and column 1 lead to a represented matrix with fan-in-two gate minimum between 12 and 13.",
+    "detail": "The collection contains 33 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/shared-cell22658443-modular.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/shared-cell22658443-modular.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/shared-cell22658443-modular.zip"
+    ]
+  },
+  {
+    "slug": "pigeonhole-resolution",
+    "title": "Pigeonhole proof length and critical axioms",
+    "topic": "Proof complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "A critical-assignment lower bound and an explicit proof put ordinary PHP(5,4) between 89 and 157 resolution lines. Separate modules study bit encodings, parity queries, and resolution witnesses.",
+    "detail": "The collection contains 17 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/pigeonhole-resolution.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/pigeonhole-resolution.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/pigeonhole-resolution.zip"
+    ]
+  },
+  {
+    "slug": "focus129689",
+    "title": "Polarity costs of six circuit skeletons",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "L-meta-129689 lies between 12 and 13 physical gates. Across six fixed ten-binary-gate layouts the optimal counts of opposite-polarity wires are 3, 3, 3, 3, 4 and 3.",
+    "detail": "The collection contains 15 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/focus129689.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/focus129689.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/focus129689.zip"
+    ]
+  },
+  {
+    "slug": "open-goat-125299",
+    "title": "Removing a NOT gate for L-meta-116747",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 9-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-116747 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #125299",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125299"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/15fd27bfdd12f5c60ee142629162247f7244546c/lean/PEqualNP/Outside/L_meta_116747.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125299/L_meta_116747.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125785",
+    "title": "Removing a NOT gate for L-meta-117315",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 14-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-117315 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #125785",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125785"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/74d47543f47a1c8224b245944232f46b8a5b64f3/lean/PEqualNP/Outside/L_meta_117315.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125785#issuecomment-7318515166"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125785#issuecomment-7325082233"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125785/L_meta_117315.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125849",
+    "title": "Removing a NOT gate for L-meta-117349",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 14-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-117349 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #125849",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125849"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/7c57bb8b003136125c6110b0ea27b7f221235fa1/lean/PEqualNP/Outside/L_meta_117349.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125849#issuecomment-7313643415"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125849/L_meta_117349.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125556",
+    "title": "Removing a NOT gate for L-meta-117999",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 12-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-117999 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #125556",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125556"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/5f7c540d8377614a30f0ece73c649a9b4daef2fd/lean/PEqualNP/Outside/L_meta_117999.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125556/L_meta_117999.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125724",
+    "title": "Removing a NOT gate for L-meta-118627",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 14-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-118627 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #125724",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125724"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/2b7616d8d66411c64c30360f167cc95e593d0d78/lean/PEqualNP/Outside/L_meta_118627.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125724#issuecomment-7313560543"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125724/L_meta_118627.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125666",
+    "title": "Removing a NOT gate for L-meta-118915",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 15-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-118915 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #125666",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125666"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/13b2fbbfaf10413dbeb88756605600919f394176/lean/PEqualNP/Outside/L_meta_118915.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125666#issuecomment-7318182924"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125666#issuecomment-7321671794"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125666/L_meta_118915.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126511",
+    "title": "Removing a NOT gate for L-meta-118973",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 16-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-118973 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #126511",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126511"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/b8f7780fda53ef27784aa4680a698c6615891c9e/lean/PEqualNP/Outside/L_meta_118973.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126511#issuecomment-7323730314"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126511/L_meta_118973.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126095",
+    "title": "Removing a NOT gate for L-meta-119009",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 16-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119009 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126095",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126095"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/f91150ac1316facfdd2778ebc3fda01439261243/lean/PEqualNP/Outside/L_meta_119009.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126095#issuecomment-7319139791"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126095#issuecomment-7323229390"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126095/L_meta_119009.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126418",
+    "title": "Removing a NOT gate for L-meta-119027",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 16-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119027 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126418",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126418"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/d28d237b8067b0353299e605e0a22d894b10d8a7/lean/PEqualNP/Outside/L_meta_119027.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126418#issuecomment-7322861938"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126418#issuecomment-7325007928"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126418/L_meta_119027.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126043",
+    "title": "Removing a NOT gate for L-meta-119029",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 16-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119029 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #126043",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126043"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/bbe367b1783d76fce2dea45147e6bb4e773802f0/lean/PEqualNP/Outside/L_meta_119029.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126043#issuecomment-7319023013"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126043/L_meta_119029.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126565",
+    "title": "Removing a NOT gate for L-meta-119087",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119087 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #126565",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126565"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/b98364e28eade4f1c03eae2ffc091a69992746bc/lean/PEqualNP/Outside/L_meta_119087.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126565/L_meta_119087.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126361",
+    "title": "Removing a NOT gate for L-meta-119091",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119091 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126361",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126361"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/a7eac28bc77248a1ab46e219a1408da23708b67b/lean/PEqualNP/Outside/L_meta_119091.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126361#issuecomment-7320655631"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126361#issuecomment-7324997320"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126361/L_meta_119091.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126152",
+    "title": "Removing a NOT gate for L-meta-119095",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119095 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126152",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126152"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/426068a9bc76c79af13eca6ad2a2a023dd1597b9/lean/PEqualNP/Outside/L_meta_119095.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126152#issuecomment-7313891459"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126152/L_meta_119095.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125975",
+    "title": "Removing a NOT gate for L-meta-119141",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 18-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119141 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #125975",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125975"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/af18eabfadaf10fc84d73e9d17487c0c5b6a0154/lean/PEqualNP/Outside/L_meta_119141.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125975#issuecomment-7318931498"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125975/L_meta_119141.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-125911",
+    "title": "Removing a NOT gate for L-meta-119177",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 19-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119177 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #125911",
+        "https://github.com/open-goat/pequalnp-proofs/pull/125911"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/655b4fa9e001c57ad210a65dcfc467b3eb4b4edc/lean/PEqualNP/Outside/L_meta_119177.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/125911/L_meta_119177.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126197",
+    "title": "Removing a NOT gate for L-meta-119207",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 21-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119207 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126197",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126197"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/38b87e3d7d41a67ce7a3ab75d3cf88ca7886ffaa/lean/PEqualNP/Outside/L_meta_119207.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126197#issuecomment-7314048670"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126197/L_meta_119207.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126250",
+    "title": "Removing a NOT gate for L-meta-119217",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 22-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119217 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #126250",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126250"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/58a60523b56ce15de4b8532ccde19177446943b3/lean/PEqualNP/Outside/L_meta_119217.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126250/L_meta_119217.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126945",
+    "title": "Removing a NOT gate for L-meta-119546",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 13-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119546 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126945",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126945"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/a96be9ad7071121c2f7c34dca263878c6ac00ddb/lean/PEqualNP/Outside/L_meta_119546.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126945#issuecomment-7324575073"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126945#issuecomment-7325143919"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126945/L_meta_119546.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-126813",
+    "title": "Removing a NOT gate for L-meta-119808",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 14-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-119808 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126813",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126813"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/d8aa84038d87984bccbff3738f81ede74283f97e/lean/PEqualNP/Outside/L_meta_119808.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126813#issuecomment-7324406683"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126813#issuecomment-7325127348"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126813/L_meta_119808.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-127839",
+    "title": "Removing a NOT gate for L-meta-120272",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 15-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-120272 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #127839",
+        "https://github.com/open-goat/pequalnp-proofs/pull/127839"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/f1ef00906be1213aab780f76c3a2563782576c11/lean/PEqualNP/Outside/L_meta_120272.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/127839/L_meta_120272.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-129049",
+    "title": "Removing a NOT gate for L-meta-120842",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 19-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-120842 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #129049",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129049"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/0f528cf8538775632968d41ecf3a408fdc30cd9e/lean/PEqualNP/Outside/L_meta_120842.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129049#issuecomment-7324958500"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/129049/L_meta_120842.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-128531",
+    "title": "Removing a NOT gate for L-meta-120868",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 20-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-120868 · Graph edge predicates. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #128531",
+        "https://github.com/open-goat/pequalnp-proofs/pull/128531"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/8bcff5cf840f22ba500bd000c792ac1509a7127c/lean/PEqualNP/Outside/L_meta_120868.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/128531/L_meta_120868.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-128808",
+    "title": "Removing a NOT gate for L-meta-121472",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-121472 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #128808",
+        "https://github.com/open-goat/pequalnp-proofs/pull/128808"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/9c499ba55ae5cbd90906fa2e7e2048e0a93250bc/lean/PEqualNP/Outside/L_meta_121472.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/128808#issuecomment-7324934685"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/128808/L_meta_121472.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-129387",
+    "title": "Removing a NOT gate for L-meta-121488",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-121488 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #129387",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129387"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/b070d147fa2da068d32b8b021f6ba58808073a90/lean/PEqualNP/Outside/L_meta_121488.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129387#issuecomment-7324992406"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/129387/L_meta_121488.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-129516",
+    "title": "Removing a NOT gate for L-meta-121906",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-121906 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #129516",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129516"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/48c265fa97847649f07f7ab18f01166f24db68ae/lean/PEqualNP/Outside/L_meta_121906.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129516#issuecomment-7326432929"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/129516/L_meta_121906.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-129567",
+    "title": "Removing a NOT gate for L-meta-122488",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 17-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-122488 · Graph edge predicates. Checker accepted. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #129567",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129567"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/7c6073b20fdb08f003e2e497e14dc8f021deff28/lean/PEqualNP/Outside/L_meta_122488.lean"
+      ],
+      [
+        "Checker accepted",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129567#issuecomment-7326438112"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/129567/L_meta_122488.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-129453",
+    "title": "Removing a NOT gate for L-meta-122568",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Accepted without merge",
+    "date": "2026-12-01",
+    "summary": "For the specified eight-vertex, 18-edge graph, every fan-in-two circuit with at most one NOT gate that detects a selected edge admits an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-122568 · Graph edge predicates. Checker accepted; another proof merged. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #129453",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129453"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/4665baccf15160fe96f07debd47b26db92e6a801/lean/PEqualNP/Outside/L_meta_122568.lean"
+      ],
+      [
+        "Checker accepted; another proof merged",
+        "https://github.com/open-goat/pequalnp-proofs/pull/129453#issuecomment-7325030327"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/129453/L_meta_122568.lean"
+    ]
+  },
+  {
+    "slug": "restricted-stock-bounds",
+    "title": "Restricted-stock bounds for four six-input functions",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "The modular proofs give bounds of 13–14 for L-meta-127826 and 12–13 for L-meta-127676. Their earlier 12–13 brackets for L-meta-127196 and 127206 are sharpened to 13 by the separate exact proof.",
+    "detail": "The collection contains 23 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/restricted-stock-bounds.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/restricted-stock-bounds.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/restricted-stock-bounds.zip"
+    ]
+  },
+  {
+    "slug": "upper-construction-wave",
+    "title": "Six-input upper bounds from published wiring",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Explicit circuits adapted from the cited sources are checked on all 64 inputs. The table identifies each gate cap and the achieved witness size.",
+    "detail": "The collection contains 1 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/upper-construction-wave.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/upper-construction-wave.md"
+      ],
+      [
+        "Related upstream source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/e66d19d0542c6241150e2bb8c0b6c0af6aa1e874/lean/PEqualNP/Outside/V_meta_127067__k12.lean"
+      ],
+      [
+        "Related upstream record",
+        "https://github.com/open-goat/pequalnp-proofs/blob/e66d19d0542c6241150e2bb8c0b6c0af6aa1e874/lean/PEqualNP/Outside/V_meta_127398__k12.lean"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/upper-construction-wave.zip"
+    ]
+  },
+  {
+    "slug": "physical-frontier",
+    "title": "Sound deduplication in physical-circuit searches",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Retaining one copy of each reachable live-wire stock per remaining budget preserves search completeness. Separate lemmas justify first-successor splitting and layer certificates.",
+    "detail": "The collection contains 12 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/physical-frontier.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/physical-frontier.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/physical-frontier.zip"
+    ]
+  },
+  {
+    "slug": "twelve-signed-tables128028",
+    "title": "Twelve signed variants with minimum 11",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "All twelve signed variants of six-input table 17908837404522639615 have exact physical gate count eleven.",
+    "detail": "The collection contains 4 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/twelve-signed-tables128028.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/twelve-signed-tables128028.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/twelve-signed-tables128028.zip"
+    ]
+  },
+  {
+    "slug": "candidate13-replay",
+    "title": "Two exact 13-gate minima",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "Standalone Lean proofs and compiler reports give minimum 13 for L-meta-127196 and L-meta-127206.",
+    "detail": "The collection contains 16 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/candidate13-replay.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/candidate13-replay.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/candidate13-replay.zip"
+    ]
+  },
+  {
+    "slug": "copied-row-minimum",
+    "title": "Two exact gate budgets for copied rows",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "With s distinguished rows and o ordinary rows, 2 ≤ s ≤ o, the physical circuit minimum is s+3, achievable with at most one NOT. The AND/OR-only minimum on the same inputs is s+o+1.",
+    "detail": "The collection contains 34 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/copied-row-minimum.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/copied-row-minimum.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/copied-row-minimum.zip"
+    ]
+  },
+  {
+    "slug": "open-goat-146921",
+    "title": "Two NOT gates are necessary for L-meta-131287",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-03",
+    "summary": "Every fan-in-two circuit computing the specified six-input truth table requires at least two NOT gates.",
+    "detail": "L-meta-131287 · Negation lower bounds. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #146921",
+        "https://github.com/open-goat/pequalnp-proofs/pull/146921"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/f23c7e408e8fb4cf078c5a89d19f7102ec164127/lean/PEqualNP/Outside/L_meta_131287.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/146921/L_meta_131287.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-146893",
+    "title": "Two NOT gates are necessary for L-meta-131304",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Merged",
+    "date": "2026-12-03",
+    "summary": "Every fan-in-two circuit computing the specified six-input truth table requires at least two NOT gates.",
+    "detail": "L-meta-131304 · Negation lower bounds. The upstream project merged this proof.",
+    "links": [
+      [
+        "Pull request #146893",
+        "https://github.com/open-goat/pequalnp-proofs/pull/146893"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/open-goat/pequalnp-proofs/blob/b977e8be64a092e73eefdd25177e211153a5425b/lean/PEqualNP/Outside/L_meta_131304.lean"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/146893/L_meta_131304.lean"
+    ]
+  },
+  {
+    "slug": "two-fourteen-gate-constructions",
+    "title": "Two six-input tables with exact minimum 14",
+    "topic": "Circuit complexity",
+    "kind": "Lean proof collection",
+    "status": "Locally checked",
+    "date": "2026-12-02",
+    "summary": "L-meta-127441 and L-meta-128108 each admit a circuit with 12 binary gates and two NOT gates. Matching modular lower bounds rule out all smaller physical circuits.",
+    "detail": "The collection contains 56 Lean source files. The bundle index identifies individual files and their checksums.",
+    "links": [
+      [
+        "Proof bundle",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/solves/circuits/two-fourteen-gate-constructions.zip"
+      ],
+      [
+        "Collection contents",
+        "https://github.com/sunidhiashtekar/discoveries/blob/main/catalog/bundles/two-fourteen-gate-constructions.md"
+      ]
+    ],
+    "artifacts": [
+      "solves/circuits/two-fourteen-gate-constructions.zip"
+    ]
+  },
+  {
+    "slug": "open-goat-126869",
+    "title": "An affine-hull counterexample modulo 2",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Retired before check",
+    "date": "2026-12-01",
+    "summary": "Submitted claim: The specified relation on 4 Boolean coordinates differs from its affine hull modulo 2.",
+    "detail": "L-lib-3620 · Affine hulls. Unit retired before checking. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #126869",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126869"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/f3ae825ca0b4ec0272ffb04b5c89a1cefa23ad57/lean/PEqualNP/Outside/L_lib_3620.lean"
+      ],
+      [
+        "Unit retired before checking",
+        "https://github.com/open-goat/pequalnp-proofs/pull/126869#issuecomment-7323308900"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/126869/L_lib_3620.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120389",
+    "title": "Eliminating inversions for L-meta-114992",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Intake declined",
+    "date": "2026-12-05",
+    "summary": "Submitted claim: Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-114992 · Seven-input monotone circuits. Intake declined before build. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120389",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120389"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/e99a2805d777b9305edc5ac47c54f228fb2a1f22/lean/PEqualNP/Outside/L_meta_114992.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120389#issuecomment-7302750216"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120389/L_meta_114992.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120182",
+    "title": "Eliminating inversions for L-meta-115285",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Intake declined",
+    "date": "2026-12-05",
+    "summary": "Submitted claim: Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115285 · Seven-input monotone circuits. Intake declined before build. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120182",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120182"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/925db02622a515ebedabde605995892df851a1b1/lean/PEqualNP/Outside/L_meta_115285.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120182#issuecomment-7302625150"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120182/L_meta_115285.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120505",
+    "title": "Eliminating inversions for L-meta-115302",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Intake declined",
+    "date": "2026-12-05",
+    "summary": "Submitted claim: Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115302 · Seven-input monotone circuits. Intake declined before build. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120505",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120505"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/6ea1b5b48564b6c3aac5f41e950645b81472bff2/lean/PEqualNP/Outside/L_meta_115302.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120505#issuecomment-7303769364"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120505/L_meta_115302.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120258",
+    "title": "Eliminating inversions for L-meta-115352",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Intake declined",
+    "date": "2026-12-05",
+    "summary": "Submitted claim: Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115352 · Seven-input monotone circuits. Intake declined before build. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120258",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120258"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/580c61c819a8b62db1ad45d721e792c8148c0215/lean/PEqualNP/Outside/L_meta_115352.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120258#issuecomment-7302750038"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120258/L_meta_115352.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120440",
+    "title": "Eliminating inversions for L-meta-115389",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Intake declined",
+    "date": "2026-12-05",
+    "summary": "Submitted claim: Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115389 · Seven-input monotone circuits. Intake declined before build. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120440",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120440"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/c31d806688262bcb896eb70b4768786ec22897e2/lean/PEqualNP/Outside/L_meta_115389.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120440#issuecomment-7303768147"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120440/L_meta_115389.lean"
+    ]
+  },
+  {
+    "slug": "open-goat-120037",
+    "title": "Eliminating inversions for L-meta-115430",
+    "topic": "Circuit complexity",
+    "kind": "Lean submission",
+    "status": "Intake declined",
+    "date": "2026-12-05",
+    "summary": "Submitted claim: Every fan-in-two AND/OR/NOT circuit computing this seven-input truth table has an AND/OR circuit of equal or smaller size.",
+    "detail": "L-meta-115430 · Seven-input monotone circuits. Intake declined before build. The pull request closed without merge.",
+    "links": [
+      [
+        "Pull request #120037",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120037"
+      ],
+      [
+        "Pinned Lean source",
+        "https://github.com/sunidhiashtekar/pequalnp-proofs/blob/551288e574000e89385e64e9c809d5e617abab54/lean/PEqualNP/Outside/L_meta_115430.lean"
+      ],
+      [
+        "Intake declined before build",
+        "https://github.com/open-goat/pequalnp-proofs/pull/120037#issuecomment-7303868287"
+      ]
+    ],
+    "project": "small-circuits",
+    "artifacts": [
+      "evidence/small-circuits/upstream/120037/L_meta_115430.lean"
+    ]
+  }
+]

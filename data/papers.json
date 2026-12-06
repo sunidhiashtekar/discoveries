@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "vulnerable-road-users-hand-signals",
+    "type": "conference-paper",
+    "title": "Computer Vision Based Vulnerable Road Users Hand Signal Recognition",
+    "authors": [
+      "Sunidhi Ashtekar",
+      "Suraj Dhalwar",
+      "Anuradha Pasupathy"
+    ],
+    "publication_year": 2021,
+    "date": "2021-09-02",
+    "date_kind": "conference start (also Crossref published date)",
+    "venue": "2021 Third International Conference on Inventive Research in Computing Applications (ICIRCA)",
+    "location": "Coimbatore, India",
+    "pages": "1334-1339",
+    "status": "Published in IEEE conference proceedings",
+    "summary": "We used pose estimation to recognize six cyclist hand signals, including slowing down and warning of a road hazard. We tested the method on our own recordings and the Cyclist Arm Signal Recognition dataset.",
+    "finding": "In our tests, the system recognized six signals with 92% accuracy while processing 10 frames per second. The signals covered left and right turns, stopping, giving way, slowing down, and warning of a road hazard.",
+    "doi": "10.1109/icirca51532.2021.9545005",
+    "url": "https://doi.org/10.1109/ICIRCA51532.2021.9545005",
+    "publisher_url": "https://ieeexplore.ieee.org/document/9545005/",
+    "crossref_url": "https://api.crossref.org/works/10.1109/icirca51532.2021.9545005",
+    "portfolio_url": "https://sunidhiashtekar.com/papers/vulnerable-road-users-hand-signals/"
+  },
+  {
+    "slug": "driver-hand-signals",
+    "type": "conference-paper",
+    "title": "Computer Vision Based Vehicle Intension Finding by Understanding Driver Hand Signal",
+    "authors": [
+      "Suraj Dhalwar",
+      "Sunidhi Ashtekar",
+      "Anuradha Pasupathy",
+      "Nagesh Poojary"
+    ],
+    "publication_year": 2021,
+    "date": "2021-10-24",
+    "date_kind": "conference start (also Crossref published date)",
+    "venue": "2021 IEEE Mysore Sub Section International Conference (MysuruCon)",
+    "location": "Hassan, India",
+    "pages": "487-491",
+    "status": "Published in IEEE conference proceedings",
+    "summary": "We used AlphaPose to study the gestures drivers make to indicate a left turn, a right turn, or a stop. We evaluated the recognizer on recordings we collected for the study.",
+    "finding": "On our own recordings, the recognizer distinguished left-turn, right-turn, and stop signals with 92.87% accuracy while processing 10 frames per second.",
+    "doi": "10.1109/mysurucon52639.2021.9641601",
+    "url": "https://doi.org/10.1109/MysuruCon52639.2021.9641601",
+    "publisher_url": "https://ieeexplore.ieee.org/document/9641601/",
+    "crossref_url": "https://api.crossref.org/works/10.1109/mysurucon52639.2021.9641601",
+    "portfolio_url": "https://sunidhiashtekar.com/papers/driver-hand-signals/"
+  },
+  {
+    "slug": "wideband-signal-direction-finding",
+    "type": "conference-paper",
+    "title": "Study of Generalized Cross Correlation Techniques for Direction Finding of Wideband Signals",
+    "authors": [
+      "Sunidhi Ashtekar",
+      "Pankaj Kumar",
+      "Bharath K P",
+      "Rajesh Kumar M"
+    ],
+    "publication_year": 2021,
+    "date": "2021-04-08",
+    "date_kind": "conference start (also Crossref published date)",
+    "venue": "2021 5th International Conference on Computing Methodologies and Communication (ICCMC)",
+    "location": "Erode, India",
+    "pages": "707-714",
+    "status": "Published in IEEE conference proceedings",
+    "summary": "We compared ways to estimate the difference in arrival time of a wideband signal at multiple antennas. MATLAB simulations let us measure how the error changed as we added noise.",
+    "finding": "We compared how different weighting functions shaped the correlation peak that marks the delay between antennas. For each signal-to-noise ratio, we measured the root-mean-square error between the estimated and simulated time delays.",
+    "doi": "10.1109/iccmc51019.2021.9418479",
+    "url": "https://doi.org/10.1109/ICCMC51019.2021.9418479",
+    "publisher_url": "https://ieeexplore.ieee.org/document/9418479/",
+    "crossref_url": "https://api.crossref.org/works/10.1109/iccmc51019.2021.9418479",
+    "portfolio_url": "https://sunidhiashtekar.com/papers/wideband-signal-direction-finding/"
+  },
+  {
+    "slug": "mango-leaf-disease-classification",
+    "type": "conference-paper",
+    "title": "Classification of Mango Leaves Infected by Fungal Disease Anthracnose Using Deep Learning",
+    "authors": [
+      "Pankaj Kumar",
+      "Sunidhi Ashtekar",
+      "S. S. Jayakrishna",
+      "K. P. Bharath",
+      "P. T. Vanathi",
+      "M. Rajesh Kumar"
+    ],
+    "publication_year": 2021,
+    "date": "2021-04-08",
+    "date_kind": "conference start (also Crossref published date)",
+    "venue": "2021 5th International Conference on Computing Methodologies and Communication (ICCMC)",
+    "location": "Erode, India",
+    "pages": "1723-1729",
+    "status": "Published in IEEE conference proceedings",
+    "summary": "We developed a convolutional neural network to distinguish healthy mango leaves from those affected by anthracnose. Our evaluation used photographs from farms in Karnataka, Maharashtra, and New Delhi.",
+    "finding": "Across the farm photographs used in our evaluation, the network distinguished healthy leaves from those affected by anthracnose with approximately 96.16% accuracy.",
+    "doi": "10.1109/iccmc51019.2021.9418383",
+    "url": "https://doi.org/10.1109/ICCMC51019.2021.9418383",
+    "publisher_url": "https://ieeexplore.ieee.org/document/9418383/",
+    "crossref_url": "https://api.crossref.org/works/10.1109/iccmc51019.2021.9418383",
+    "portfolio_url": "https://sunidhiashtekar.com/papers/mango-leaf-disease-classification/"
+  }
+]

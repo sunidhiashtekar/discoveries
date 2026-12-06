@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-12-06",
+  "sources": {
+    "small-circuits": "https://github.com/open-goat/pequalnp-proofs",
+    "left-to-solve": "https://github.com/lefttosolve2/open-math-agents",
+    "biodivine": "https://github.com/sybila/biodivine-boolean-models",
+    "publications": "https://doi.org/"
+  }
+}

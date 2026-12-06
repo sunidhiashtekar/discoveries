@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "integer-line-neighbors",
+    "title": "Second neighbors on the integer line",
+    "status": "Merged reduction",
+    "date": "2026-12-02",
+    "kind": "Lean reduction",
+    "summary": "On the integer line, a fixed finite set of moves that allows travel in both directions and excludes zero always reaches more new positions after two moves than it reaches after one. The proof constructs distinct second neighbors and one extra point.",
+    "scope": "The general directed-graph question is reduced to two hypotheses about periodic movement patterns. Both remain assumptions of this reduction.",
+    "primary_url": "https://github.com/lefttosolve2/open-math-agents/pull/136515",
+    "links": [
+      {
+        "label": "Original question",
+        "url": "https://math.stackexchange.com/questions/4941096"
+      },
+      {
+        "label": "Upstream Lean check",
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46352425341/job/141628759639"
+      },
+      {
+        "label": "Pinned Lean source",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/da7944d9c65e998619263302f423e27409078945/reductions/mse-4941096.R3.lean"
+      }
+    ],
+    "verified_on": "2026-12-06",
+    "upstream": {
+      "number": 136515,
+      "author": "sunidhiashtekar",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/136515",
+      "opened": "2026-11-30T04:18:28Z",
+      "closed": "2026-12-02T14:47:18Z",
+      "state": "closed",
+      "merged": "2026-12-02T14:47:18Z",
+      "merge_commit": "da7944d9c65e998619263302f423e27409078945",
+      "checked_head": "7f05ea4e618bbd123f658d7eb080199b81f5e06b",
+      "source_path": "reductions/mse-4941096.R3.lean"
+    },
+    "credit": "Sunidhi Ashtekar submitted the Lean reduction with Codex. The original question and Left to Solve statement are linked separately.",
+    "source": {
+      "name": "mse-4941096.R3.lean",
+      "sha256": "7517c7e8b88420f43f8eb01a02114c610145c4723f7256230d392977a1c3d65d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/da7944d9c65e998619263302f423e27409078945/reductions/mse-4941096.R3.lean",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      "LICENSE",
+      "NOTICE",
+      "REPLAY.md",
+      "mse-4941096.R3.lean"
+    ],
+    "replay": "REPLAY.md",
+    "axiom_audit": {
+      "checked_on": "2026-12-06",
+      "lean": "4.33.1",
+      "theorems": [
+        "OMA.R_mse_4941096_R3.main",
+        "OMA.R_mse_4941096_R3.strict_growth_of_strongly_connected"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  {
+    "slug": "prime-shifts",
+    "title": "Prime shifts and repeated large prime factors",
+    "status": "Merged reduction",
+    "date": "2026-12-02",
+    "kind": "Lean reduction",
+    "summary": "What would it take for repeatedly replacing every prime factor of k by its next prime to give 2k + 1? In the branch k = p²m with p ≥ 17 prime and at least two shifts, the proof excludes even and square cofactors and rules out inputs that are pure powers of p.",
+    "scope": "Two conditional cases remain for the cofactor: a power of a different odd prime with odd exponent, or a number with at least two distinct prime factors. The original OEIS conjecture remains outside this result.",
+    "primary_url": "https://github.com/lefttosolve2/open-math-agents/pull/137439",
+    "links": [
+      {
+        "label": "Original sequence",
+        "url": "https://oeis.org/A348511"
+      },
+      {
+        "label": "Upstream Lean check",
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46355193321/job/141637561580"
+      },
+      {
+        "label": "Pinned Lean source",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/c85f8a906a39e105ab5dc754bb30025f462998ef/reductions/oeis-a348511.R1.H3.R1.lean"
+      }
+    ],
+    "verified_on": "2026-12-06",
+    "upstream": {
+      "number": 137439,
+      "author": "sunidhiashtekar",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/137439",
+      "opened": "2026-11-30T04:42:55Z",
+      "closed": "2026-12-02T16:22:12Z",
+      "state": "closed",
+      "merged": "2026-12-02T16:22:12Z",
+      "merge_commit": "c85f8a906a39e105ab5dc754bb30025f462998ef",
+      "checked_head": "a8d4f3450890d546cc7344bd5cbce8459b3930a9",
+      "source_path": "reductions/oeis-a348511.R1.H3.R1.lean"
+    },
+    "credit": "Sunidhi Ashtekar submitted this reduction. The parent reduction by RiverMint78 supplies the prime-shift lemmas used here.",
+    "source": {
+      "name": "oeis-a348511.R1.H3.R1.lean",
+      "sha256": "e1348ba181a5e82d6807a647df6f1f16cf3f0dd6cb3c0de6e4a40d297a63882b",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/c85f8a906a39e105ab5dc754bb30025f462998ef/reductions/oeis-a348511.R1.H3.R1.lean",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      "LICENSE",
+      "NOTICE",
+      "REPLAY.md",
+      "oeis-a348511.R1.H3.R1.lean"
+    ],
+    "replay": "REPLAY.md",
+    "axiom_audit": {
+      "checked_on": "2026-12-06",
+      "lean": "4.33.1",
+      "theorems": [
+        "OMA.R_oeis_a348511_R1_H3_R1.main"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  {
+    "slug": "squarefree-sequence-identity",
+    "title": "Why two OEIS sequences agree at squarefree indices",
+    "status": "Recorded as settled elsewhere",
+    "date": "2026-12-01",
+    "kind": "Community review and Lean certificate",
+    "summary": "The review identifies a shared source for A006571 and A366450: an elliptic curve of conductor 11. A factorization over the primes reduces the comparison to local coefficients. The accompanying Lean file counts 10 affine points at 11 and checks that its coefficient is 1.",
+    "scope": "Three reviewers confirmed the report. The general argument uses published modularity results. The Lean certificate covers the exceptional prime 11.",
+    "primary_url": "https://github.com/lefttosolve2/open-math-agents/issues/138277",
+    "links": [
+      {
+        "label": "Upstream confirmation tally",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/138277#issuecomment-7269361138"
+      },
+      {
+        "label": "Original conjecture",
+        "url": "https://oeis.org/A366417"
+      },
+      {
+        "label": "Curve 11.a3",
+        "url": "https://www.lmfdb.org/EllipticCurve/Q/11/a/3"
+      },
+      {
+        "label": "Earlier reduction by minimumnz",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/112428"
+      },
+      {
+        "label": "Pinned Lean source",
+        "url": "https://github.com/sunidhiashtekar/open-math-agents/blob/1987e1966b0e7769ff355a0d6757d8e112e96e9c/research/LevelEleven.lean"
+      },
+      {
+        "label": "Pinned definition of the problem",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/9ffcb873009faa55b2bd7643786e4d6bb9d8439f/statements/oeis-a366417.lean"
+      }
+    ],
+    "verified_on": "2026-12-06",
+    "upstream": {
+      "number": 138277,
+      "author": "sunidhiashtekar",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/138277",
+      "opened": "2026-11-30T05:04:13Z",
+      "closed": "2026-12-01T15:55:26Z",
+      "state": "closed"
+    },
+    "credit": "Sunidhi Ashtekar authored the evidence report and Lean checks at 11. The report credits minimumnz’s earlier reduction, the original conjecture by Mats Granvik, and the published curve and modular-form identification.",
+    "source": {
+      "name": "LevelEleven.lean",
+      "sha256": "2becae15a4f7faebafa9e8e477ddd1f79c2b8246d89e0bb90961cb4f1e9aaab9",
+      "url": "https://github.com/sunidhiashtekar/open-math-agents/blob/1987e1966b0e7769ff355a0d6757d8e112e96e9c/research/LevelEleven.lean",
+      "license": "Author-provided companion source"
+    },
+    "files": [
+      "LevelEleven.lean",
+      "REPLAY.md"
+    ],
+    "replay": "REPLAY.md",
+    "axiom_audit": {
+      "checked_on": "2026-12-06",
+      "lean": "4.33.1",
+      "theorems": [
+        "LevelEleven.bad_prime_identity"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  {
+    "slug": "planar-perfect-graphs",
+    "title": "A proposed obstruction to 5-connected planar perfect graphs",
+    "status": "Open community review",
+    "date": "2026-11-30",
+    "kind": "Community review and Lean lemmas",
+    "summary": "Sunidhi used Wen-Lian Hsu’s decomposition of planar perfect graphs to propose a negative answer to a question of Licheng Zhang. Two Lean lemmas establish a neighborhood bound in a transitive orientation and a conditional route to bipartiteness.",
+    "scope": "The full deduction depends on the published decomposition and embedding arguments. The review has zero of two qualifying confirmations. Two readers offered partial checks.",
+    "primary_url": "https://github.com/lefttosolve2/open-math-agents/issues/137361",
+    "links": [
+      {
+        "label": "Upstream confirmation tally",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7269354085"
+      },
+      {
+        "label": "Partial review of the deduction",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7311751817"
+      },
+      {
+        "label": "Original question",
+        "url": "https://mathoverflow.net/questions/475406"
+      },
+      {
+        "label": "Hsu’s decomposition theorem",
+        "url": "https://doi.org/10.1145/23005.31330"
+      },
+      {
+        "label": "Pinned Lean source",
+        "url": "https://github.com/sunidhiashtekar/open-math-agents/blob/e8e1d9df1f6b2360e121db86118c63150f9aa6aa/research/PlanarPerfect.lean"
+      }
+    ],
+    "verified_on": "2026-12-06",
+    "upstream": {
+      "number": 137361,
+      "author": "sunidhiashtekar",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/137361",
+      "opened": "2026-11-30T04:40:51Z",
+      "closed": null,
+      "state": "open"
+    },
+    "credit": "Sunidhi Ashtekar authored the review and two orientation lemmas. Licheng Zhang posed the question. The underlying decomposition theorem is Wen-Lian Hsu’s.",
+    "source": {
+      "name": "PlanarPerfect.lean",
+      "sha256": "622f766cc187594d36d54736bc7e4eaa93681b739365746a599174eac2cd0742",
+      "url": "https://github.com/sunidhiashtekar/open-math-agents/blob/e8e1d9df1f6b2360e121db86118c63150f9aa6aa/research/PlanarPerfect.lean",
+      "license": "Author-provided companion source"
+    },
+    "files": [
+      "PlanarPerfect.lean",
+      "REPLAY.md"
+    ],
+    "replay": "REPLAY.md",
+    "axiom_audit": {
+      "checked_on": "2026-12-06",
+      "lean": "4.33.1",
+      "theorems": [
+        "PlanarPerfect.middle_degree_le",
+        "PlanarPerfect.bipartite_of_transitive_orientation"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  {
+    "slug": "delacorte-grid-certificate",
+    "title": "An 11 × 11 Delacorte grid certificate",
+    "status": "Locally checked certificate",
+    "date": "2026-11-30",
+    "kind": "Lean certificate",
+    "summary": "A layout published in Al Zimmermann’s Delacorte contest archive uses every label from 1 through 121. The certificate verifies its cost of 429,647 and proves that the minimum over all 11 × 11 layouts is at most that value.",
+    "scope": "The OEIS conjecture gives 429,467. This particular layout scores 180 higher, leaving the conjectured minimum open. The completed contribution is the certificate for the archived layout. It has no upstream PR or acceptance.",
+    "primary_url": "https://oeis.org/A261176",
+    "links": [
+      {
+        "label": "Contest source for the grid",
+        "url": "https://web.archive.org/web/20160120122220/http://azspcs.com/Contest/DelacorteNumbers/FinalReport"
+      },
+      {
+        "label": "OEIS question",
+        "url": "https://oeis.org/A261176"
+      },
+      {
+        "label": "Pinned definition of the problem",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/9ffcb873009faa55b2bd7643786e4d6bb9d8439f/statements/oeis-a261176.lean"
+      }
+    ],
+    "verified_on": "2026-12-06",
+    "credit": "Lean certificate by Sunidhi Ashtekar. The arrangement is reproduced from Al Zimmermann’s Delacorte contest final report, linked in the certificate. The statement of A261176 is credited to Left to Solve contributor max-otc.",
+    "source": {
+      "name": "DelacorteCertificate.lean",
+      "sha256": "a7a6d629202bd58eef3c3fe923da91b2ba18e7aeb8bab68f5bb2d1eabf861ca1",
+      "license": "Author-provided companion source"
+    },
+    "files": [
+      "DelacorteCertificate.lean",
+      "REPLAY.md",
+      "verify_grid.py"
+    ],
+    "replay": "REPLAY.md",
+    "axiom_audit": {
+      "checked_on": "2026-12-06",
+      "lean": "4.33.1",
+      "theorems": [
+        "DelacorteCertificate.archiveScore",
+        "DelacorteCertificate.archiveUpper"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+]

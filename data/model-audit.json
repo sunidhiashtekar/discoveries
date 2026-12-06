@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "biodivine-model-097",
+    "type": "computational-audit",
+    "title": "Two inactive edges in a published Boolean model of the fruit-fly wing",
+    "authors": [
+      "Sunidhi Ashtekar"
+    ],
+    "date": "2026-12-01",
+    "status": "Open upstream pull request; local verification passed",
+    "summary": "An exhaustive audit of Biodivine model 097 found that 14 of the 16 interactions in its source diagram can change their target. Two modeled Notch-to-Serrate edges are inactive in the encoded logical rules. The supported update functions agree across the archived exchange formats over all 1,024 states tested.",
+    "scope": "A model-specific consistency result for published rules. The original biological model and findings belong to its cited authors. The upstream maintainer requested a general symbolic importer solution.",
+    "url": "https://github.com/sybila/biodivine-boolean-models/pull/152",
+    "proof_url": "https://github.com/sunidhiashtekar/biodivine-boolean-models/blob/559281eda71c611621d5dfab1c0b84c78032a24e/sources/097_DROSOPHILA-WINGS-AP/check_regulations.py",
+    "source_commit": "559281eda71c611621d5dfab1c0b84c78032a24e",
+    "source_repository": "https://github.com/sunidhiashtekar/biodivine-boolean-models",
+    "upstream_source_doi": "https://doi.org/10.1016/j.biosystems.2005.10.003",
+    "source_model": "https://ginsim.github.io/models/2006-drosophila-DV-boundary/",
+    "review_url": "https://github.com/sybila/biodivine-boolean-models/pull/152#issuecomment-7319565035",
+    "reproduction": {
+      "command": "python sources/097_DROSOPHILA-WINGS-AP/check_regulations.py",
+      "environment": "Python with biodivine-aeon 1.4.2 at the recorded commit",
+      "observed": "All update comparisons passed over 1024 states.",
+      "checked": "2026-12-06"
+    }
+  }
+]

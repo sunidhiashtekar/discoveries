@@ -1,0 +1,72 @@
+# A 12-gate optimum for L-meta-128278
+
+[Research record](../records/exact128278-modular.md) · [Download collection](../../solves/circuits/exact128278-modular.zip)
+
+The archive includes the following files. Hashes refer to each file after extraction.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `Exact128278.lean` | 32,059 | `5712c8e74b1809daca1b07ee8684a2923656aec479f28b885ab541d1307098f2` |
+| `PhysicalWordSearch.lean` | 93,727 | `9d7ae048df25747d646b741e4e0b9b64415e237e65383271ad73464ecb4d455c` |
+| `README.md` | 5,512 | `daa589a38457bb0287bcc4df3f31bfa564e8a8f7247bba09fb016713608c041e` |
+| `Sample128278Coverage.lean` | 3,575 | `e542d833179ec481d72754d2c6beeda8247416aed48d4c5f1925062e7f07aad2` |
+| `Sample128278Data.lean` | 5,789 | `4f2a2f7267afe069941582a67c24e3604af875f7b2adef049d01d502573460cd` |
+| `Sample128278Frontier.lean` | 240 | `28476b2b237b71fa8727eaa04decd2c1158568c9c7e3d71c8272b3092f1eca3f` |
+| `Sample128278Joined.lean` | 780 | `23851fe5a59d51498982a21c4af09cfb3bbc4e95e5483414584f2b283ae447b4` |
+| `Sample128278Meta.lean` | 588 | `903737747b4c699033f35b981a9f5c22c6a3436854c5c33676e462ebe68ad4aa` |
+| `Sample128278Part0.lean` | 226 | `b7304ae0d466ad5318aad5a04f17678c1ddb1b1ca6f36868ec1859247bdd15d3` |
+| `Sample128278Part1.lean` | 226 | `95d83def17aa9a2344b1664927d426bdab8eff376bb2297f8e794b5c109de53d` |
+| `Sample128278Part2.lean` | 226 | `ac3cfde9a6ebe82002547b21f50ccbe064db9eb92b75a59bfb2b0a7c9449965e` |
+| `Sample128278Part3.lean` | 226 | `6d860799d441bb6344fe83e7125ca78a0aa62b4a586f0a7551cee1853246f823` |
+| `Sample128278Part4.lean` | 226 | `0f8cc17b05604f1b7af8bbafb1fedcc86c3711a4cc3799482ba8c135f39873f9` |
+| `Sample128278Part5.lean` | 226 | `80f3695385b3abc1b630308637ac87a4dcba0d45e8e1915f16bc7c9eea9c0be7` |
+| `Sample128278Part6.lean` | 226 | `db4a1ad99abdfc2313ac6fbf8ef63a7931c622eca12180058345eb239d297268` |
+| `Sample128278Part7.lean` | 226 | `178dc0b709dec317c241c5b09b210c1f41088636b62ec8ad2ec9a65ee7e45305` |
+| `Sample128278Part8.lean` | 226 | `af1256b0f9f1db2d403207a488811967225095527b41b9a3acc6f9bbd57556f7` |
+| `Sample128278Part9.lean` | 3,307 | `0c8cd89972b40372b314aefa0ed1cfc04cf15bc9e788226a6bad83702078113f` |
+| `Sample128278Part9Nested.lean` | 269 | `08d54ceeb1d0975bbfca18346a56c21c0d58bb24df4d83b8e33b504bb03cf169` |
+| `Sample128278Part9NestedLeaf0.lean` | 239 | `28343b644ec69aa2fa313a7cd6c497ecffa63fe08ee4b281c66efe2053e50cb2` |
+| `Sample128278Part9NestedLeaf1.lean` | 239 | `2262219d9977fd9d0dc451bee801f31406af899f7cab5cd0b6c7214fde03b2e1` |
+| `Sample128278Part9NestedLeaf10.lean` | 241 | `b9a763eab6a095d32d78b2cb37b3e87c36bd3a453aa93bc6dc151ad4143a7f4d` |
+| `Sample128278Part9NestedLeaf11.lean` | 241 | `c78c2a218b1493c25b7903e5f905276c603b99d1ea1306e16d1bbc6ef129f050` |
+| `Sample128278Part9NestedLeaf12.lean` | 241 | `7d302a11c440b10791ac0b60e1a2f4099a0ddeb9eaee06d61ce47dd75fd5f444` |
+| `Sample128278Part9NestedLeaf13.lean` | 241 | `378aae68148bcef45db1054b308229175085b77f30caad22e65b8b4395a85db6` |
+| `Sample128278Part9NestedLeaf14.lean` | 241 | `dd83557acd5d054f200978ad5daa12027b8e77c3d6857aea91239e4e05a9bcc4` |
+| `Sample128278Part9NestedLeaf15.lean` | 241 | `dc1772acea0e69269e5ac0ccfdbc012e0beea52de64accbc77bc22cb27db55f2` |
+| `Sample128278Part9NestedLeaf16.lean` | 241 | `4b573c3c3faee7f83a9f9ef09da57f42640379bc1d8712fb010686383a0f46ea` |
+| `Sample128278Part9NestedLeaf17.lean` | 241 | `1620e5218936f5b10aaff4594e2be03e0660c6735303a5573a97384df0344c8d` |
+| `Sample128278Part9NestedLeaf18.lean` | 241 | `6c577d14a4fc48202485b295655550f209c731e42db1539f45bc92b7bfbdd126` |
+| `Sample128278Part9NestedLeaf19.lean` | 241 | `9c8df0787b745bd9a06b597496fe155353b03f1c1f5d570ad10ced253429987b` |
+| `Sample128278Part9NestedLeaf2.lean` | 239 | `c06fa3ee4a8a34b8b54b44f10cffbeb387895c269f118e90fe990cbdb6ca1fb7` |
+| `Sample128278Part9NestedLeaf20.lean` | 241 | `c8c90e9fccf9f92fb225e4eb01ec7213ddaf6375e10e6af415ab04c5afdda515` |
+| `Sample128278Part9NestedLeaf21.lean` | 241 | `1843893ee67c91028f232913e30d40763b53526e56ac1a477eac6230679d2b34` |
+| `Sample128278Part9NestedLeaf22.lean` | 241 | `969d054384ff4373bfa4839058d505506e899a60b3a59043c9d2212c3eff6740` |
+| `Sample128278Part9NestedLeaf23.lean` | 241 | `e5b6ef735a90407f38599da505fdbeaddd0c4b69f4b3606a41be156fff3ff32c` |
+| `Sample128278Part9NestedLeaf24.lean` | 241 | `30ec0d497c63e3ddada96f750502f7367f59b3ec6f6652b44cbc91256bcded93` |
+| `Sample128278Part9NestedLeaf25.lean` | 241 | `c4d86d47f0adf8f40b98dac3b35fa84796287305844b60739b8cb23b0cc5d23e` |
+| `Sample128278Part9NestedLeaf26.lean` | 241 | `02df14095fa2b1093e056b1bd038ca64c5b5c4ee637f2284d5b1d2086e836b52` |
+| `Sample128278Part9NestedLeaf27.lean` | 241 | `62eddc213a554b5a74f84d784a9cab74448dc282d43747cda4f8074910fa21ab` |
+| `Sample128278Part9NestedLeaf28.lean` | 241 | `10973f2006f720f32c9158bacac37b52dd35c241ff6fc64eec71eadf1ae3c8e0` |
+| `Sample128278Part9NestedLeaf29.lean` | 241 | `c7dcb28766586326bfdc9eed0f8ae401ecc98b6baaca2d45837baaa61efba9eb` |
+| `Sample128278Part9NestedLeaf3.lean` | 239 | `72136117d67b121951997454d84f2ba3bb92b92ff590705eafd847ac4f44f7fa` |
+| `Sample128278Part9NestedLeaf30.lean` | 241 | `e5f0d41c0d654cbaa71d9b4537a70108f8e97e06cb00fb131f64039c2e45b3c9` |
+| `Sample128278Part9NestedLeaf31.lean` | 241 | `2ca2a4e31af3f9f31daf065059b01bd7fd0b2771c337c3f70eca404347abce9c` |
+| `Sample128278Part9NestedLeaf32.lean` | 241 | `56c98208eb88e36bc8f346939509eec59f015cc295862d29869921cff069b620` |
+| `Sample128278Part9NestedLeaf33.lean` | 241 | `952260c5fffd2700be4d60b0c0e5c4ac2939b26efaf3a9f0727de728ce6baf48` |
+| `Sample128278Part9NestedLeaf34.lean` | 241 | `6e95d145e414b8a50f295994c8077cdeb04e0c5a8f3823bc420d26790a4b39a3` |
+| `Sample128278Part9NestedLeaf35.lean` | 241 | `fc079e3d444abfb17e53ebff879464ade22837a1fd19cfefeb8c7cd16fa75527` |
+| `Sample128278Part9NestedLeaf36.lean` | 241 | `dd2f10656f59d7be2638f085e8094ef9567770ee677b22cf6393e7318c8a78f5` |
+| `Sample128278Part9NestedLeaf37.lean` | 241 | `50c644768922efcdc0996029d53afb25121278509a61050889daf017556c5ae1` |
+| `Sample128278Part9NestedLeaf38.lean` | 241 | `df5b0036efa5316fbf16bb1d4c7ddbd2ddc517b61b2dfb1249180bb7e9aa6b6e` |
+| `Sample128278Part9NestedLeaf39.lean` | 241 | `d877a94c13eaa94d76ff2684477ffb699796afb31cbee8b4a7668f72e343f3f8` |
+| `Sample128278Part9NestedLeaf4.lean` | 239 | `46f3d3b3762b54c35254d384d0e2623ab0ced3615846a381d5148dab1175067b` |
+| `Sample128278Part9NestedLeaf40.lean` | 241 | `647b276c572a7ed57f88c794608e4752b3d1fad937487d457e6b3559a7558981` |
+| `Sample128278Part9NestedLeaf41.lean` | 241 | `7ccdbfd23643ddb8533b20939b3872609b36cf7213da498f98bebf4056e29b42` |
+| `Sample128278Part9NestedLeaf42.lean` | 241 | `968dd74d82c946b28d4c685ec8cd703d513a35c83ab68209dc29a3d7bdb682cc` |
+| `Sample128278Part9NestedLeaf43.lean` | 241 | `d41f43430c60852599a4d00b387e86f5dc2dee4a927fa43bb10ec11eb890ec5a` |
+| `Sample128278Part9NestedLeaf44.lean` | 241 | `96b4a5aae629c1254cf565f4d6054c0cf44973071a50a9325f4b92180a5a0def` |
+| `Sample128278Part9NestedLeaf5.lean` | 239 | `193ff55551eb185ab3232c620e2ee4ed149be0f7e9053f9a9d7adc0625cea307` |
+| `Sample128278Part9NestedLeaf6.lean` | 239 | `ab6b12ac35d04aa42370d195db31309e3bc771c84439b09749733448bba60164` |
+| `Sample128278Part9NestedLeaf7.lean` | 239 | `c97fc71a9ae2c6b14776815355c0abea6c0945f17bc7483f0c0212f464c3ac73` |
+| `Sample128278Part9NestedLeaf8.lean` | 239 | `96baa082d570cf11c23769e4045f762d95a87a810d890ee38acbad1dc2eafafb` |
+| `Sample128278Part9NestedLeaf9.lean` | 239 | `d8d0d7d2f47c41517d345fd32a9326f0f4fa4d4a6467bb940115c2628aa1519d` |
