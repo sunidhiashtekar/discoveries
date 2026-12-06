@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "To cite this version of the research archive, use the citation below. For individual results, also cite the authors and sources in the corresponding record."
+type: dataset
+title: "Sunidhi Ashtekar's research archive"
+authors:
+  - family-names: Ashtekar
+    given-names: Sunidhi
+    orcid: "https://orcid.org/0009-0006-9378-2567"
+version: "1.0.0"
+date-released: "2026-12-06"
+doi: "10.5281/zenodo.24908767"
+repository-code: "https://github.com/sunidhiashtekar/discoveries"
+url: "https://sunidhiashtekar.com/discoveries/"

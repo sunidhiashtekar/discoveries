@@ -4,6 +4,12 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 [Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
 
+## Cite this archive
+
+Ashtekar, S. (2026). *Sunidhi Ashtekar’s research archive* (Version 1.0.0) [Data set]. Zenodo. [10.5281/zenodo.24908767](https://doi.org/10.5281/zenodo.24908767)
+
+The DOI identifies this version of the collection. Each catalog entry lists the original authors and sources for the individual work. See the [machine-readable citation](CITATION.cff) and [GitHub release](https://github.com/sunidhiashtekar/discoveries/releases/tag/v1.0.0).
+
 ## Start with a result
 
 | Result | What the evidence establishes |
