@@ -205,9 +205,9 @@
   {
     "path": "proofs/mo-486998.R1.H2.lean",
     "project": "mathoverflow:486998",
-    "status": "local",
+    "status": "submitted",
     "blob": "62ab758c8ee621746ff2faeaf0a065a90846c451",
-    "pr": null,
+    "pr": 222754,
     "inputs": {
       "reductions/mo-486998.R1.lean": "8d17040b8c4f6bb6616126fa4a2b15f418c42a0e",
       "statements/mo-486998.lean": "684a9769e768aa2ee4c350c44060fd7b1bdff4ef"
@@ -426,6 +426,17 @@
     "status": "submitted",
     "inputs": {
       "statements/oeis-a229130.lean": "9aff5dd2a703730fbd3383d6bee3bb90825690f4"
+    }
+  },
+  {
+    "path": "proofs/oeis-a253202.R2.H1.lean",
+    "project": "oeis:A253202",
+    "status": "submitted",
+    "blob": "228106d74c2325c9ca4103703085406aee14da27",
+    "pr": 222757,
+    "inputs": {
+      "reductions/oeis-a253202.R2.lean": "84b528b7f2f4d97b81070bd50836b0fefdcf4cdd",
+      "statements/oeis-a253202.lean": "0cce921d9c99c04e8ad2fca2ee3a18aeb375d2d1"
     }
   },
   {
@@ -748,9 +759,9 @@
   {
     "path": "reductions/mo-486998.R1.lean",
     "project": "mathoverflow:486998",
-    "status": "local",
+    "status": "submitted",
     "blob": "8d17040b8c4f6bb6616126fa4a2b15f418c42a0e",
-    "pr": null,
+    "pr": 222754,
     "inputs": {
       "statements/mo-486998.lean": "684a9769e768aa2ee4c350c44060fd7b1bdff4ef"
     }
@@ -956,9 +967,9 @@
   {
     "path": "reductions/oeis-a233386.R1.H2.R1.H1.R1.lean",
     "project": "oeis:A233386",
-    "status": "local",
+    "status": "submitted",
     "blob": "c45e4ba6f9ad7210bafecd7cce54c218010b5af4",
-    "pr": null,
+    "pr": 222720,
     "inputs": {
       "reductions/oeis-a233386.R1.H2.R1.lean": "7d56ff7d7fcf6b3d5794ee56a0324a97222cabbd",
       "reductions/oeis-a233386.R1.lean": "ecc5c32b22298f86e9c2dc07a2714143e68eb2ea",
@@ -968,9 +979,9 @@
   {
     "path": "reductions/oeis-a253202.R2.lean",
     "project": "oeis:A253202",
-    "status": "local",
+    "status": "submitted",
     "blob": "84b528b7f2f4d97b81070bd50836b0fefdcf4cdd",
-    "pr": null,
+    "pr": 222757,
     "inputs": {
       "statements/oeis-a253202.lean": "0cce921d9c99c04e8ad2fca2ee3a18aeb375d2d1"
     }
