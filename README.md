@@ -4,6 +4,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 [Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
 
+[Left to Solve manuscripts and journal submissions](manuscripts/README.md)
+
 ## Mathematical proofs and counterexamples
 
 - **Two bases in a Hausdorff space.** Constructed a Hausdorff space with a σ-locally finite base and proved that every proposed σ-discrete base fails at a connector point. [Lean proof](solves/left-to-solve/proofs/mo-467765.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219683)
@@ -11,6 +13,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 - **Sun’s coprime permutations.** Proved the registered permutation exists for every positive index except 2, 5 and 11. JinhyeokYun previously gave a sufficiently-large-index argument and supplied residue words used in the finite witnesses. [Preprint](manuscripts/coprime-successor-permutations/permutations.pdf) · [Earlier result](https://github.com/lefttosolve2/open-math-agents/pull/144164) [Lean proof](solves/left-to-solve/proofs/oeis-a229130.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/222312)
 - **A countable space and its extensions.** Constructed a countable subsequential space which cannot embed in any sequential space with a countable k-network, answering the first question in the source. [Lean proof](solves/left-to-solve/proofs/mo-292129.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/220955)
 - **Double deletion.** Transferred PianothShaveck’s convergence proof for A323831 to the run-based definition of A323830 by showing the two digit maps agree on every input. [Lean proof and credits](solves/left-to-solve/proofs/oeis-a323830.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/220692)
+- **A degenerate wave equation.** Verified that the prescribed quadratic coefficient admits no square-integrable pair of fields in the smooth-test formulation. The preprint gives the exact threshold of one half for this relaxed problem and credits the other cutoff proof. [Preprint](manuscripts/wave-flux/flux.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-354948.lean)
 - **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
 The December 7 [replay archive](solves/left-to-solve/README.md) includes 58 proofs of statements or subproblems, 61 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.

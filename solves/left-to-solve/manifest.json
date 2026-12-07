@@ -993,9 +993,9 @@
   {
     "path": "reductions/oeis-a233386.R1.H2.R1.H2.R1.lean",
     "project": "oeis:A233386",
-    "status": "local",
+    "status": "submitted",
     "blob": "de243b3a67434d77197db4b7292fbfb3a042f8f2",
-    "pr": null,
+    "pr": 222784,
     "inputs": {
       "reductions/oeis-a233386.R1.H2.R1.lean": "7d56ff7d7fcf6b3d5794ee56a0324a97222cabbd",
       "reductions/oeis-a233386.R1.lean": "ecc5c32b22298f86e9c2dc07a2714143e68eb2ea",

@@ -10,6 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 CHECKER = "b481bfb1fade6d6f103e8e657c743d0eeb7e37a4"
+FORMAL_CONJECTURES = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("file", help="archive path such as proofs/mo-467765.lean")
 parser.add_argument("--checker", required=True, type=Path, help="open-math-agents checkout")
@@ -20,9 +21,10 @@ if args.file not in entries:
     parser.error("unknown file; see README.md")
 checker = args.checker.resolve()
 fc = args.fc.resolve()
-revision = subprocess.check_output(["git", "-C", checker, "rev-parse", "HEAD"], text=True).strip()
-if revision != CHECKER:
-    parser.error(f"checkout the checker revision {CHECKER}")
+for name, checkout, expected in [("checker", checker, CHECKER), ("formal-conjectures", fc, FORMAL_CONJECTURES)]:
+    revision = subprocess.check_output(["git", "-C", checkout, "rev-parse", "HEAD"], text=True).strip()
+    if revision != expected:
+        parser.error(f"checkout the {name} revision {expected}")
 entry = entries[args.file]
 
 def place(source, destination, expected):

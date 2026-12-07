@@ -107,7 +107,7 @@ Replace the first argument with any path in the table. The runner verifies the s
 | [reductions/oeis-a229130.R2.lean](reductions/oeis-a229130.R2.lean) | Reduction | [PR 221939](https://github.com/lefttosolve2/open-math-agents/pull/221939) |
 | [reductions/oeis-a230148.R1.H2.R1.lean](reductions/oeis-a230148.R1.H2.R1.lean) | Reduction | [PR 222211](https://github.com/lefttosolve2/open-math-agents/pull/222211) |
 | [reductions/oeis-a233386.R1.H2.R1.H1.R1.lean](reductions/oeis-a233386.R1.H2.R1.H1.R1.lean) | Reduction | [PR 222720](https://github.com/lefttosolve2/open-math-agents/pull/222720) |
-| [reductions/oeis-a233386.R1.H2.R1.H2.R1.lean](reductions/oeis-a233386.R1.H2.R1.H2.R1.lean) | Reduction | Local check |
+| [reductions/oeis-a233386.R1.H2.R1.H2.R1.lean](reductions/oeis-a233386.R1.H2.R1.H2.R1.lean) | Reduction | [PR 222784](https://github.com/lefttosolve2/open-math-agents/pull/222784) |
 | [reductions/oeis-a253202.R2.lean](reductions/oeis-a253202.R2.lean) | Reduction | [PR 222757](https://github.com/lefttosolve2/open-math-agents/pull/222757) |
 | [reductions/oeis-a257876.R2.lean](reductions/oeis-a257876.R2.lean) | Reduction | [PR 220755](https://github.com/lefttosolve2/open-math-agents/pull/220755) |
 | [reductions/oeis-a279486.R1.lean](reductions/oeis-a279486.R1.lean) | Reduction | [PR 221244](https://github.com/lefttosolve2/open-math-agents/pull/221244) |
