@@ -13,7 +13,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 - **Double deletion.** Transferred PianothShaveck’s convergence proof for A323831 to the run-based definition of A323830 by showing the two digit maps agree on every input. [Lean proof and credits](solves/left-to-solve/proofs/oeis-a323830.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/220692)
 - **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
-The December 7 [replay archive](solves/left-to-solve/README.md) includes 56 proofs of statements or subproblems, 58 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
+The December 7 [replay archive](solves/left-to-solve/README.md) includes 57 proofs of statements or subproblems, 59 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
 

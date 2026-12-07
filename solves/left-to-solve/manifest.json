@@ -203,6 +203,17 @@
     }
   },
   {
+    "path": "proofs/mo-486998.R1.H2.lean",
+    "project": "mathoverflow:486998",
+    "status": "local",
+    "blob": "62ab758c8ee621746ff2faeaf0a065a90846c451",
+    "pr": null,
+    "inputs": {
+      "reductions/mo-486998.R1.lean": "8d17040b8c4f6bb6616126fa4a2b15f418c42a0e",
+      "statements/mo-486998.lean": "684a9769e768aa2ee4c350c44060fd7b1bdff4ef"
+    }
+  },
+  {
     "path": "proofs/mo-506044.R1.H2.lean",
     "pr": 219825,
     "head": "955c2a11db29dd78d4f15a32134960ba1e8467b1",
@@ -952,6 +963,16 @@
       "reductions/oeis-a233386.R1.H2.R1.lean": "7d56ff7d7fcf6b3d5794ee56a0324a97222cabbd",
       "reductions/oeis-a233386.R1.lean": "ecc5c32b22298f86e9c2dc07a2714143e68eb2ea",
       "statements/oeis-a233386.lean": "1aa9941c9d90f259f70f6babd269b02f5b935736"
+    }
+  },
+  {
+    "path": "reductions/oeis-a253202.R2.lean",
+    "project": "oeis:A253202",
+    "status": "local",
+    "blob": "84b528b7f2f4d97b81070bd50836b0fefdcf4cdd",
+    "pr": null,
+    "inputs": {
+      "statements/oeis-a253202.lean": "0cce921d9c99c04e8ad2fca2ee3a18aeb375d2d1"
     }
   },
   {
