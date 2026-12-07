@@ -735,6 +735,16 @@
     }
   },
   {
+    "path": "reductions/mo-486998.R1.lean",
+    "project": "mathoverflow:486998",
+    "status": "local",
+    "blob": "8d17040b8c4f6bb6616126fa4a2b15f418c42a0e",
+    "pr": null,
+    "inputs": {
+      "statements/mo-486998.lean": "684a9769e768aa2ee4c350c44060fd7b1bdff4ef"
+    }
+  },
+  {
     "path": "reductions/mo-507228.R1.H1.R1.lean",
     "pr": 221809,
     "head": "8937a28ca20393a648153d3c84e939ea3df317c8",
@@ -930,6 +940,18 @@
     "inputs": {
       "reductions/oeis-a230148.R1.lean": "0d195748099d582b476793973ca71bd6c36308dd",
       "statements/oeis-a230148.lean": "12a7b490e12d9bf5a51222e85dc377ef0d2b6ce0"
+    }
+  },
+  {
+    "path": "reductions/oeis-a233386.R1.H2.R1.H1.R1.lean",
+    "project": "oeis:A233386",
+    "status": "local",
+    "blob": "c45e4ba6f9ad7210bafecd7cce54c218010b5af4",
+    "pr": null,
+    "inputs": {
+      "reductions/oeis-a233386.R1.H2.R1.lean": "7d56ff7d7fcf6b3d5794ee56a0324a97222cabbd",
+      "reductions/oeis-a233386.R1.lean": "ecc5c32b22298f86e9c2dc07a2714143e68eb2ea",
+      "statements/oeis-a233386.lean": "1aa9941c9d90f259f70f6babd269b02f5b935736"
     }
   },
   {

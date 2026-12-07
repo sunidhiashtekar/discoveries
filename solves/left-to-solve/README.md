@@ -135,3 +135,5 @@ Replace the first argument with any path in the table. The runner verifies the s
 | [reductions/oeis-a395970.R3.lean](reductions/oeis-a395970.R3.lean) | Reduction | [PR 219673](https://github.com/lefttosolve2/open-math-agents/pull/219673) |
 | [reductions/oeis-a397323.R1.lean](reductions/oeis-a397323.R1.lean) | Reduction | [PR 219962](https://github.com/lefttosolve2/open-math-agents/pull/219962) |
 | [statements/mo-354948.lean](statements/mo-354948.lean) | Statement correction | [PR 221014](https://github.com/lefttosolve2/open-math-agents/pull/221014) |
+| [reductions/oeis-a233386.R1.H2.R1.H1.R1.lean](reductions/oeis-a233386.R1.H2.R1.H1.R1.lean) | Reduction | Local check |
+| [reductions/mo-486998.R1.lean](reductions/mo-486998.R1.lean) | Reduction | Local check |
