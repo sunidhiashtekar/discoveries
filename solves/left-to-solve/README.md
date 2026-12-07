@@ -50,6 +50,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/oeis-a033188.R1.H2.R1.H1.lean](proofs/oeis-a033188.R1.H2.R1.H1.lean) | Subproblem | [PR 220068](https://github.com/lefttosolve2/open-math-agents/pull/220068) |
 | [proofs/oeis-a037059.R2.H2.lean](proofs/oeis-a037059.R2.H2.lean) | Subproblem | [PR 220722](https://github.com/lefttosolve2/open-math-agents/pull/220722) |
 | [proofs/oeis-a037071.R2.H1.R1.H2.lean](proofs/oeis-a037071.R2.H1.R1.H2.lean) | Subproblem | [PR 220903](https://github.com/lefttosolve2/open-math-agents/pull/220903) |
+| [proofs/oeis-a051237.R1.H1.lean](proofs/oeis-a051237.R1.H1.lean) | Subproblem | [PR 222938](https://github.com/lefttosolve2/open-math-agents/pull/222938) |
 | [proofs/oeis-a085807.R2.H1.R1.H1.lean](proofs/oeis-a085807.R2.H1.R1.H1.lean) | Subproblem | Local check |
 | [proofs/oeis-a095371.R2.H2.lean](proofs/oeis-a095371.R2.H2.lean) | Subproblem | [PR 220780](https://github.com/lefttosolve2/open-math-agents/pull/220780) |
 | [proofs/oeis-a117223.R1.H1.lean](proofs/oeis-a117223.R1.H1.lean) | Subproblem | [PR 221337](https://github.com/lefttosolve2/open-math-agents/pull/221337) |
@@ -99,6 +100,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a033188.R1.H2.R1.lean](reductions/oeis-a033188.R1.H2.R1.lean) | Reduction | [PR 220068](https://github.com/lefttosolve2/open-math-agents/pull/220068) |
 | [reductions/oeis-a037059.R2.lean](reductions/oeis-a037059.R2.lean) | Reduction | [PR 220722](https://github.com/lefttosolve2/open-math-agents/pull/220722) |
 | [reductions/oeis-a037071.R2.H1.R1.lean](reductions/oeis-a037071.R2.H1.R1.lean) | Reduction | [PR 220903](https://github.com/lefttosolve2/open-math-agents/pull/220903) |
+| [reductions/oeis-a051237.R1.lean](reductions/oeis-a051237.R1.lean) | Reduction | [PR 222938](https://github.com/lefttosolve2/open-math-agents/pull/222938) |
 | [reductions/oeis-a085807.R2.H1.R1.lean](reductions/oeis-a085807.R2.H1.R1.lean) | Reduction | [PR 219832](https://github.com/lefttosolve2/open-math-agents/pull/219832) |
 | [reductions/oeis-a088983.R1.H2.R1.lean](reductions/oeis-a088983.R1.H2.R1.lean) | Reduction | [PR 219671](https://github.com/lefttosolve2/open-math-agents/pull/219671) |
 | [reductions/oeis-a095371.R2.lean](reductions/oeis-a095371.R2.lean) | Reduction | [PR 220780](https://github.com/lefttosolve2/open-math-agents/pull/220780) |

@@ -150,8 +150,9 @@ d37d23f24df28f1ca27b47b270d3366455a9a66a701685b567ec376b0e83909e  solves/inversi
 0bd0446c2b7087a8342fef9e4842fd74f36263b0f9f66b04484afc7bbaa31754  solves/inversion-gap-count/check.py
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  solves/left-to-solve/LICENSE
 0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc  solves/left-to-solve/NOTICE
-b386d3fb5442986172d524a3619e249ce2e68b55c2cd0efd2821b26fd9ac043d  solves/left-to-solve/README.md
+707a27fbd2dee0c0a9296f4e8f9dfa4f7d385efb6f1c9e19d8f6b15728dd2caf  solves/left-to-solve/README.md
 2f1470d8495a441e4b5d95e9af94d31a3647549ba24f7f6ad979c7fed70f2bfe  solves/left-to-solve/inputs/054b1515a54a5d41bc7adb7d0158cf5b1e9039ad/oeis-a375204.lean
+3b5f75b41818480de3a0d91666e36fc3449cf1808c0095f4af7b31f45bf57afc  solves/left-to-solve/inputs/0558df0ab84162c5d1b9504e5afec9a4c1629bfe/oeis-a051237.lean
 10496936a60c8d1e7a02e238bfe5761e43ae5e06a7472ddd3c7bb7f63ce7b01f  solves/left-to-solve/inputs/075d181c33707745179100eafabdd2a15c5f9465/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean
 5a5147b569ab293b251d9b4a6990f404293411030aba2ec10f237d7e885b4273  solves/left-to-solve/inputs/083a0ee5c47c6bdebd94144ca3e6a68770d797f9/mo-268590.R1.H1.R1.lean
 f9adfc92d4f83cfe8c41d664a8765e1efc46749ab04d8a4ca4bc58c2775ec0c6  solves/left-to-solve/inputs/09b145d0271eda9f7ddf87e2f6ae6bc6c552f4f6/oeis-a387231.R1.H1.R1.lean
@@ -183,6 +184,7 @@ e1927ad9a8ef2e0a966af8e0bbb3c1bbca24883f3fcbb10ef11fc974271fb2e0  solves/left-to
 c8360d05bab82bfc3135f9fef811fc254c7cfbb5308e1158d79097d261060591  solves/left-to-solve/inputs/2bab3db10e4c791c7fdbd3031bfb68227b229ed1/oeis-a257876.lean
 5ded2fc1283b90533b5c36f603d1f707fd2f9edc054badcbbec80161f4c7c85a  solves/left-to-solve/inputs/2c6e197a1b4699977db2c0b6d776bc0d9e2eca46/mo-507228.lean
 8a04a24c345ee3336bf929709ab732a8f9e5afc07e72725b448005acb034e720  solves/left-to-solve/inputs/2c6f0edab89c77a3e3c8e7a852453e5e11032ee8/mo-106746.lean
+dc8abe6b4d4e349f82fb49b39a1715d3599cf60e992c1fefa9f9209e091ef34e  solves/left-to-solve/inputs/2d83c0e7bf321b79f13778cc799a4133775a5f60/oeis-a051237.R1.lean
 de0ab70f46b8e74a80da83ab2d72cb1302e3af925cebcd8a34b03e14072c2b38  solves/left-to-solve/inputs/2e8394f5de2925e4542f63587a5b3a5349c1f5ba/mo-106746.R1.lean
 1922b12e951e5a1c04d816fe9cdb8a799ad4861e30d12644e3735beeed18d658  solves/left-to-solve/inputs/2f4a543ccbd8ee97a34f043a59caf94a8629a8d2/oeis-a380483.R1.lean
 c892cd811d9c00b3c6ee9a753f73ce045a12a34e49e562c72c880fd9bec3e191  solves/left-to-solve/inputs/3391dcd4ff7cd77e2e722c0e55921fef0257c6a7/oeis-a213537.lean
@@ -291,7 +293,7 @@ aebbcba59b37a46ddefb86d7488316ea94d1af9d3e8cbc2bb0be825eb2579157  solves/left-to
 3c3bcb75864a2e3ff7afbba5db745049fdd8a14d5aa2e31b17accda003978b9f  solves/left-to-solve/inputs/f9c1b4580c21b30dbb6e83e99ce7b1c81c051ec9/mo-370527.lean
 9c424d1db32db0a96eafcb9ff29fc13d36dddee0ab84375168ec21c65caabdf6  solves/left-to-solve/inputs/fabfa7c630d5ea4705e57e249b8df45dbe75b5c6/oeis-a372975.R1.lean
 d6268bf876f5b02938fd31f65c938380ddf40d93f1d4c3e021b4445c0f83b7c9  solves/left-to-solve/inputs/faed222d27ff01dbae819e3438ce98d879aa0ba9/oeis-a394957.lean
-aa2d77c9ef56362d59feae0e212235a865204196c47bd1175d1ca841eef733aa  solves/left-to-solve/manifest.json
+259d825a346cee8b65fc64daaa6cb5cbe889ea643308d6d72a08741bcfdeeb74  solves/left-to-solve/manifest.json
 a114553d34a20449df39992b2bb5525d2fd71091ed126997b26b40b11c4535c7  solves/left-to-solve/proofs/PierpontPrime.infinitely_many_pierpont_primes.R2.H1.lean
 97b1320fc8c9146ff8dbb00b62c89a9975334d70f3f1d4408c26d12ed688beb3  solves/left-to-solve/proofs/arxiv-2506.22564.R1.H2.lean
 b74545e2a04360437182bbbfaf3332bfc9085db9c6045a16861c2770779587c5  solves/left-to-solve/proofs/mo-106746.R1.H1.lean
@@ -318,6 +320,7 @@ a81724da7c625150b251bd271f51f00afc83662918e6f9a9ba9eb478047a43d2  solves/left-to
 3dacda165535ce904c31c4cb3656a3c894db3072cabdb8a3bfee52881c0f027e  solves/left-to-solve/proofs/oeis-a033188.R1.H2.R1.H1.lean
 9726525f28819e6b3887130cbeea7b6a8f265c6c285c9f1d9fbaae588ab85e62  solves/left-to-solve/proofs/oeis-a037059.R2.H2.lean
 16a73e5fad97cd406775373b4a6d830b6fb6193070ea2c6115f9e30404973eb0  solves/left-to-solve/proofs/oeis-a037071.R2.H1.R1.H2.lean
+02ca6865a2ab01b4f348ac42e77fecae741014b4487f43d3415b203a04f30eef  solves/left-to-solve/proofs/oeis-a051237.R1.H1.lean
 f186d6c5a6982a1b14327f2457a60de40733191c2e372fd2b38b1f9c86fea3af  solves/left-to-solve/proofs/oeis-a085807.R2.H1.R1.H1.lean
 8082d6dfee30c9b2e501b93fd4775ecdee20af434fc5d24698d95ddd708c9b34  solves/left-to-solve/proofs/oeis-a095371.R2.H2.lean
 8ac12b136125bb66675602336259abfc9df68cf7646f00840353d002e6078bb1  solves/left-to-solve/proofs/oeis-a117223.R1.H1.lean
@@ -358,11 +361,13 @@ af1fab6142fd8eddee9c06deb1ad60f180399584d9ac9b6814caab31f4f09ebf  solves/left-to
 7b52629c2ed40414824a15e1d5fe4dd130d5a1328848ba4352141b5e6f9ad702  solves/left-to-solve/receipts/proofs/mo-292129.lean.json
 26b95005a4666ad14b38fbe71f74efe4d4d6e0c24fb235f8a4e07f6d911ff6cc  solves/left-to-solve/receipts/proofs/mo-336798.R1.H2.lean.json
 c00e0dcd2cfcd9a2fb5507e04deb4875d2f45550ebc98b5b3f7e1889cac8545e  solves/left-to-solve/receipts/proofs/mo-354948.lean.json
+99f53876904f6ce05ee86ce88db2c686bc4d7ef6eea34c45bc8011129a214ed7  solves/left-to-solve/receipts/proofs/mo-370527.lean.json
 30fb9f6c983681df51140a3323462774157ceb5a0901f8aabbb7b4baa22b6cf6  solves/left-to-solve/receipts/proofs/mo-435078.R1.H1.lean.json
 9c9aa68ff67484791bccb2fc9f4ea299648eb01542d43aeaba0215c31091e7bc  solves/left-to-solve/receipts/proofs/mo-467765.lean.json
 da0e1eb7bc93d1dc7f532c32411c149a67d056d7673c0218873f69c6e57af6f1  solves/left-to-solve/receipts/proofs/mo-486998.R1.H2.lean.json
 fbb0345246b45a356a32a787aeedc74f5e0752a9f123896a6c1682382d7a5db3  solves/left-to-solve/receipts/proofs/mo-507228.R1.H1.R1.H1.lean.json
 fa172434334d2cb7353a8b8aec98bdf5f8537f6fe065c404c6938dfc70340f10  solves/left-to-solve/receipts/proofs/oeis-a037071.R2.H1.R1.H2.lean.json
+9cef4c0e9a5b09f12ec7f6e1495c5c4c4a30b49236288d2f2e21b1ba960dc788  solves/left-to-solve/receipts/proofs/oeis-a051237.R1.H1.lean.json
 a2bbd2fe5003e2650c8ba5ecd5b34fe3c1ca88adae6321de00d63357565337eb  solves/left-to-solve/receipts/proofs/oeis-a085807.R2.H1.R1.H1.lean.json
 92eee503b487ad0a4b140529f68b7c6e7bc2b599f23eeb51b5bf4816fb90dc44  solves/left-to-solve/receipts/proofs/oeis-a117223.R1.H1.lean.json
 b05749ec6c0b15db300c079a48ad12606f78e8450089c1882be5d4da2cac765b  solves/left-to-solve/receipts/proofs/oeis-a195307.lean.json
@@ -415,6 +420,7 @@ b2ff6f75d060341fd3f4ab87816e9c4f7c2c12a75de2223c1101265474e6482f  solves/left-to
 92b3aa79aa33a3d7acb2404b59b5cde8f01bcdce53769a53bdba4f0b7be90b5e  solves/left-to-solve/reductions/oeis-a033188.R1.H2.R1.lean
 558540a4bc43570c579ccaeb28b1067c74a32d27d6c75a267311df55c5f2e30e  solves/left-to-solve/reductions/oeis-a037059.R2.lean
 02adbc847e7923221fa699309737c8874dcf98e99bb74aa581d9767ac50e33c9  solves/left-to-solve/reductions/oeis-a037071.R2.H1.R1.lean
+dc8abe6b4d4e349f82fb49b39a1715d3599cf60e992c1fefa9f9209e091ef34e  solves/left-to-solve/reductions/oeis-a051237.R1.lean
 86eb61f1c21c5b1be0d35a0dbd779cdc421250a7fb2a4df770f8d2befca71ca1  solves/left-to-solve/reductions/oeis-a085807.R2.H1.R1.lean
 24bebbbf535d6059c55e23913fba47b958057a8eb5396843f672107e95ca023b  solves/left-to-solve/reductions/oeis-a088983.R1.H2.R1.lean
 900cac579de0dfef014a75bb323d91d164dc6458e7edcb7d1c2801060536a749  solves/left-to-solve/reductions/oeis-a095371.R2.lean
