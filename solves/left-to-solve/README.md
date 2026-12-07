@@ -18,6 +18,8 @@ python3 replay.py proofs/mo-467765.lean --checker checker --fc fc
 
 Replace the first argument with any path in the table. The runner verifies the source and dependency hashes, prepares a temporary checker workspace and prints the checker verdict. The archived inputs include proposed parent reductions and corrected statements where the checked argument assumes them. A pass under those hypotheses establishes the corresponding formal claim. Upstream acceptance, merge decisions and novelty reviews are tracked independently. Original upstream credits and notices accompany the source.
 
+For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/open-math-agents/pull/51108) credits trnorga. The original proof-file header misattributes that statement. The [convergence theorem](https://github.com/lefttosolve2/open-math-agents/pull/139983) is PianothShaveck’s. Our contribution proves the two implementations agree on every finite word.
+
 ## Files
 
 | File | Scope | Upstream record |
