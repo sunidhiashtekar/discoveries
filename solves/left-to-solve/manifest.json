@@ -136,6 +136,17 @@
     }
   },
   {
+    "path": "proofs/mo-336798.R1.H2.lean",
+    "project": "mathoverflow:336798",
+    "status": "submitted",
+    "blob": "20f04e8785d450773953264015e001bbbdebd773",
+    "pr": 222850,
+    "inputs": {
+      "reductions/mo-336798.R1.lean": "3c61ee94a3585522c20f79b2d539cb11b8e3d440",
+      "statements/mo-336798.lean": "8fbaf0e6dadffee82efc8bed92f1c7da9e307dd8"
+    }
+  },
+  {
     "path": "proofs/mo-354948.lean",
     "pr": null,
     "blob": "c795ea852cf7e368a8130295b93b9f0514429d88",
@@ -757,6 +768,16 @@
     "status": "submitted",
     "inputs": {
       "statements/mo-292721.lean": "246dfd74aa8a9b913a5e23b5dc3d88eac5e90100"
+    }
+  },
+  {
+    "path": "reductions/mo-336798.R1.lean",
+    "project": "mathoverflow:336798",
+    "status": "submitted",
+    "blob": "3c61ee94a3585522c20f79b2d539cb11b8e3d440",
+    "pr": 222850,
+    "inputs": {
+      "statements/mo-336798.lean": "8fbaf0e6dadffee82efc8bed92f1c7da9e307dd8"
     }
   },
   {

@@ -34,6 +34,7 @@ Replace the first argument with any path in the table. The runner verifies the s
 | [proofs/mo-233319.R1.H2.lean](proofs/mo-233319.R1.H2.lean) | Subproblem | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
 | [proofs/mo-266531.R2.H1.lean](proofs/mo-266531.R2.H1.lean) | Subproblem | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
 | [proofs/mo-292129.lean](proofs/mo-292129.lean) | Full statement | [PR 220955](https://github.com/lefttosolve2/open-math-agents/pull/220955) |
+| [proofs/mo-336798.R1.H2.lean](proofs/mo-336798.R1.H2.lean) | Subproblem | [PR 222850](https://github.com/lefttosolve2/open-math-agents/pull/222850) |
 | [proofs/mo-354948.lean](proofs/mo-354948.lean) | Full statement against proposed correction | Local check |
 | [proofs/mo-360496.lean](proofs/mo-360496.lean) | Full statement | [PR 220214](https://github.com/lefttosolve2/open-math-agents/pull/220214) |
 | [proofs/mo-370527.lean](proofs/mo-370527.lean) | Full statement | [PR 138618](https://github.com/lefttosolve2/open-math-agents/pull/138618) |
@@ -87,6 +88,7 @@ Replace the first argument with any path in the table. The runner verifies the s
 | [reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean](reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean) | Reduction | [PR 221553](https://github.com/lefttosolve2/open-math-agents/pull/221553) |
 | [reductions/mo-268590.R2.H2.R2.lean](reductions/mo-268590.R2.H2.R2.lean) | Reduction | [PR 222349](https://github.com/lefttosolve2/open-math-agents/pull/222349) |
 | [reductions/mo-292721.R2.lean](reductions/mo-292721.R2.lean) | Reduction | [PR 220612](https://github.com/lefttosolve2/open-math-agents/pull/220612) |
+| [reductions/mo-336798.R1.lean](reductions/mo-336798.R1.lean) | Reduction | [PR 222850](https://github.com/lefttosolve2/open-math-agents/pull/222850) |
 | [reductions/mo-435078.R1.lean](reductions/mo-435078.R1.lean) | Reduction | [PR 221198](https://github.com/lefttosolve2/open-math-agents/pull/221198) |
 | [reductions/mo-486998.R1.lean](reductions/mo-486998.R1.lean) | Reduction | [PR 222754](https://github.com/lefttosolve2/open-math-agents/pull/222754) |
 | [reductions/mo-507228.R1.H1.R1.lean](reductions/mo-507228.R1.H1.R1.lean) | Reduction | [PR 221809](https://github.com/lefttosolve2/open-math-agents/pull/221809) |
