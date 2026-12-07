@@ -1,0 +1,137 @@
+# Left to Solve proof archive
+
+December 7 snapshot. Files in `proofs/` establish a full catalog statement or one specified subproblem. A reduction proves that its listed hypotheses suffice. The statement correction changes the formulation of a wave-equation question. Each row below identifies its scope and submission.
+
+## Replay a result
+
+Use Python 3, Git, Bash, GNU timeout and Lean's elan toolchain manager. From this directory, create two dedicated checkouts once. Allow disk space for the mathlib cache. Use a separate formal-conjectures checkout for each concurrent replay because the upstream checker stages and builds modules there.
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/lefttosolve2/open-math-agents.git checker
+git -C checker sparse-checkout set tools data
+git -C checker checkout --detach b481bfb1fade6d6f103e8e657c743d0eeb7e37a4
+git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures.git fc
+git -C fc checkout --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+(cd fc && lake exe cache get)
+python3 replay.py proofs/mo-467765.lean --checker checker --fc fc
+```
+
+Replace the first argument with any path in the table. The runner verifies the source and dependency hashes, prepares a temporary checker workspace and prints the checker verdict. The archived inputs include proposed parent reductions and corrected statements where the checked argument assumes them. A pass under those hypotheses establishes the corresponding formal claim. Upstream acceptance, merge decisions and novelty reviews are tracked independently. Original upstream credits and notices accompany the source.
+
+## Files
+
+| File | Scope | Upstream record |
+| --- | --- | --- |
+| [proofs/PierpontPrime.infinitely_many_pierpont_primes.R2.H1.lean](proofs/PierpontPrime.infinitely_many_pierpont_primes.R2.H1.lean) | Subproblem | [PR 220375](https://github.com/lefttosolve2/open-math-agents/pull/220375) |
+| [proofs/arxiv-2506.22564.R1.H2.lean](proofs/arxiv-2506.22564.R1.H2.lean) | Subproblem | Local check |
+| [proofs/mo-106746.R1.H1.lean](proofs/mo-106746.R1.H1.lean) | Subproblem | Local check |
+| [proofs/mo-106746.R1.H2.lean](proofs/mo-106746.R1.H2.lean) | Subproblem | Local check |
+| [proofs/mo-106746.R1.H3.lean](proofs/mo-106746.R1.H3.lean) | Subproblem | [PR 219675](https://github.com/lefttosolve2/open-math-agents/pull/219675) |
+| [proofs/mo-157894.R1.H3.lean](proofs/mo-157894.R1.H3.lean) | Subproblem | Local check |
+| [proofs/mo-157894.lean](proofs/mo-157894.lean) | Full statement | [PR 218972](https://github.com/lefttosolve2/open-math-agents/pull/218972) |
+| [proofs/mo-233007.lean](proofs/mo-233007.lean) | Full statement | [PR 221101](https://github.com/lefttosolve2/open-math-agents/pull/221101) |
+| [proofs/mo-233319.R1.H1.lean](proofs/mo-233319.R1.H1.lean) | Subproblem | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
+| [proofs/mo-233319.R1.H2.lean](proofs/mo-233319.R1.H2.lean) | Subproblem | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
+| [proofs/mo-266531.R2.H1.lean](proofs/mo-266531.R2.H1.lean) | Subproblem | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
+| [proofs/mo-292129.lean](proofs/mo-292129.lean) | Full statement | [PR 220955](https://github.com/lefttosolve2/open-math-agents/pull/220955) |
+| [proofs/mo-354948.lean](proofs/mo-354948.lean) | Full statement against proposed correction | Local check |
+| [proofs/mo-360496.lean](proofs/mo-360496.lean) | Full statement | [PR 220214](https://github.com/lefttosolve2/open-math-agents/pull/220214) |
+| [proofs/mo-370527.lean](proofs/mo-370527.lean) | Full statement | [PR 138618](https://github.com/lefttosolve2/open-math-agents/pull/138618) |
+| [proofs/mo-435078.R1.H1.lean](proofs/mo-435078.R1.H1.lean) | Subproblem | [PR 221198](https://github.com/lefttosolve2/open-math-agents/pull/221198) |
+| [proofs/mo-467765.lean](proofs/mo-467765.lean) | Full statement | [PR 219683](https://github.com/lefttosolve2/open-math-agents/pull/219683) |
+| [proofs/mo-478556.R1.H1.lean](proofs/mo-478556.R1.H1.lean) | Subproblem | [PR 220707](https://github.com/lefttosolve2/open-math-agents/pull/220707) |
+| [proofs/mo-506044.R1.H2.lean](proofs/mo-506044.R1.H2.lean) | Subproblem | [PR 219825](https://github.com/lefttosolve2/open-math-agents/pull/219825) |
+| [proofs/mo-506044.R3.H2.lean](proofs/mo-506044.R3.H2.lean) | Subproblem | Local check |
+| [proofs/mo-507228.R1.H1.R1.H1.lean](proofs/mo-507228.R1.H1.R1.H1.lean) | Subproblem | [PR 221809](https://github.com/lefttosolve2/open-math-agents/pull/221809) |
+| [proofs/oeis-a033188.R1.H2.R1.H1.lean](proofs/oeis-a033188.R1.H2.R1.H1.lean) | Subproblem | [PR 220068](https://github.com/lefttosolve2/open-math-agents/pull/220068) |
+| [proofs/oeis-a037059.R2.H2.lean](proofs/oeis-a037059.R2.H2.lean) | Subproblem | [PR 220722](https://github.com/lefttosolve2/open-math-agents/pull/220722) |
+| [proofs/oeis-a037071.R2.H1.R1.H2.lean](proofs/oeis-a037071.R2.H1.R1.H2.lean) | Subproblem | [PR 220903](https://github.com/lefttosolve2/open-math-agents/pull/220903) |
+| [proofs/oeis-a085807.R2.H1.R1.H1.lean](proofs/oeis-a085807.R2.H1.R1.H1.lean) | Subproblem | Local check |
+| [proofs/oeis-a095371.R2.H2.lean](proofs/oeis-a095371.R2.H2.lean) | Subproblem | [PR 220780](https://github.com/lefttosolve2/open-math-agents/pull/220780) |
+| [proofs/oeis-a117223.R1.H1.lean](proofs/oeis-a117223.R1.H1.lean) | Subproblem | [PR 221337](https://github.com/lefttosolve2/open-math-agents/pull/221337) |
+| [proofs/oeis-a133154.R1.H2.R1.H1.lean](proofs/oeis-a133154.R1.H2.R1.H1.lean) | Subproblem | [PR 221329](https://github.com/lefttosolve2/open-math-agents/pull/221329) |
+| [proofs/oeis-a195307.lean](proofs/oeis-a195307.lean) | Full statement | [PR 220640](https://github.com/lefttosolve2/open-math-agents/pull/220640) |
+| [proofs/oeis-a216240.R1.H2.lean](proofs/oeis-a216240.R1.H2.lean) | Subproblem | [PR 220491](https://github.com/lefttosolve2/open-math-agents/pull/220491) |
+| [proofs/oeis-a229130.R1.H1.R1.H1.lean](proofs/oeis-a229130.R1.H1.R1.H1.lean) | Subproblem | [PR 221870](https://github.com/lefttosolve2/open-math-agents/pull/221870) |
+| [proofs/oeis-a229130.R2.H1.lean](proofs/oeis-a229130.R2.H1.lean) | Subproblem | [PR 221939](https://github.com/lefttosolve2/open-math-agents/pull/221939) |
+| [proofs/oeis-a229130.R2.H2.lean](proofs/oeis-a229130.R2.H2.lean) | Subproblem | Local check |
+| [proofs/oeis-a229130.R2.H3.lean](proofs/oeis-a229130.R2.H3.lean) | Subproblem | Local check |
+| [proofs/oeis-a229130.R2.H4.lean](proofs/oeis-a229130.R2.H4.lean) | Subproblem | Local check |
+| [proofs/oeis-a229130.lean](proofs/oeis-a229130.lean) | Full statement | [PR 222312](https://github.com/lefttosolve2/open-math-agents/pull/222312) |
+| [proofs/oeis-a279486.R1.H1.lean](proofs/oeis-a279486.R1.H1.lean) | Subproblem | [PR 221244](https://github.com/lefttosolve2/open-math-agents/pull/221244) |
+| [proofs/oeis-a293652.R1.H1.lean](proofs/oeis-a293652.R1.H1.lean) | Subproblem | Local check |
+| [proofs/oeis-a297475.R1.H1.R1.H1.lean](proofs/oeis-a297475.R1.H1.R1.H1.lean) | Subproblem | [PR 220303](https://github.com/lefttosolve2/open-math-agents/pull/220303) |
+| [proofs/oeis-a309791.R2.H2.lean](proofs/oeis-a309791.R2.H2.lean) | Subproblem | [PR 221008](https://github.com/lefttosolve2/open-math-agents/pull/221008) |
+| [proofs/oeis-a323830.lean](proofs/oeis-a323830.lean) | Full statement | [PR 220692](https://github.com/lefttosolve2/open-math-agents/pull/220692) |
+| [proofs/oeis-a324275.lean](proofs/oeis-a324275.lean) | Full statement | [PR 220524](https://github.com/lefttosolve2/open-math-agents/pull/220524) |
+| [proofs/oeis-a328556.R2.H1.lean](proofs/oeis-a328556.R2.H1.lean) | Subproblem | [PR 221151](https://github.com/lefttosolve2/open-math-agents/pull/221151) |
+| [proofs/oeis-a328899.R2.H4.lean](proofs/oeis-a328899.R2.H4.lean) | Subproblem | [PR 220900](https://github.com/lefttosolve2/open-math-agents/pull/220900) |
+| [proofs/oeis-a350359.R2.H1.lean](proofs/oeis-a350359.R2.H1.lean) | Subproblem | [PR 222635](https://github.com/lefttosolve2/open-math-agents/pull/222635) |
+| [proofs/oeis-a351538.R2.H1.R1.H1.lean](proofs/oeis-a351538.R2.H1.R1.H1.lean) | Subproblem | [PR 220223](https://github.com/lefttosolve2/open-math-agents/pull/220223) |
+| [proofs/oeis-a359795.R1.H2.R4.H1.lean](proofs/oeis-a359795.R1.H2.R4.H1.lean) | Subproblem | [PR 221258](https://github.com/lefttosolve2/open-math-agents/pull/221258) |
+| [proofs/oeis-a367082.R1.H1.lean](proofs/oeis-a367082.R1.H1.lean) | Subproblem | Local check |
+| [proofs/oeis-a367082.R1.H2.lean](proofs/oeis-a367082.R1.H2.lean) | Subproblem | Local check |
+| [proofs/oeis-a367082.R1.H4.lean](proofs/oeis-a367082.R1.H4.lean) | Subproblem | Local check |
+| [proofs/oeis-a372128.R1.H2.R1.H1.lean](proofs/oeis-a372128.R1.H2.R1.H1.lean) | Subproblem | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
+| [proofs/oeis-a382261.R1.H1.lean](proofs/oeis-a382261.R1.H1.lean) | Subproblem | Local check |
+| [proofs/oeis-a382261.R1.H2.R1.H2.lean](proofs/oeis-a382261.R1.H2.R1.H2.lean) | Subproblem | Local check |
+| [proofs/oeis-a387231.R1.H1.R1.H1.lean](proofs/oeis-a387231.R1.H1.R1.H1.lean) | Subproblem | [PR 220010](https://github.com/lefttosolve2/open-math-agents/pull/220010) |
+| [proofs/oeis-a395970.R3.H1.lean](proofs/oeis-a395970.R3.H1.lean) | Subproblem | [PR 219673](https://github.com/lefttosolve2/open-math-agents/pull/219673) |
+| [proofs/oeis-a397323.R1.H1.lean](proofs/oeis-a397323.R1.H1.lean) | Subproblem | [PR 219962](https://github.com/lefttosolve2/open-math-agents/pull/219962) |
+| [reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean](reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean) | Reduction | [PR 220375](https://github.com/lefttosolve2/open-math-agents/pull/220375) |
+| [reductions/mo-233319.R1.lean](reductions/mo-233319.R1.lean) | Reduction | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
+| [reductions/mo-266531.R2.lean](reductions/mo-266531.R2.lean) | Reduction | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
+| [reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean](reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean) | Reduction | [PR 221553](https://github.com/lefttosolve2/open-math-agents/pull/221553) |
+| [reductions/mo-268590.R2.H2.R2.lean](reductions/mo-268590.R2.H2.R2.lean) | Reduction | [PR 222349](https://github.com/lefttosolve2/open-math-agents/pull/222349) |
+| [reductions/mo-292721.R2.lean](reductions/mo-292721.R2.lean) | Reduction | [PR 220612](https://github.com/lefttosolve2/open-math-agents/pull/220612) |
+| [reductions/mo-435078.R1.lean](reductions/mo-435078.R1.lean) | Reduction | [PR 221198](https://github.com/lefttosolve2/open-math-agents/pull/221198) |
+| [reductions/mo-507228.R1.H1.R1.lean](reductions/mo-507228.R1.H1.R1.lean) | Reduction | [PR 221809](https://github.com/lefttosolve2/open-math-agents/pull/221809) |
+| [reductions/mse-4941096.R3.lean](reductions/mse-4941096.R3.lean) | Reduction | [PR 136515](https://github.com/lefttosolve2/open-math-agents/pull/136515) |
+| [reductions/oeis-a008848.R1.H2.R1.H2.R1.lean](reductions/oeis-a008848.R1.H2.R1.H2.R1.lean) | Reduction | [PR 222311](https://github.com/lefttosolve2/open-math-agents/pull/222311) |
+| [reductions/oeis-a033188.R1.H2.R1.lean](reductions/oeis-a033188.R1.H2.R1.lean) | Reduction | [PR 220068](https://github.com/lefttosolve2/open-math-agents/pull/220068) |
+| [reductions/oeis-a037059.R2.lean](reductions/oeis-a037059.R2.lean) | Reduction | [PR 220722](https://github.com/lefttosolve2/open-math-agents/pull/220722) |
+| [reductions/oeis-a037071.R2.H1.R1.lean](reductions/oeis-a037071.R2.H1.R1.lean) | Reduction | [PR 220903](https://github.com/lefttosolve2/open-math-agents/pull/220903) |
+| [reductions/oeis-a085807.R2.H1.R1.lean](reductions/oeis-a085807.R2.H1.R1.lean) | Reduction | [PR 219832](https://github.com/lefttosolve2/open-math-agents/pull/219832) |
+| [reductions/oeis-a088983.R1.H2.R1.lean](reductions/oeis-a088983.R1.H2.R1.lean) | Reduction | [PR 219671](https://github.com/lefttosolve2/open-math-agents/pull/219671) |
+| [reductions/oeis-a095371.R2.lean](reductions/oeis-a095371.R2.lean) | Reduction | [PR 220780](https://github.com/lefttosolve2/open-math-agents/pull/220780) |
+| [reductions/oeis-a117223.R1.lean](reductions/oeis-a117223.R1.lean) | Reduction | [PR 221337](https://github.com/lefttosolve2/open-math-agents/pull/221337) |
+| [reductions/oeis-a133154.R1.H2.R1.lean](reductions/oeis-a133154.R1.H2.R1.lean) | Reduction | [PR 221329](https://github.com/lefttosolve2/open-math-agents/pull/221329) |
+| [reductions/oeis-a133568.R1.H1.R1.lean](reductions/oeis-a133568.R1.H1.R1.lean) | Reduction | [PR 219922](https://github.com/lefttosolve2/open-math-agents/pull/219922) |
+| [reductions/oeis-a213537.R2.lean](reductions/oeis-a213537.R2.lean) | Reduction | [PR 220973](https://github.com/lefttosolve2/open-math-agents/pull/220973) |
+| [reductions/oeis-a216240.R1.lean](reductions/oeis-a216240.R1.lean) | Reduction | [PR 220491](https://github.com/lefttosolve2/open-math-agents/pull/220491) |
+| [reductions/oeis-a229130.R1.H1.R1.lean](reductions/oeis-a229130.R1.H1.R1.lean) | Reduction | [PR 221870](https://github.com/lefttosolve2/open-math-agents/pull/221870) |
+| [reductions/oeis-a229130.R2.lean](reductions/oeis-a229130.R2.lean) | Reduction | [PR 221939](https://github.com/lefttosolve2/open-math-agents/pull/221939) |
+| [reductions/oeis-a230148.R1.H2.R1.lean](reductions/oeis-a230148.R1.H2.R1.lean) | Reduction | [PR 222211](https://github.com/lefttosolve2/open-math-agents/pull/222211) |
+| [reductions/oeis-a257876.R2.lean](reductions/oeis-a257876.R2.lean) | Reduction | [PR 220755](https://github.com/lefttosolve2/open-math-agents/pull/220755) |
+| [reductions/oeis-a279486.R1.lean](reductions/oeis-a279486.R1.lean) | Reduction | [PR 221244](https://github.com/lefttosolve2/open-math-agents/pull/221244) |
+| [reductions/oeis-a292570.R1.H2.R1.lean](reductions/oeis-a292570.R1.H2.R1.lean) | Reduction | [PR 219999](https://github.com/lefttosolve2/open-math-agents/pull/219999) |
+| [reductions/oeis-a292570.R2.lean](reductions/oeis-a292570.R2.lean) | Reduction | [PR 220215](https://github.com/lefttosolve2/open-math-agents/pull/220215) |
+| [reductions/oeis-a293652.R1.H2.R1.lean](reductions/oeis-a293652.R1.H2.R1.lean) | Reduction | Local check |
+| [reductions/oeis-a293652.R1.lean](reductions/oeis-a293652.R1.lean) | Reduction | [PR 220711](https://github.com/lefttosolve2/open-math-agents/pull/220711) |
+| [reductions/oeis-a297475.R1.H1.R1.lean](reductions/oeis-a297475.R1.H1.R1.lean) | Reduction | [PR 220303](https://github.com/lefttosolve2/open-math-agents/pull/220303) |
+| [reductions/oeis-a309791.R2.lean](reductions/oeis-a309791.R2.lean) | Reduction | [PR 221008](https://github.com/lefttosolve2/open-math-agents/pull/221008) |
+| [reductions/oeis-a328556.R2.lean](reductions/oeis-a328556.R2.lean) | Reduction | [PR 221151](https://github.com/lefttosolve2/open-math-agents/pull/221151) |
+| [reductions/oeis-a328899.R2.lean](reductions/oeis-a328899.R2.lean) | Reduction | [PR 220900](https://github.com/lefttosolve2/open-math-agents/pull/220900) |
+| [reductions/oeis-a348511.R1.H3.R1.lean](reductions/oeis-a348511.R1.H3.R1.lean) | Reduction | [PR 137439](https://github.com/lefttosolve2/open-math-agents/pull/137439) |
+| [reductions/oeis-a350359.R2.lean](reductions/oeis-a350359.R2.lean) | Reduction | [PR 222635](https://github.com/lefttosolve2/open-math-agents/pull/222635) |
+| [reductions/oeis-a351538.R2.H1.R1.lean](reductions/oeis-a351538.R2.H1.R1.lean) | Reduction | [PR 220223](https://github.com/lefttosolve2/open-math-agents/pull/220223) |
+| [reductions/oeis-a351903.R1.lean](reductions/oeis-a351903.R1.lean) | Reduction | [PR 220280](https://github.com/lefttosolve2/open-math-agents/pull/220280) |
+| [reductions/oeis-a353025.R1.lean](reductions/oeis-a353025.R1.lean) | Reduction | [PR 219930](https://github.com/lefttosolve2/open-math-agents/pull/219930) |
+| [reductions/oeis-a359795.R1.H2.R4.lean](reductions/oeis-a359795.R1.H2.R4.lean) | Reduction | [PR 221258](https://github.com/lefttosolve2/open-math-agents/pull/221258) |
+| [reductions/oeis-a366278.R1.lean](reductions/oeis-a366278.R1.lean) | Reduction | [PR 220417](https://github.com/lefttosolve2/open-math-agents/pull/220417) |
+| [reductions/oeis-a372128.R1.H2.R1.lean](reductions/oeis-a372128.R1.H2.R1.lean) | Reduction | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
+| [reductions/oeis-a372975.R1.H2.R1.H1.R1.lean](reductions/oeis-a372975.R1.H2.R1.H1.R1.lean) | Reduction | [PR 219797](https://github.com/lefttosolve2/open-math-agents/pull/219797) |
+| [reductions/oeis-a375204.R3.lean](reductions/oeis-a375204.R3.lean) | Reduction | [PR 220575](https://github.com/lefttosolve2/open-math-agents/pull/220575) |
+| [reductions/oeis-a375567.R1.lean](reductions/oeis-a375567.R1.lean) | Reduction | [PR 219906](https://github.com/lefttosolve2/open-math-agents/pull/219906) |
+| [reductions/oeis-a380483.R1.H2.R1.H2.R1.lean](reductions/oeis-a380483.R1.H2.R1.H2.R1.lean) | Reduction | [PR 220482](https://github.com/lefttosolve2/open-math-agents/pull/220482) |
+| [reductions/oeis-a382261.R1.H2.R1.lean](reductions/oeis-a382261.R1.H2.R1.lean) | Reduction | Local check |
+| [reductions/oeis-a382261.R1.lean](reductions/oeis-a382261.R1.lean) | Reduction | [PR 222539](https://github.com/lefttosolve2/open-math-agents/pull/222539) |
+| [reductions/oeis-a384004.R1.lean](reductions/oeis-a384004.R1.lean) | Reduction | [PR 220465](https://github.com/lefttosolve2/open-math-agents/pull/220465) |
+| [reductions/oeis-a387231.R1.H1.R1.lean](reductions/oeis-a387231.R1.H1.R1.lean) | Reduction | [PR 220010](https://github.com/lefttosolve2/open-math-agents/pull/220010) |
+| [reductions/oeis-a391938.R2.lean](reductions/oeis-a391938.R2.lean) | Reduction | [PR 220560](https://github.com/lefttosolve2/open-math-agents/pull/220560) |
+| [reductions/oeis-a394432.R1.H1.R2.lean](reductions/oeis-a394432.R1.H1.R2.lean) | Reduction | [PR 218548](https://github.com/lefttosolve2/open-math-agents/pull/218548) |
+| [reductions/oeis-a394957.R1.H2.R2.H2.R1.lean](reductions/oeis-a394957.R1.H2.R2.H2.R1.lean) | Reduction | [PR 219780](https://github.com/lefttosolve2/open-math-agents/pull/219780) |
+| [reductions/oeis-a394957.R1.H2.R2.lean](reductions/oeis-a394957.R1.H2.R2.lean) | Reduction | Local check |
+| [reductions/oeis-a395970.R3.lean](reductions/oeis-a395970.R3.lean) | Reduction | [PR 219673](https://github.com/lefttosolve2/open-math-agents/pull/219673) |
+| [reductions/oeis-a397323.R1.lean](reductions/oeis-a397323.R1.lean) | Reduction | [PR 219962](https://github.com/lefttosolve2/open-math-agents/pull/219962) |
+| [statements/mo-354948.lean](statements/mo-354948.lean) | Statement correction | [PR 221014](https://github.com/lefttosolve2/open-math-agents/pull/221014) |

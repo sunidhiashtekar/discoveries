@@ -4,14 +4,16 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 [Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
 
-## December 6 research update
+## Mathematical proofs and counterexamples
 
-Seven Left to Solve submissions are open, including two proofs of whole problems. Both await upstream review and solve credit.
+- **Two bases in a Hausdorff space.** Constructed a Hausdorff space with a σ-locally finite base and proved that every proposed σ-discrete base fails at a connector point. [Lean proof](solves/left-to-solve/proofs/mo-467765.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219683)
+- **Orientable genus of K(m,2,2,2).** Extending an embedding by two vertices adds six quadrilateral faces. Together with credited small embeddings and a matching lower bound this gives the genus for every positive m. [Lean proof and credits](solves/left-to-solve/proofs/mo-157894.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/218972)
+- **Sun’s coprime permutations.** Proved the registered permutation exists for every positive index except 2, 5 and 11. The argument uses JinhyeokYun’s residue constructions for finite witnesses. [Lean proof](solves/left-to-solve/proofs/oeis-a229130.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/222312)
+- **A countable space and its extensions.** Constructed a countable subsequential space which cannot embed in any sequential space with a countable k-network, answering the first question in the source. [Lean proof](solves/left-to-solve/proofs/mo-292129.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/220955)
+- **Double deletion.** Transferred PianothShaveck’s convergence proof for A323831 to the run-based definition of A323830 by showing the two digit maps agree on every input. [Lean proof and credits](solves/left-to-solve/proofs/oeis-a323830.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/220692)
+- **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
-- **Exact genus of the multipartite graph K(m,2,2,2).** Submitted a proof of the exact orientable genus for every m. The construction adds two vertices and six quadrilateral faces at each step, raising the genus by two. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/218972)
-- **A Hausdorff space with no σ-discrete basis.** Constructed a Hausdorff space with a σ-locally finite basis and proved that it has no σ-discrete basis. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/219683)
-- **Rank bounds for triangle-free matrices.** Proved the proposed rank bound for every matrix in the conjecture of order at most 27 or rank at most 8. Any counterexample must have order at least 28 and rank at least 9. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
-- **A prime-power modulus bound for squares.** Established the square case below 2³⁰⁰¹ in the remaining multiplicative-order branch of OEIS A394432. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/218548)
+The December 7 [replay archive](solves/left-to-solve/README.md) includes 56 proofs of statements or subproblems, 56 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
 
