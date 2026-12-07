@@ -4,6 +4,15 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 [Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
 
+## December 6 research update
+
+Seven Left to Solve submissions are open, including two proofs of whole problems. Both await upstream review and solve credit.
+
+- **Exact genus of the multipartite graph K(m,2,2,2).** Submitted a proof of the exact orientable genus for every m. The construction adds two vertices and six quadrilateral faces at each step, raising the genus by two. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/218972)
+- **A Hausdorff space with no σ-discrete basis.** Constructed a Hausdorff space with a σ-locally finite basis and proved that it has no σ-discrete basis. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/219683)
+- **Rank bounds for triangle-free matrices.** Proved the proposed rank bound for every matrix in the conjecture of order at most 27 or rank at most 8. Any counterexample must have order at least 28 and rank at least 9. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
+- **A prime-power modulus bound for squares.** Established the square case below 2³⁰⁰¹ in the remaining multiplicative-order branch of OEIS A394432. [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/218548)
+
 ## Cite this archive
 
 Ashtekar, S. (2026). *Sunidhi Ashtekar’s research archive* (Version 1.0.0) [Data set]. Zenodo. [10.5281/zenodo.24908767](https://doi.org/10.5281/zenodo.24908767)
@@ -22,14 +31,14 @@ The DOI identifies this version of the collection. Each catalog entry lists the 
 
 ## What is in the archive?
 
-As of December 6, 2026, the catalog contains 134 records. The entries count papers, submissions, and locally verified collections. A theorem can appear in a collection and in a later submission.
+As of December 6, 2026, the catalog contains 141 records. The entries count papers, submissions, and locally verified collections. A theorem can appear in a collection and in a later submission.
 
 | Collection | Contents |
 | --- | --- |
 | [Small Circuits](community/small-circuits/README.md) | 75 public submissions. Upstream [merged 37 proofs](community/small-circuits/results.md), including 19 exact minima. The checker accepted 31 more whose pull requests closed without merging. Six stopped at intake and one unit retired before checking. Individual records link to the upstream decisions. |
 | [Local proof and certificate collections](solves/circuits/README.md) | 46 collections with source, checksums, and a declaration index. Bounds, exact minima, and unresolved cases are described individually. |
 | [Circuit construction benchmark](solves/monotone-construction-benchmark/README.md) | On 75 reference functions, factoring increased the number of matching constructions from 13 to 20. All gate programs and the search are available for replay. |
-| [Left to Solve](community/left-to-solve/README.md) | Two merged Lean reductions and two literature reviews. One review was recorded as settled elsewhere. The other awaits independent confirmation. |
+| [Left to Solve](community/left-to-solve/README.md) | Seven open proof or reduction submissions, two merged Lean reductions, and two literature reviews. One review was recorded as settled elsewhere. The other awaits independent confirmation. |
 | [Gap-tree path counts](solves/inversion-gap-count/REPLAY.md) | A Lean theorem counts paths of every length in an abstract tree. A separate computation enumerates the original pattern-avoiding sequences through length 14. |
 | [Delacorte certificate](catalog/records/delacorte-grid-certificate.md) | A separate, locally checked certificate for a particular grid. |
 | [Biodivine](community/biodivine/README.md) | An independently replayed consistency audit of Boolean model 097. The pull request remains open. |

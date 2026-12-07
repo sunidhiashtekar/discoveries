@@ -1,5 +1,195 @@
 [
   {
+    "slug": "multipartite-graph-genus",
+    "title": "Exact genus of the multipartite graph K(m,2,2,2)",
+    "topic": "Graph theory",
+    "kind": "Full Lean proof",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Submitted a proof of the exact orientable genus for every m. The construction adds two vertices and six quadrilateral faces at each step, raising the genus by two.",
+    "detail": "The matching lower bound includes the exceptional case m = 4. The proof credits Timothy Sun’s triangular-embedding argument and uses the small rotation witnesses in upstream PR #218735. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/218972"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/mo-157894"
+      ],
+      [
+        "mo-157894.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/b481bfb1fade6d6f103e8e657c743d0eeb7e37a4/proofs/mo-157894.lean"
+      ]
+    ],
+    "legacySlug": "multipartite-graph-genus",
+    "discovery": true
+  },
+  {
+    "slug": "hausdorff-basis-counterexample",
+    "title": "A Hausdorff space with no σ-discrete basis",
+    "topic": "Topology",
+    "kind": "Full Lean proof",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Constructed a Hausdorff space with a σ-locally finite basis and proved that it has no σ-discrete basis.",
+    "detail": "The construction separates two ways to organize a basis into countably many families. It answers the full formal question. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/219683"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/mo-467765"
+      ],
+      [
+        "mo-467765.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/5de22dffd8b99176e239ee0e6985a43bab8976c0/proofs/mo-467765.lean"
+      ]
+    ],
+    "legacySlug": "hausdorff-basis-counterexample",
+    "discovery": true
+  },
+  {
+    "slug": "triangle-free-matrix-rank",
+    "title": "Rank bounds for triangle-free matrices",
+    "topic": "Graph theory",
+    "kind": "Lean reduction and proof",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Proved the proposed rank bound for every matrix in the conjecture of order at most 27 or rank at most 8. Any counterexample must have order at least 28 and rank at least 9.",
+    "detail": "The submission contains a reduction of the original question and a proof of its small-order and low-rank case. The remaining case is open. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/219692"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/mo-266531"
+      ],
+      [
+        "mo-266531.R2.H1.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/43781c1596a0a57d6958d234f3dcf996542f6b5d/proofs/mo-266531.R2.H1.lean"
+      ],
+      [
+        "mo-266531.R2.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/43781c1596a0a57d6958d234f3dcf996542f6b5d/reductions/mo-266531.R2.lean"
+      ]
+    ],
+    "legacySlug": "triangle-free-matrix-rank",
+    "discovery": true
+  },
+  {
+    "slug": "prime-power-modulus-squares",
+    "title": "A prime-power modulus bound for squares",
+    "topic": "Number theory",
+    "kind": "Lean reduction",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Established the square case below 2³⁰⁰¹ in the remaining multiplicative-order branch of OEIS A394432.",
+    "detail": "The reduction leaves nonsquares and larger squares as separate hypotheses. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/218548"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/oeis-a394432"
+      ],
+      [
+        "oeis-a394432.R1.H1.R2.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/c14c514eb4d4ffdb458a785032ea91e37e2ad2c1/reductions/oeis-a394432.R1.H1.R2.lean"
+      ]
+    ],
+    "legacySlug": "prime-power-modulus-squares",
+    "discovery": true
+  },
+  {
+    "slug": "johnson-graph-clique-gluing",
+    "title": "A genus bound for Johnson graphs",
+    "topic": "Graph theory",
+    "kind": "Lean proof of a reduction step",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Bounded the genus of a Johnson graph by joining embeddings along shared cliques and counting how the faces change.",
+    "detail": "The submission proves one hypothesis in a reduction of the general genus question. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/219675"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/mo-106746"
+      ],
+      [
+        "mo-106746.R1.H3.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/fedafcfff33bd02589b96a2c13e819122e676e3d/proofs/mo-106746.R1.H3.lean"
+      ]
+    ],
+    "legacySlug": "johnson-graph-clique-gluing",
+    "discovery": false
+  },
+  {
+    "slug": "prime-label-exchange",
+    "title": "Prime-label exchange in OEIS A395970",
+    "topic": "Number theory",
+    "kind": "Lean reduction and proof",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Submitted a finite completion criterion for the prime-labeling problem and proved its singleton exchange step.",
+    "detail": "The proof credits earlier work by Air-crypto, vick33 and rothsa. The full conjecture remains open. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/219673"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/oeis-a395970"
+      ],
+      [
+        "oeis-a395970.R3.H1.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/8c24c1a87666233139466f70b35912886ef86706/proofs/oeis-a395970.R3.H1.lean"
+      ],
+      [
+        "oeis-a395970.R3.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/8c24c1a87666233139466f70b35912886ef86706/reductions/oeis-a395970.R3.lean"
+      ]
+    ],
+    "legacySlug": "prime-label-exchange",
+    "discovery": false
+  },
+  {
+    "slug": "coprime-centers",
+    "title": "Coprimality restrictions in OEIS A088983",
+    "topic": "Number theory",
+    "kind": "Lean reduction",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "summary": "Split a remaining case of A088983 according to the powers of 2 and 3 in the center and derived two coprimality restrictions.",
+    "detail": "The reduced hypotheses still require proofs. Developed with Codex and checked locally in Lean. Upstream review is pending.",
+    "links": [
+      [
+        "Proof submission",
+        "https://github.com/lefttosolve2/open-math-agents/pull/219671"
+      ],
+      [
+        "Original target",
+        "https://lefttosolve.com/p/oeis-a088983"
+      ],
+      [
+        "oeis-a088983.R1.H2.R1.lean",
+        "https://github.com/sunidhiashtekar/open-math-agents/blob/e9f90e6260ae4eee69dbb36855f6d286972fdb2f/reductions/oeis-a088983.R1.H2.R1.lean"
+      ]
+    ],
+    "legacySlug": "coprime-centers",
+    "discovery": false
+  },
+  {
     "slug": "seven-input-family",
     "title": "Adding one term cuts a Boolean circuit from 11 gates to 8",
     "topic": "Circuit complexity",

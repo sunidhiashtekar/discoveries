@@ -2,6 +2,28 @@
 
 Results and research contributions grouped by subject. Each record links to the source of its claim.
 
+## Graph theory
+
+- [Exact genus of the multipartite graph K(m,2,2,2)](records/multipartite-graph-genus.md) · Open PR
+- [Rank bounds for triangle-free matrices](records/triangle-free-matrix-rank.md) · Open PR
+- [A genus bound for Johnson graphs](records/johnson-graph-clique-gluing.md) · Open PR
+- [Second neighbors on the integer line](records/integer-line-neighbors.md) · Merged reduction
+- [A proposed obstruction to 5-connected planar perfect graphs](records/planar-perfect-graphs.md) · Open community review
+- [Nonbacktracking traces on covers of a six-cycle](records/graph-library-lemmas.md) · Locally checked
+
+## Topology
+
+- [A Hausdorff space with no σ-discrete basis](records/hausdorff-basis-counterexample.md) · Open PR
+
+## Number theory
+
+- [A prime-power modulus bound for squares](records/prime-power-modulus-squares.md) · Open PR
+- [Prime-label exchange in OEIS A395970](records/prime-label-exchange.md) · Open PR
+- [Coprimality restrictions in OEIS A088983](records/coprime-centers.md) · Open PR
+- [Lucas–Collatz orbits through five billion](records/lucas-collatz.md) · Locally reproduced
+- [Prime shifts and repeated large prime factors](records/prime-shifts.md) · Merged reduction
+- [Why two OEIS sequences agree at squarefree indices](records/squarefree-sequence-identity.md) · Recorded as settled elsewhere
+
 ## Circuit complexity
 
 - [Adding one term cuts a Boolean circuit from 11 gates to 8](records/seven-input-family.md) · Locally checked
@@ -120,12 +142,6 @@ Results and research contributions grouped by subject. Each record links to the 
 - [Eliminating inversions for L-meta-115389](records/open-goat-120440.md) · Intake declined
 - [Eliminating inversions for L-meta-115430](records/open-goat-120037.md) · Intake declined
 
-## Number theory
-
-- [Lucas–Collatz orbits through five billion](records/lucas-collatz.md) · Locally reproduced
-- [Prime shifts and repeated large prime factors](records/prime-shifts.md) · Merged reduction
-- [Why two OEIS sequences agree at squarefree indices](records/squarefree-sequence-identity.md) · Recorded as settled elsewhere
-
 ## Combinatorics
 
 - [Counting paths in an inversion-sequence gap tree](records/inversion-gap-count.md) · Locally reproduced
@@ -138,12 +154,6 @@ Results and research contributions grouped by subject. Each record links to the 
 - [Computer Vision Based Vulnerable Road Users Hand Signal Recognition](records/vulnerable-road-users-hand-signals.md) · Published
 - [Classification of Mango Leaves Infected by Fungal Disease Anthracnose Using Deep Learning](records/mango-leaf-disease-classification.md) · Published
 - [Computer Vision Based Vehicle Intension Finding by Understanding Driver Hand Signal](records/driver-hand-signals.md) · Published
-
-## Graph theory
-
-- [Second neighbors on the integer line](records/integer-line-neighbors.md) · Merged reduction
-- [A proposed obstruction to 5-connected planar perfect graphs](records/planar-perfect-graphs.md) · Open community review
-- [Nonbacktracking traces on covers of a six-cycle](records/graph-library-lemmas.md) · Locally checked
 
 ## Algebra
 
