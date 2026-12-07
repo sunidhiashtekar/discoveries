@@ -709,6 +709,20 @@
     }
   },
   {
+    "path": "reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+    "project": "mathoverflow:268590",
+    "status": "local",
+    "blob": "a349e76a7ab4b40dc20fd1d41ac4479bce6b1118",
+    "pr": null,
+    "inputs": {
+      "reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean": "075d181c33707745179100eafabdd2a15c5f9465",
+      "reductions/mo-268590.R1.H1.R1.H3.R1.lean": "60ab2c1df3a84577159fdb744db013cf62a8c694",
+      "reductions/mo-268590.R1.H1.R1.lean": "083a0ee5c47c6bdebd94144ca3e6a68770d797f9",
+      "reductions/mo-268590.R1.lean": "14e76bcc7e0d8fd3f285c0a639d53837fe5cbb01",
+      "statements/mo-268590.lean": "f9a5623fa82e85146dc49cbbabdd43de047098b4"
+    }
+  },
+  {
     "path": "reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean",
     "pr": 221553,
     "head": "ae4b20955860d1cfbe4a551f365e0cbb204f3040",
@@ -970,6 +984,18 @@
     "status": "submitted",
     "blob": "c45e4ba6f9ad7210bafecd7cce54c218010b5af4",
     "pr": 222720,
+    "inputs": {
+      "reductions/oeis-a233386.R1.H2.R1.lean": "7d56ff7d7fcf6b3d5794ee56a0324a97222cabbd",
+      "reductions/oeis-a233386.R1.lean": "ecc5c32b22298f86e9c2dc07a2714143e68eb2ea",
+      "statements/oeis-a233386.lean": "1aa9941c9d90f259f70f6babd269b02f5b935736"
+    }
+  },
+  {
+    "path": "reductions/oeis-a233386.R1.H2.R1.H2.R1.lean",
+    "project": "oeis:A233386",
+    "status": "local",
+    "blob": "de243b3a67434d77197db4b7292fbfb3a042f8f2",
+    "pr": null,
     "inputs": {
       "reductions/oeis-a233386.R1.H2.R1.lean": "7d56ff7d7fcf6b3d5794ee56a0324a97222cabbd",
       "reductions/oeis-a233386.R1.lean": "ecc5c32b22298f86e9c2dc07a2714143e68eb2ea",

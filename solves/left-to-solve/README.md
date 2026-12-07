@@ -83,6 +83,7 @@ Replace the first argument with any path in the table. The runner verifies the s
 | [reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean](reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean) | Reduction | [PR 220375](https://github.com/lefttosolve2/open-math-agents/pull/220375) |
 | [reductions/mo-233319.R1.lean](reductions/mo-233319.R1.lean) | Reduction | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
 | [reductions/mo-266531.R2.lean](reductions/mo-266531.R2.lean) | Reduction | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
+| [reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean](reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean) | Reduction | Local Lean kernel audit |
 | [reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean](reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean) | Reduction | [PR 221553](https://github.com/lefttosolve2/open-math-agents/pull/221553) |
 | [reductions/mo-268590.R2.H2.R2.lean](reductions/mo-268590.R2.H2.R2.lean) | Reduction | [PR 222349](https://github.com/lefttosolve2/open-math-agents/pull/222349) |
 | [reductions/mo-292721.R2.lean](reductions/mo-292721.R2.lean) | Reduction | [PR 220612](https://github.com/lefttosolve2/open-math-agents/pull/220612) |
@@ -106,6 +107,7 @@ Replace the first argument with any path in the table. The runner verifies the s
 | [reductions/oeis-a229130.R2.lean](reductions/oeis-a229130.R2.lean) | Reduction | [PR 221939](https://github.com/lefttosolve2/open-math-agents/pull/221939) |
 | [reductions/oeis-a230148.R1.H2.R1.lean](reductions/oeis-a230148.R1.H2.R1.lean) | Reduction | [PR 222211](https://github.com/lefttosolve2/open-math-agents/pull/222211) |
 | [reductions/oeis-a233386.R1.H2.R1.H1.R1.lean](reductions/oeis-a233386.R1.H2.R1.H1.R1.lean) | Reduction | [PR 222720](https://github.com/lefttosolve2/open-math-agents/pull/222720) |
+| [reductions/oeis-a233386.R1.H2.R1.H2.R1.lean](reductions/oeis-a233386.R1.H2.R1.H2.R1.lean) | Reduction | Local check |
 | [reductions/oeis-a253202.R2.lean](reductions/oeis-a253202.R2.lean) | Reduction | [PR 222757](https://github.com/lefttosolve2/open-math-agents/pull/222757) |
 | [reductions/oeis-a257876.R2.lean](reductions/oeis-a257876.R2.lean) | Reduction | [PR 220755](https://github.com/lefttosolve2/open-math-agents/pull/220755) |
 | [reductions/oeis-a279486.R1.lean](reductions/oeis-a279486.R1.lean) | Reduction | [PR 221244](https://github.com/lefttosolve2/open-math-agents/pull/221244) |
