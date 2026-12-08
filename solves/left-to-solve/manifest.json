@@ -1024,13 +1024,14 @@
   },
   {
     "path": "reductions/mo-263236.R4.lean",
-    "pr": null,
+    "pr": 226074,
     "project": "mathoverflow:263236",
     "blob": "b1bae5a3d3c874dcc723285a851ce6e2bfd6750a",
-    "status": "local",
+    "status": "submitted",
     "inputs": {
       "statements/mo-263236.lean": "54f682be3a5f93635c9ac9eba6c0a69e4c4ca2c6"
-    }
+    },
+    "head": "28d0e9015e0f4327034ea3a884998ebfd70904d2"
   },
   {
     "path": "reductions/mo-266531.R2.lean",
@@ -1997,14 +1998,15 @@
   },
   {
     "path": "reductions/oeis-a374242.R1.H2.R1.lean",
-    "pr": null,
+    "pr": 226071,
     "blob": "da4d9a4a7a3b4cec978cf947d183f6c73345eefe",
     "project": "oeis:A374242",
-    "status": "local",
+    "status": "submitted",
     "inputs": {
       "reductions/oeis-a374242.R1.lean": "504130e8727e09e3c148e37e5b070ff6e71ac42d",
       "statements/oeis-a374242.lean": "2c6000ffe0b2b834c69769f6a6a5f09bd78bd1de"
-    }
+    },
+    "head": "80c49e068477230779625196c5d77bc3078b9f2d"
   },
   {
     "path": "reductions/oeis-a375204.R3.lean",

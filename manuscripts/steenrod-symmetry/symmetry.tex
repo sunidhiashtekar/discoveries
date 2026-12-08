@@ -1,0 +1,59 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\usepackage[hmargin=1.3in,vmargin=1.15in]{geometry}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\title[Two Steenrod symmetry formulas]{A common factor for two generating-series identities for Steenrod squares}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 55S10; Secondary 13A50}
+\begin{document}
+\begin{abstract}
+The Bullett--Macdonald and Bisson--Joyal formulas express the Adem relations through symmetry in two parameters. A fixed input and output degree reduces their comparison to a common factor in two polynomial sums. We explain an earlier formal proof of this comparison, give both directions without negative powers, and show that the coefficient calculation works for any module over a commutative ring.
+\end{abstract}
+\maketitle
+For mod-two cohomology, write $P(z)x=\sum_i z^i\mathrm{Sq}^i x$. Treating the parameters as scalars, Bullett and Macdonald showed that $P(s^2+st)P(t^2)x$ is symmetric in $s,t$ \cite{bm}. The lower-index operation on a class $x$ of degree $n$ is
+\[
+    Q(s)x=\sum_{j=0}^n s^{n-j}\mathrm{Sq}^j x .
+\]
+In the Bisson--Joyal commutation formula $Q(s)Q(t)x=Q(t)Q(s)x$, the Cartan formula acts on the inner parameter by $Q(s)t=t(s+t)$ \cite{bj,smith}. MathOverflow question 180636 asks for a direct passage between these expressions \cite{mo}. The comparison below concerns the cohomology-degree components, with the formal parameter factors written explicitly.
+
+\section*{The coefficient calculation}
+Let $A$ be a commutative ring with identity and $V$ an $A$-module. We write $V[s,t]$ for finite formal sums of monomials with coefficients in $V$. Fix nonnegative integers $n,k$ and choose coefficients $c_{i,j}\in V$. Set
+\[
+ I=\{j:0\le j\le k,\ j\le n,\ k-j\le n+j\}.
+\]
+For cohomology the coefficient is $c_{i,j}=\mathrm{Sq}^i\mathrm{Sq}^j x$, with $i+j=k$. The two upper bounds express instability for the inner operation on $x$ and the outer operation on its degree-$n+j$ output. Define
+\begin{align*}
+ B(s,t)&=\sum_{j\in I}(s^2+st)^{k-j}t^{2j}c_{k-j,j},\\
+ J(s,t)&=\sum_{j\in I}\bigl(t(s+t)\bigr)^{n-j}s^{n+j-(k-j)}c_{k-j,j}.
+\end{align*}
+The exponent $n+j-(k-j)$ records the degree on which the outer lower-index operation acts. The factor $t(s+t)$ records its action on the inner parameter. In $B$, ordinary substitution into $P$ supplies the two powers directly.
+\begin{proposition}
+Put $D=st(s+t)$. Then $D^kJ(s,t)=D^nB(t,s)$, and $B(s,t)=B(t,s)$ if and only if $J(s,t)=J(t,s)$.
+\end{proposition}
+\begin{proof}
+Write $q=t(s+t)$, so $D=sq$ and $t^2+ts=q$. On the left the coefficient of the chosen summand $c_{k-j,j}$ is multiplied by
+\[
+      s^{k+n+j-(k-j)}q^{k+n-j}=s^{n+2j}q^{n+k-j}.
+\]
+This is its multiplier on the right. The inequalities defining $I$ make all these exponents nonnegative. Sum the termwise identity and then interchange $s,t$. The factor $D$ is symmetric.
+
+Multiplication by $s$ or $t$ shifts the array of coefficients and is injective on $V[s,t]$. Multiplication by $s+t$ is also injective: view a nonzero input as a polynomial in $s$ with coefficients in $V[t]$. Its highest coefficient in $s$ reappears one degree higher in the product. Hence multiplication by each power of $D$ is injective. Subtracting the two identities and cancelling gives the equivalence.
+\end{proof}
+In particular $J(s,t)=D^{n-k}B(t,s)$ for $k\le n$, while $B(t,s)=D^{k-n}J(s,t)$ for $k\ge n$. At $n=1$, $k=2$, only $j=1$ contributes. Thus $J(s,t)=s c_{1,1}$ and $B(t,s)=s^2t(s+t)c_{1,1}$. This degree illustrates why the direction of multiplication switches.
+
+\section*{Provenance and verification}
+Bullett and Macdonald, Bisson and Joyal, and Smith give the historical identities and their relation to Adem relations \cite{bm,bj,smith}. The contributor \texttt{AndrewG179} supplied the registered formal statement and an earlier Lean proof using precisely the common factor $st(s+t)$ \cite{earlier}. The independently written file in our archive checks the same coefficient equivalence over $\mathbf F_2$. The extension to arbitrary module coefficients uses the injectivity argument above. Applying this calculation to Steenrod operations uses the Cartan and instability rules as inputs.
+
+Sunidhi Ashtekar and Sarvesh Kapre contributed equally to research ideas, planning, discussion and prompts. OpenAI Codex developed the project's Lean verification, the module argument and the text.
+\begin{thebibliography}{9}
+\bibitem{bm} S. R. Bullett and I. G. Macdonald, On the Adem relations, Topology 21 (1982), 329--332.
+\bibitem{bj} T. P. Bisson and A. Joyal, $Q$-rings and the homology of the symmetric groups, Contemp. Math. 202 (1997), 235--286.
+\bibitem{smith} L. Smith, An algebraic introduction to the Steenrod algebra, Geom. Topol. Monogr. 11 (2007), 327--348.
+\bibitem{mo} user43326, The action of Steenrod squares on the indeterminate in Bullett--Macdonald identities, MathOverflow (2014), \url{https://mathoverflow.net/q/180636}.
+\bibitem{earlier} AndrewG179, Open Math Agents, proof and statement of mo-180636, commit 231843223bd2 (2026).
+\end{thebibliography}
+\end{document}

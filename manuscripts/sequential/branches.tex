@@ -1,0 +1,75 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{124mm}
+\setlength{\textheight}{198mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\cl}{\operatorname{cl}}
+\title[Sequential extensions and countable networks]{A countable subsequential space with no sequential extension having a countable $k$-network}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 54D55; Secondary 54E18, 54G20}
+\keywords{subsequential space, countable $k$-network, Pytkeev network, sequential extension}
+\begin{document}
+\begin{abstract}
+We give a countable space with a single nonisolated point and only finite compact subsets. It embeds in a Hausdorff sequential space. Every sequential space containing a copy of it requires an uncountable $k$-network. A diagonal argument on the branches of the binary tree proves the obstruction and answers the first of two questions posed by Banakh.
+\end{abstract}
+\maketitle
+
+A space is \emph{sequential} if every sequentially closed subset is closed. A space is \emph{subsequential} if it embeds in a sequential space. A family $\mathcal N$ is a $k$-network in $Y$ if for every compact $K$ in an open set $V$ there is a finite $\mathcal F\subset\mathcal N$ with $K\subset\bigcup\mathcal F\subset V$. Banakh asked whether a subsequential space with a countable $k$-network always embeds in a sequential space with a countable $k$-network \cite{question}.
+
+\begin{theorem}\label{main}
+There is a countable Hausdorff space $X$ with exactly one nonisolated point such that every compact subset of $X$ is finite, $X$ is subsequential, and $X$ embeds in no sequential space having a countable $k$-network. The last assertion allows arbitrary separation properties in the proposed host.
+\end{theorem}
+
+Two known examples clarify the problem. Banakh's free-ultrafilter example has a countable $k$-network and lacks a countable Pytkeev network \cite[Example~1.11]{pytkeev}. However, the ultrafilter space fails to be subsequential \cite[Lemma~3-4]{nogura}. In the question, Banakh suggested testing the countable space of Franklin and Rajagopalan of subsequential order $\omega_1$ \cite[Theorem~7.3]{fr}. We give an explicit construction in which just two successive sequence limits suffice to reach the distinguished point from every branch. The separate question about the countable power of the Fr\'echet--Urysohn fan is left open here.
+
+\section{The topology and a sequential extension}
+Put $T=2^{<\omega}$, the finite binary strings. For $g\in2^\omega$, write $g|n$ for its initial string of length $n$. Fix a bijection $\pi:\Nat^2\to\Nat$. Set $X=T\cup\{p\}$, isolate every string, and declare that a set containing $p$ is open precisely when its trace $V$ on $T$ satisfies
+\begin{equation}\label{rows}
+ \forall g\in 2^\omega\quad \exists I\quad \forall i\ge I\quad \exists J\quad \forall j\ge J:\quad g|\pi(i,j)\in V.
+\end{equation}
+Thus each branch has cofinitely many qualifying rows, and each qualifying row has cofinitely many retained entries. This condition is preserved by finite intersections and enlargement, and so defines a topology. Any single string may be omitted from a neighborhood of $p$, giving Hausdorff separation. Every neighborhood of $p$ meets every branch in infinitely many nodes.
+
+To construct a sequential host $H$, add points $r(g,i)$ indexed by a branch and a row. Specify that an open set containing $p$ must contain all but finitely many $r(g,i)$ for each $g$, and that an open set containing $r(g,i)$ must contain all but finitely many of the nodes $g|\pi(i,j)$ as $j$ varies. These requirements define a topology. Each displayed sequence converges to its specified limit. A sequentially open set must therefore satisfy both requirements and is open, proving sequentiality. Every open set of $H$ traces to an open set of $X$ by \eqref{rows}. Conversely, to lift an open $U\subset X$, adjoin precisely the $r(g,i)$ whose row is eventually in $U$. The resulting set satisfies both requirements, so the inclusion is an embedding. In fact $H$ is Hausdorff. Distinct row points have disjoint tails because rows of different indices have disjoint lengths and distinct branches share only finitely many nodes. To separate $p$ from $r(g,i)$, omit all row points of index $i$ and all nodes whose lengths are of the form $\pi(i,j)$ from the neighborhood of $p$. The row point together with its row is a disjoint open neighborhood. An isolated node is closed since every row sequence visits it at most once.
+
+Given an infinite subset $A\subset T$, define the row of a string of length $n$ to be the first coordinate of $\pi^{-1}(n)$. If a row meets $A$ infinitely often, let $D$ be that intersection. Removing $D$ leaves \eqref{rows} true because one can discard that row on every branch. If each row meets $A$ finitely, take $D=A$; the complement is eventually full within every row. In both cases $D$ is an infinite closed discrete subset of $X$. An infinite compact subset of $X$ would thus contain an infinite closed discrete subspace, contrary to compactness. Singletons consequently form a countable $k$-network for $X$.
+
+\section{What an embedding would imply}
+Banakh relates sequential spaces to Pytkeev networks in \cite[Proposition~1.8]{pytkeev}. Here we give the implication for a $T_1$ subspace and an arbitrary sequential host.
+\begin{lemma}\label{necessary}
+If $X$ is a $T_1$ subspace of a sequential space $Y$ with a countable $k$-network, there is a countable family $\mathcal P$ in $X$ with the following property. Whenever $p\in\cl_X A\setminus A$ and $U$ is an open neighborhood of $p$ in $X$, some $P\in\mathcal P$ satisfies $P\subset U$ and $P\cap A$ is infinite.
+\end{lemma}
+\begin{proof}
+Take as $\mathcal P$ the traces of the given $k$-network, and write $U=V\cap X$ with $V$ open in $Y$. Put $D=V\cap A$ and
+\[
+ E=\bigcup_{d\in D}\cl_Y\{d\},\qquad B=(Y\setminus V)\cup E.
+\]
+Then $p\in\cl_Y D$, but $p\notin B$: closedness of singletons in $X$ gives $\cl_Y\{d\}\cap X=\{d\}$. Since $D\subset B$, the set $B$ is not closed. Sequentiality gives a sequence $b_n\in B$ converging to some $y\notin B$. As $y\in V$, discard finitely many terms and choose $d_n\in D$ with $b_n\in\cl_Y\{d_n\}$. Every open set containing $b_n$ contains $d_n$, so $d_n\to y$. Its range is infinite: a finite union of the closed sets $\cl_Y\{d_n\}$ would contain $y$, contrary to $y\notin E$.
+
+The range together with $y$ is compact and contained in $V$. Cover it by finitely many network members lying inside $V$. One member meets the range infinitely often. Its trace has the asserted properties.
+\end{proof}
+
+\section{A diagonal on the branches}
+Suppose a countable family as in Lemma~\ref{necessary} existed for the space above. Enumerate its traces on $T$ as $P_0,P_1,\ldots$, repeating or padding by empty sets as needed. For each $i$ and finite string $s$, if any branch extending $s$ has infinitely many initial strings in $P_i$, select one such branch $g(i,s)$. Since there are only countably many choices, choose a branch $f$ different from every selected branch. The set $A=\{f|n:n\in\Nat\}$ accumulates at $p$ by \eqref{rows}.
+
+For every $i$ with $P_i\cap A$ infinite, a representative $g(i,f|i)$ exists since $f$ was a candidate. The representative differs from $f$, so we can take a node $w_i\in P_i$ along it strictly past their first difference and of length at least $i$. It extends $f|i$ but is off $f$. Remove the selected $w_i$ from $X$ to form a set $U$. The branch $f$ loses no node. Any other branch $h$ first disagrees with $f$ at some coordinate $d$, and therefore can lose nodes only for $i\le d$. Thus every branch loses finitely many nodes and $U$ is open. Each $P_i$ meeting $A$ infinitely lost its selected node, so no corresponding network member is contained in $U$. This contradicts the lemma and completes the proof of Theorem~\ref{main}.
+
+\section*{Formal proof and contributions}
+The archived Lean file establishes the negative answer for the exact formalization of Question~1 by the contributor \texttt{deepqntm}. The source, pinned inputs, checker instructions and an accepted replay receipt are public \cite{archive}.
+
+\noindent\textbf{AI Declaration.} OpenAI Codex developed the branch construction, diagonal, extension argument, Lean verification and manuscript. The construction and diagonal were developed with GPT-6.2 Astra.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{question} T. Banakh, Two questions about subsequential spaces with countable $k$-network, MathOverflow (2018), \url{https://mathoverflow.net/q/292129}.
+\bibitem{pytkeev} T. Banakh, $\mathfrak P_0$-spaces, \url{https://arxiv.org/abs/1311.1468}.
+\bibitem{fr} S. P. Franklin and M. Rajagopalan, On subsequential spaces, Topology Appl. 35 (1990), 1--19, \url{https://doi.org/10.1016/0166-8641(90)90117-K}.
+\bibitem{nogura} T. Nogura, Ultrafilters in a product of spaces, J. Math. Soc. Japan 34 (1982), \url{https://doi.org/10.2969/jmsj/03420209}.
+\bibitem{archive} S. Ashtekar, Proof of the binary-branch counterexample and replay instructions, \url{https://github.com/sunidhiashtekar/discoveries/tree/a335d95/solves/left-to-solve}.
+\end{thebibliography}
+\end{document}

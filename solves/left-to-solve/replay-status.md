@@ -21,3 +21,5 @@ python3 replay.py proofs/mo-106746.R1.H2.lean --checker checker --fc fc --omit-a
 ```
 
 [Genus-two proof receipt](diagnostic-replays/proofs/mo-106746.R1.H1.lean.json) · [Dart-count and Euler-bound receipt](diagnostic-replays/proofs/mo-106746.R1.H2.lean.json).
+
+The next batch independently accepted [the deterministic-shift proof](receipts/proofs/mo-163171.lean.json) against the archived statement with the three standard axioms.

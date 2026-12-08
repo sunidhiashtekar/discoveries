@@ -114,7 +114,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/mo-220619.R1.lean](reductions/mo-220619.R1.lean) | Reduction | [PR 224856](https://github.com/lefttosolve2/open-math-agents/pull/224856) |
 | [reductions/mo-233319.R1.lean](reductions/mo-233319.R1.lean) | Reduction | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
 | [reductions/mo-263236.R3.lean](reductions/mo-263236.R3.lean) | Reduction | [PR 225846](https://github.com/lefttosolve2/open-math-agents/pull/225846) |
-| [reductions/mo-263236.R4.lean](reductions/mo-263236.R4.lean) | Reduction | Local check |
+| [reductions/mo-263236.R4.lean](reductions/mo-263236.R4.lean) | Reduction | [PR 226074](https://github.com/lefttosolve2/open-math-agents/pull/226074) |
 | [reductions/mo-266531.R2.lean](reductions/mo-266531.R2.lean) | Reduction | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
 | [reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean](reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean) | Reduction | Local check |
 | [reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean](reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean) | Reduction | Local Lean kernel audit |
@@ -199,7 +199,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a366278.R1.lean](reductions/oeis-a366278.R1.lean) | Reduction | [PR 220417](https://github.com/lefttosolve2/open-math-agents/pull/220417) |
 | [reductions/oeis-a372128.R1.H2.R1.lean](reductions/oeis-a372128.R1.H2.R1.lean) | Reduction | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
 | [reductions/oeis-a372975.R1.H2.R1.H1.R1.lean](reductions/oeis-a372975.R1.H2.R1.H1.R1.lean) | Reduction | [PR 219797](https://github.com/lefttosolve2/open-math-agents/pull/219797) |
-| [reductions/oeis-a374242.R1.H2.R1.lean](reductions/oeis-a374242.R1.H2.R1.lean) | Reduction | Local check |
+| [reductions/oeis-a374242.R1.H2.R1.lean](reductions/oeis-a374242.R1.H2.R1.lean) | Reduction | [PR 226071](https://github.com/lefttosolve2/open-math-agents/pull/226071) |
 | [reductions/oeis-a375204.R3.lean](reductions/oeis-a375204.R3.lean) | Reduction | [PR 220575](https://github.com/lefttosolve2/open-math-agents/pull/220575) |
 | [reductions/oeis-a375567.R1.lean](reductions/oeis-a375567.R1.lean) | Reduction | [PR 219906](https://github.com/lefttosolve2/open-math-agents/pull/219906) |
 | [reductions/oeis-a377027.R3.lean](reductions/oeis-a377027.R3.lean) | Reduction | [PR 224628](https://github.com/lefttosolve2/open-math-agents/pull/224628) |
