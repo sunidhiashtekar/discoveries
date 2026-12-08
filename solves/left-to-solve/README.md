@@ -282,3 +282,5 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a360822.R2.lean](reductions/oeis-a360822.R2.lean) | Reduction | [PR 226682](https://github.com/lefttosolve2/open-math-agents/pull/226682) · [Checker receipt](receipts/reductions/oeis-a360822.R2.lean.json) |
 | [reductions/oeis-a394555.R3.lean](reductions/oeis-a394555.R3.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a394555.R3.lean.json) |
 | [reductions/oeis-a396363.R1.H2.R1.H1.R1.lean](reductions/oeis-a396363.R1.H2.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a396363.R1.H2.R1.H1.R1.lean.json) |
+| [proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean](proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean.json) |
+| [reductions/oeis-a325808.R1.lean](reductions/oeis-a325808.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a325808.R1.lean.json) |
