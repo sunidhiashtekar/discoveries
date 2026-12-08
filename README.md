@@ -4,7 +4,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 [Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
 
-[Left to Solve manuscripts and journal submissions](manuscripts/README.md)
+[Left to Solve manuscripts by Sunidhi Ashtekar and Sarvesh Kapre, and journal submissions](manuscripts/README.md)
 
 ## Mathematical proofs and counterexamples
 

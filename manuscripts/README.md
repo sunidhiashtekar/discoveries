@@ -1,6 +1,8 @@
 # Left to Solve manuscripts
 
-The links pair each mathematical claim with its formal source. Submission dates record delivery to a journal. An editorial decision and an upstream proof decision are separate events.
+Sunidhi Ashtekar and Sarvesh Kapre are the authors of these manuscripts. They contributed equally to research ideas, planning and discussion, and both supplied prompts for the AI-assisted work. Sarvesh Kapre is an independent researcher. Each manuscript credits earlier contributions.
+
+The links pair each mathematical claim with its formal source. Submission dates record delivery to a journal. The four existing journal submissions began under Sunidhi Ashtekar’s name. The corresponding author requested the joint byline on December 7. Editorial confirmation is pending.
 
 | Manuscript | Result and scope | Manuscript status on December 7, 2026 |
 | --- | --- | --- |

@@ -4,6 +4,8 @@
 \newtheorem{theorem}{Theorem}
 \title{The infinite starting squares of a diagonal-board pawn walk}
 \author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
 \date{December 7, 2026}
 \begin{document}
 \begin{abstract}
@@ -40,6 +42,8 @@ This is Colin Barker's conjectured generating function. Multiplying by its denom
 
 \paragraph{Replay and credit.}
 The Lean archive adapts the A324274 proof by transposing board coordinates and converting a visited list into its set. Membership, legal moves, the least destination and termination are preserved. The A324275 statement is credited to \texttt{julianibarz}. Our extension supplies the inverse classification and the exact ranks for that statement \cite{proof}. The companion Python program simulates moves directly. Among starts $1$ to $2000$, exactly 1959 terminated (at most 188 visited squares); the other 41 matched both the predicted reverse chain and the top-row path through move 5000. The universal result uses the proof above and its Lean implementation. OpenAI Codex developed the extension and this manuscript.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} OEIS Foundation, A324274 and A324275, \url{https://oeis.org/A324275}.

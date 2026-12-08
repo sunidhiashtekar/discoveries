@@ -4,6 +4,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \title{Two distinct interior crossing sites are impossible}
 \author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
 \date{December 7, 2026}
 \begin{document}
 \begin{abstract}
@@ -29,6 +31,8 @@ The conclusion holds up to six vertices: the lemma covers five and uniqueness of
 \end{proof}
 \paragraph{Formal and finite verification.} The Lean proof submitted as PR~226016 checks the original two-site statement \cite{lean}. For small sets its proof also encodes each site by a matching of the vertices. An independent Python enumeration rejects every pair of candidate sites on four through six vertices after imposing four-point uniqueness and five-point parity. The counting proof above replaces this finite enumeration.
 \paragraph{Use of AI.} OpenAI Codex developed the argument and the finite verification, wrote the Lean formalization, and drafted the manuscript. The original conjecture is due to Weis. The five-point parity argument is classical.
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
 \begin{thebibliography}{9}
 \bibitem{weis} M. Weis, Sequence of numbers related to line-segment intersections, MathOverflow (2023), \url{https://mathoverflow.net/q/448407}.
 \bibitem{schaefer} M. Schaefer, Hanani--Tutte and related results, survey, \url{https://ovid.cs.depaul.edu/documents/htsurvey.pdf}.
