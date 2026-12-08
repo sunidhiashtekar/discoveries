@@ -52,6 +52,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/mo-336798.R1.H2.lean](proofs/mo-336798.R1.H2.lean) | Subproblem | [PR 222850](https://github.com/lefttosolve2/open-math-agents/pull/222850) |
 | [proofs/mo-354948.lean](proofs/mo-354948.lean) | Full statement against proposed correction | Local check |
 | [proofs/mo-360496.lean](proofs/mo-360496.lean) | Full statement | [PR 220214](https://github.com/lefttosolve2/open-math-agents/pull/220214) |
+| [proofs/mo-368793.lean](proofs/mo-368793.lean) | Full statement for a crossing divisor | [Checker receipt](receipts/proofs/mo-368793.lean.json). [Earlier competing PR](https://github.com/lefttosolve2/open-math-agents/pull/226199). |
 | [proofs/mo-370527.lean](proofs/mo-370527.lean) | Full statement | [PR 138618](https://github.com/lefttosolve2/open-math-agents/pull/138618) |
 | [proofs/mo-401753.R2.H2.lean](proofs/mo-401753.R2.H2.lean) | Subproblem | [PR 223090](https://github.com/lefttosolve2/open-math-agents/pull/223090) |
 | [proofs/mo-428945.R1.H2.lean](proofs/mo-428945.R1.H2.lean) | Subproblem | [PR 223502](https://github.com/lefttosolve2/open-math-agents/pull/223502) |
@@ -105,6 +106,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/oeis-a367082.R1.H2.lean](proofs/oeis-a367082.R1.H2.lean) | Subproblem | Local check |
 | [proofs/oeis-a367082.R1.H4.lean](proofs/oeis-a367082.R1.H4.lean) | Subproblem | Local check |
 | [proofs/oeis-a372128.R1.H2.R1.H1.lean](proofs/oeis-a372128.R1.H2.R1.H1.lean) | Subproblem | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
+| [proofs/oeis-a374068.R1.H1.lean](proofs/oeis-a374068.R1.H1.lean) | Matching-product lower bound | Pinned Lean check and project lint. |
 | [proofs/oeis-a376338.R1.H2.R4.H2.R1.H2.lean](proofs/oeis-a376338.R1.H2.R4.H2.R1.H2.lean) | Subproblem | [PR 225610](https://github.com/lefttosolve2/open-math-agents/pull/225610) |
 | [proofs/oeis-a380414.R2.H1.lean](proofs/oeis-a380414.R2.H1.lean) | Subproblem | [PR 224728](https://github.com/lefttosolve2/open-math-agents/pull/224728) |
 | [proofs/oeis-a382261.R1.H1.lean](proofs/oeis-a382261.R1.H1.lean) | Subproblem | Local check |
@@ -203,6 +205,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a366278.R1.lean](reductions/oeis-a366278.R1.lean) | Reduction | [PR 220417](https://github.com/lefttosolve2/open-math-agents/pull/220417) |
 | [reductions/oeis-a372128.R1.H2.R1.lean](reductions/oeis-a372128.R1.H2.R1.lean) | Reduction | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
 | [reductions/oeis-a372975.R1.H2.R1.H1.R1.lean](reductions/oeis-a372975.R1.H2.R1.H1.R1.lean) | Reduction | [PR 219797](https://github.com/lefttosolve2/open-math-agents/pull/219797) |
+| [reductions/oeis-a374068.R1.lean](reductions/oeis-a374068.R1.lean) | Reduction to the remaining permutations | Pinned Lean check and project lint. |
 | [reductions/oeis-a374242.R1.H2.R1.lean](reductions/oeis-a374242.R1.H2.R1.lean) | Reduction | [PR 226071](https://github.com/lefttosolve2/open-math-agents/pull/226071) |
 | [reductions/oeis-a375204.R3.lean](reductions/oeis-a375204.R3.lean) | Reduction | [PR 220575](https://github.com/lefttosolve2/open-math-agents/pull/220575) |
 | [reductions/oeis-a375567.R1.lean](reductions/oeis-a375567.R1.lean) | Reduction | [PR 219906](https://github.com/lefttosolve2/open-math-agents/pull/219906) |
