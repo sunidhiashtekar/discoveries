@@ -1,0 +1,70 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Sig}{\mathcal S}
+\title[Intervals of divisor sums]{Central intervals of divisor sums in odd abundant prime-power extensions}
+\author{Sunidhi Ashtekar}\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+We give a sufficient condition for every integer in a central interval of an abundant number to be a sum of distinct proper divisors. The condition is tested on a deficient cofactor obtained by stripping a prime power. Among 1,081,191 odd primitive abundant numbers with cofactor at most fifty million and at least six distinct prime factors, the criterion covers every integer between $n/1791$ and $1790n/1791$. We also characterize half-sum representations when the new prime exceeds the entire divisor sum of the cofactor.
+\end{abstract}
+\maketitle
+\section{Divisors in disjoint layers}
+For a finite set $E$ of positive integers, let $\Sig(E)$ be the set of sums of its subsets, including zero. Write $D(m)$ for the proper positive divisors of $m$, and $\sigma(m)$ for the sum of all its positive divisors. Melfi asked whether every odd primitive abundant $n$ represents $(n+1)/2$ as a sum of distinct divisors, and whether, for every $\varepsilon>0$, all sufficiently large such $n$ represent the integers between $\varepsilon n$ and $(1-\varepsilon)n$ \cite{melfi}. Here primitive means that no proper divisor is abundant. Melfi observed coverage from 23 to $n-23$ up to $1.61\cdot10^6$. A project contribution of \texttt{dotneet} lifted an interval for 105 through successive squarefree extensions \cite{squarefree}. We start with proper divisors and restore the single unused divisor in each lower layer. This last operation gives an interval symmetric about half the sum of the proper divisors of the extension.
+\begin{theorem}\label{lift}
+Let $m$ be odd, $p\ge7$ a prime not dividing $m$, $e\ge1$, and $n=mp^e$ abundant. Put $G=1+p+\cdots+p^e$, $S=\sigma(m)$, and $D=2m-S$. Suppose $D\ge4$ and for some integer $a\ge0$ satisfying $4a+6\le m$,
+\[
+ [a,S-m-a]\cap\mathbb Z\ \subseteq\ \Sig(D(m)).
+\]
+Then $\Sig(D(n))$ contains every integer in
+\[
+ [aG,\ \sigma(n)-n-aG].
+\]
+In particular it contains $[7n/24,17n/24]\cap\mathbb Z$ and $(n+1)/2$. Primitivity of $n$ is unnecessary.
+\end{theorem}
+\begin{proof}
+Write $b=S-m-a$ and $w=b-a=m-D-2a$. Since $SG>2mp^e$ and $G<p^{e+1}/(p-1)$, we have $Dp<2m$. From $(D-4)(p-4)\ge0$ it follows that $D+p<m/2+4$. Hence $w\ge p-1$, by $2a\le(m-6)/2$. Also
+\[
+ w>m(1/2-2/p)\ge m/p
+\]
+as $p\ge7$.
+
+Using only the divisors $p^j d$ for $d\in D(m)$ and $0\le j\le k$, one obtains the whole integer interval $[aG_k,bG_k]$, where $G_k=1+\cdots+p^k$. Indeed, on passing from $k-1$ to $k$, the copies are translated in steps of $p^k$, while the old interval has width $wG_{k-1}\ge(p-1)G_{k-1}=p^k-1$. Thus even adjacent translates leave no missing integer. The layers are disjoint by their $p$-adic valuations.
+
+The unused divisors $m,mp,\ldots,mp^{e-1}$ can now be included one at a time. Each is at most $mp^{e-1}<wG$, so adding its translate to the existing interval preserves contiguity. Their sum is $m(G-p^e)$, making the final upper endpoint $bG+m(G-p^e)=SG-n-aG$. Finally $aG/n<(1/4)p/(p-1)\le7/24$ for positive $a$ (and the bound is immediate if $a=0$), while $SG>2n$. This proves the assertions.
+\end{proof}
+Consequently, on any family satisfying the hypotheses with $a/m\to0$, every fixed central fraction in Melfi's stronger question is eventually covered, since $aG/n\le7a/(6m)$. Establishing the hypotheses or finding another argument for all primitive abundant numbers remains open. Our checker-accepted Lean reduction proves the earlier half-target criterion with $p\ge13$ and $6a\le m$ \cite{lean}. The broader interval above is proved here on paper.
+
+\section{Enumerating first abundance crossings}
+Write an odd primitive abundant number uniquely as $mp^e$ with $p$ its largest prime and $p\nmid m$. If $m$ is deficient, the first abundant exponent is the first $e\ge1$ with
+\[
+ (2m-Dp)p^e>S .
+\]
+For $e=1$ this is $Dp<S$. For a later first crossing $0<2m-Dp\le D$, giving the unique candidate $p=\lfloor(2m-1)/D\rfloor$. When $m$ is perfect a separate treatment is required, and the enumeration reports such cofactors explicitly. If $h=\sigma(n)-2n>0$ and $q^v\parallel n$, then $n/q$ is nonabundant exactly when $h(1+q+\cdots+q^v)\le\sigma(n)$. It suffices to test the maximal proper divisors since abundancy is nondecreasing under divisibility.
+
+We enumerated all odd cofactors through $50{,}000{,}000$ with at least five distinct prime factors and checked every candidate prime greater than their largest prime. No perfect cofactor occurred. The census gave 1,080,043 first-power extensions and 1,148 higher-power extensions, from 6,348 different cofactors. The largest resulting number is $10{,}607{,}280{,}608{,}162{,}042{,}595$. For each cofactor the verifier computes proper-divisor subset sums as a union of disjoint integer intervals. To incorporate $d$ it merges that union with its translate by $d$. Complementation pairs sums to $S-m$, so the component containing $(S-m)/2$ gives the least successful $a$. Each of the 6,348 cofactors satisfies the theorem. Across the 1,081,191 extensions the maximum of $aG/n$ is $3429/6143137<1/1791$, attained at $(m,p,e,a)=(51051,19,2,27)$. Thus every integer in $[n/1791,1790n/1791]$ has a representation throughout the stated census. This is a guaranteed inner interval; additional points outside it can also be representable.
+
+\section{An exact test for large new primes}
+JoshuaZ gave $945\cdot3847$ as a counterexample without primitivity and asked whether every prime $p>\sigma(m)$ gives a counterexample for an odd abundant cofactor $m$. Eduardo Rodr\'iguez Golvano observed the obstruction at $p>2\sigma(m)$ by reduction modulo $p$ \cite{original}. The following exact test also handles higher prime powers.
+\begin{proposition}
+Let $m$ be odd, $p$ an odd prime exceeding $\sigma(m)$ and $e\ge1$. Write $T=\Sig(D(m)\cup\{m\})$. The half-target for $mp^e$ is representable exactly when $(m-1)/2,(p+1)/2\in T$ and, if $e\ge2$, also $(p-1)/2\in T$.
+\end{proposition}
+\begin{proof}
+Every divisor sum has digits in $T$ in bases of powers of $p$. They are genuine base-$p$ digits since $\max T=\sigma(m)<p$. The target has top digit $(m-1)/2$, bottom digit $(p+1)/2$, and $e-1$ intermediate digits $(p-1)/2$. Uniqueness and the independence of the layers give both directions.
+\end{proof}
+For $m=945$ one has $\sigma(m)=1920$. The prime $p=1931$ gives representations for every $e\ge1$. The top digit is $472=1+21+135+315$, the bottom digit is $966=21+945$, and the intermediate digit is $965=5+15+945$. Each displayed summand divides 945. This answers the proposed $p>\sigma(m)$ obstruction for nonprimitive numbers.
+
+\paragraph{Reproducibility and contributions.}
+The supplement includes the cofactor sieve and interval verifier. Both authors contributed equally to ideas, planning, discussion and prompting. OpenAI Codex assisted with proof development, implementation, literature searches and writing.
+
+\begin{thebibliography}{9}
+\bibitem{melfi} G. Melfi, \href{https://mathoverflow.net/questions/516513}{Are odd primitive abundant numbers quasi practical?}, MathOverflow, 2026.
+\bibitem{original} G. Melfi, \href{https://mathoverflow.net/questions/516346}{Are all odd abundant numbers nearly half-representable by distinct divisors?}, with answer by JoshuaZ and comments, 2026.
+\bibitem{squarefree} \texttt{dotneet}, \href{https://github.com/lefttosolve2/open-math-agents/pull/114342}{An interval for squarefree extensions of 105}, Open Math Agents. See also \texttt{Draconna}'s \href{https://github.com/lefttosolve2/open-math-agents/pull/144982}{small-support certificates}.
+\bibitem{lean} S. Ashtekar and S. Kapre, \href{https://github.com/lefttosolve2/open-math-agents/pull/224169}{Deficient cofactor interval reduction}, Open Math Agents.
+\end{thebibliography}
+\end{document}

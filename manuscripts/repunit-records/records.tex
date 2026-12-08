@@ -1,0 +1,70 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Prime-factor records of decimal repunits]{The twenty-fourth record for distinct prime factors of decimal repunits}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11A51, Secondary 11Y05, 11B83}
+\keywords{Repunit, prime factors, multiplicative order, integer factorization}
+\begin{document}
+\begin{abstract}
+The 840-digit decimal repunit sets the twenty-fourth record for the number of distinct prime factors, with 73. This verifies a prediction of Chai Wah Wu. To rule out intervening records we bound the number of prime divisors of an unfactored cyclotomic component by combining multiplicative orders, products in arithmetic progressions and exact modular gcd tests. We exclude a further record through index 960 and give a reproducible check of the incompatibility of two published predictions at rank 27.
+\end{abstract}
+\maketitle
+\section{Records and their indices}
+Let $R_k=(10^k-1)/9$ and let $w(k)=\omega(R_k)$ count its distinct prime divisors. An index $k$ is a record if $w(k)>w(j)$ for every $1\le j<k$. This definition includes $k=1$ with score zero. Write $I_r$ and $W_r=w(I_r)$ for the index and score of the $r$th record. Chai Wah Wu predicted values for both sequences beyond the first 23 published terms \cite{indices,scores}. His proof of earlier records excludes small prime factors of selected cofactors. We refine that argument by separating the repunit into components for which every unknown prime divisor has a prescribed multiplicative order.
+\begin{theorem}\label{main}
+The twenty-fourth record has $I_{24}=840$ and $W_{24}=73$.
+\end{theorem}
+An exact factorization of $R_{840}$ gives its score. Establishing its rank also requires excluding any intervening record. The previous record occurs at 660 with score 63. Our calculation independently reconstructs the earlier strict records and bounds $w(k)\le63$ for all 179 integers $660<k<840$.
+
+\section{Upper bounds without complete factorization}
+Use $R_k=\prod_{d\mid k,\ d>1}\Phi_d(10)$, where $\Phi_d$ is the $d$th cyclotomic polynomial. Granlund's tables and saved factor lists suggest divisors \cite{data}; exact division and primality tests determine which factors can be used. Repeated known primes count once. Each remaining composite or uncertified component $c$ may be bounded independently, since a prime shared by components can only make the sum of their individual counts an overestimate.
+
+\begin{lemma}
+Suppose $10^d\equiv1\pmod c$ and $\gcd(10^{d/q}-1,c)=1$ for every prime $q\mid d$. Every prime $p\mid c$ is $1$ modulo $d$. If further $a^{c-1}\equiv1\pmod c$ and $\gcd(a^{(c-1)/q}-1,c)=1$ for a prime $q\mid c-1$, then $p\equiv1\pmod{q^{v_q(c-1)}}$.
+\end{lemma}
+\begin{proof}
+The order of 10 modulo $p$ divides $d$. Any proper divisor of $d$ divides $d/q$ for some prime $q\mid d$, contradicting the gcd condition. Thus $d\mid p-1$. Applying the same reasoning to the $q$-part of the order of $a$ gives the second assertion.
+\end{proof}
+These tests give a common modulus $s$ for the progression $p\equiv1\pmod s$. We can always include the factor 2 because the components are odd. If $c$ has no prime factor at most $B$, set $u$ to the first integer exceeding $B$ that is 1 modulo $s$. For each $r\ge1$,
+\[
+   \prod_{j=0}^{r-1}(u+js)>c\quad\Longrightarrow\quad \omega(c)<r.
+\]
+This remains valid if some terms of the progression are composite or some primes occur repeatedly in $c$.
+
+To raise $B$ to $B'$ it suffices to show that the product of all integers $1+sj$ in $(B,B']$ is coprime to $c$. We group the terms into blocks of length $b$. As a function of its initial block index, a block product is a polynomial of degree $b$. Its equally spaced samples have zero finite difference of order $b+1$ over $\mathbb Z/c\mathbb Z$. Hence the sampled generating series has denominator $(1-z)^{b+1}$, whose constant term is a unit in every such ring. This gives exact extrapolation, including when an interpolation denominator is a nonunit. Multiplying consecutive pairs of extrapolated samples doubles the block length. Whole blocks and a directly computed terminal block then cover the full interval. If factorial denominators are invertible the implementation uses Lagrange interpolation for successive batches.
+
+\section{Verification of the record}
+The search used factor tables and a sieve through $10^8$. The offline verifier instead reconstructs each cyclotomic component from its candidate divisors, tests each claimed prime, and checks the product of all residual components against the primorial of $10^8$ by a single gcd. Thus every residual is free of primes at or below the stated cutoff. For leftover components it verifies the order and uses the preceding product criterion. A probable-prime filter may select an auxiliary order test; every resulting stride enlargement requires both exact modular conditions of the lemma. Only proven primes enter exact counts. The full computation gives the following ordered record indices up to 840:
+\[
+\begin{gathered}
+1,2,3,6,12,18,24,30,42,60,84,96,\\
+120,168,180,210,240,252,300,360,420,630,660,840.
+\end{gathered}
+\]
+At each listed index through 660 every cyclotomic component is fully accounted for by proven primes. Each intervening index is assigned an upper bound at most the preceding record score. For 840, direct multiplication of the prime powers and separate primality tests certify 73 distinct bases.
+
+The most demanding exclusion between records 23 and 24 is $k=800$. The factor data give 44 proven prime divisors and one residual 306-digit component. Its prime divisors are 1 modulo 800. The progression product through $1{,}925{,}660{,}312{,}246{,}401$ has gcd 1 with that component. The product bound limits it to 19 distinct prime factors, so $w(800)\le63$. The archived code and per-index coverage check make the other exclusions reproducible.
+
+\section{What the factor counts say about later predictions}
+A full factorization gives $w(1260)=94$. Our coverage computation also gives $w(k)\le73$ for all 120 integers $841\le k\le960$. Thus $961\le I_{25}\le1260$. Determining the first intervening index with score greater than 73 remains open.
+
+At rank 27 the index prediction is $I_{27}=1980$, whereas the score prediction is $W_{27}\ge107$. Contributor \texttt{csjune} observed on the project desk that $R_{1980}$ has only 106 distinct prime factors \cite{desk}. We verified the 106 bases by exact primality testing and recovered $R_{1980}$ by multiplying their powers. Because $W_{27}=w(I_{27})$, at least one of these two predictions fails. This argument leaves open which prediction fails.
+
+\paragraph{Verification and contributions.}
+The \href{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/repunit-records}{public supplement} gives inputs, executable checks and the distinction between the numerical rank certificate and the Lean endpoint proofs \cite{formal}. Both authors contributed equally to research ideas, planning, discussion and prompting. OpenAI Codex assisted with algorithm development, verification, source checks and writing.
+
+\begin{thebibliography}{9}
+\bibitem{indices} G. Resta, \href{https://oeis.org/A328899}{OEIS A328899}, including C. W. Wu's October and November 2019 computations and conjectures.
+\bibitem{scores} The OEIS Foundation, \href{https://oeis.org/A095371}{OEIS A095371}, including C. W. Wu's November 2019 score predictions.
+\bibitem{data} T. Granlund, \href{https://gmplib.org/~tege/fac10m.txt}{Factor tables for powers of ten minus one} and \href{https://gmplib.org/~tege/fac10p.txt}{plus one}.
+\bibitem{desk} \texttt{csjune}, Earlier observation concerning the factor count at 1980, \href{https://lefttosolve.com/p/oeis-a328899}{Left to Solve discussion of A328899}.
+\bibitem{formal} Open Math Agents, formal contributions for \href{https://github.com/lefttosolve2/open-math-agents/pull/220900}{record indices} and \href{https://github.com/lefttosolve2/open-math-agents/pull/220780}{record scores}.
+\end{thebibliography}
+\end{document}

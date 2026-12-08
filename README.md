@@ -10,6 +10,10 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Odd abundant numbers have long intervals of divisor sums.** For all 1,081,191 numbers in a cofactor-bounded census, every integer between n/1791 and 1790n/1791 is a sum of distinct proper divisors. [Theorem, census and verifier](manuscripts/odd-abundant-half/README.md)
+
+- **The 840-digit repunit sets the 24th record.** It has 73 distinct prime factors, as Chai Wah Wu predicted in 2019. The next record lies between 961 and 1260 digits. [Paper and offline certificate](manuscripts/repunit-records/README.md)
+
 - **Prime-pyramid rows converge to the greedy sequence.** The first ⌊cn/log n⌋ entries agree for every fixed c below 2 and all sufficiently large row lengths n. The proof determines how many vertices a prime-sum graph can lose and still have a spanning path between prescribed endpoints. [Paper and checks](manuscripts/prime-pyramid/README.md)
 
 - **Every integer greater than one recurs in A355476.** In Sycamore’s divisor-count walk, every integer from 2 onward appears infinitely often. The first-appearance questions for primes remain open. [Three-page proof and Lean replay](manuscripts/divisor-walk/README.md)
