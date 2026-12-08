@@ -22,6 +22,28 @@
     }
   },
   {
+    "path": "proofs/arxiv-2602.20390.R2.H1.lean",
+    "pr": null,
+    "blob": "300db403d8a3b83858e1c2c82c1d4b67fe199da5",
+    "project": "arxiv:2602.20390:five-by-five-pivot",
+    "status": "local",
+    "inputs": {
+      "statements/arxiv-2602.20390.lean": "3541181ef04137081f616099f8438f8f761304ec",
+      "reductions/arxiv-2602.20390.R2.lean": "c8999b755f5a650d33388b9496b8bf1bfdad25fe"
+    }
+  },
+  {
+    "path": "proofs/arxiv-2602.20390.R2.H2.lean",
+    "pr": null,
+    "blob": "9f49741a521d6d74bb9434edf911f29f6fcd2fda",
+    "project": "arxiv:2602.20390:five-by-five-pivot",
+    "status": "local",
+    "inputs": {
+      "statements/arxiv-2602.20390.lean": "3541181ef04137081f616099f8438f8f761304ec",
+      "reductions/arxiv-2602.20390.R2.lean": "c8999b755f5a650d33388b9496b8bf1bfdad25fe"
+    }
+  },
+  {
     "path": "proofs/mo-106746.R1.H1.lean",
     "pr": null,
     "blob": "0ca3658dafa9bea8d1724bdb5fd3affaea2cd8b5",
@@ -977,6 +999,16 @@
     "project": "formal-conjectures:PierpontPrime.infinitely_many_pierpont_primes",
     "status": "submitted",
     "inputs": {}
+  },
+  {
+    "path": "reductions/arxiv-2602.20390.R2.lean",
+    "pr": null,
+    "blob": "c8999b755f5a650d33388b9496b8bf1bfdad25fe",
+    "project": "arxiv:2602.20390:five-by-five-pivot",
+    "status": "batched",
+    "inputs": {
+      "statements/arxiv-2602.20390.lean": "3541181ef04137081f616099f8438f8f761304ec"
+    }
   },
   {
     "path": "reductions/mo-113783.R2.lean",
