@@ -30,4 +30,15 @@ The [E₈ parity proof](receipts/proofs/mo-272816.lean.json) passed the independ
 
 The [MO 448407 proof](proofs/mo-448407.lean) passed the [independent checker replay](diagnostic-replays/proofs/mo-448407.lean.json).
 
-A subsequent run accepted 13 more source files, including the analytic-spread quotient and two-regular graph theorems. The [checker results](diagnostic-replays/december-7-follow-up.json) give the target and imports for each file.
+A subsequent run accepted 14 more source files, including the analytic-spread quotient and two-regular graph theorems. The [checker results](diagnostic-replays/december-7-follow-up.json) give the target and imports for each file.
+
+### LCM interval follow-up
+
+The official checker accepted both MO 507228 files on a dedicated copy of the pinned checkout with the matching parent modules already built. The replay used the archived inputs and original proof bytes. [Reduction receipt](follow-up-receipts/reductions/mo-507228.R1.H1.R1.lean.json) · [Subproof receipt](follow-up-receipts/proofs/mo-507228.R1.H1.R1.H1.lean.json)
+
+If a cold run reaches the checker’s 20-minute import-build limit, the pinned checkout retains the staged source. From the archive directory, prebuild the module named by that diagnostic in the same checkout, then rerun the original command. For the reduction the module is `OMAReductions.R_mo_507228_R1`. For the subproof it is `OMAReductions.R_mo_507228_R1_H1_R1`.
+
+```sh
+(cd fc && lake build OMAReductions.R_mo_507228_R1)
+python3 replay.py reductions/mo-507228.R1.H1.R1.lean --checker checker --fc fc
+```

@@ -1,0 +1,96 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\capM}{cap}
+\title[Permuting the prime bands of a Toeplitz matrix]{A constant-factor bound for permuting the prime bands of a Toeplitz permanent}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 15A15, Secondary 15B05, 05A05}
+\keywords{Permanent, Toeplitz matrix, matrix capacity, rearrangement inequality, diagonal scaling}
+\begin{document}
+\begin{abstract}
+Stefano Spezia conjectured that increasing the primes with distance from the diagonal minimizes the permanent among all assignments to the bands of a zero-diagonal symmetric Toeplitz matrix. We prove that the increasing assignment lies within an absolute constant factor of the minimum at every order. Increasing order exactly minimizes matrix capacity for every list of positive weights. A bound on the symmetric diagonal scaling gives a uniform entry bound and spectral gap, allowing a known permanent estimate for doubly stochastic matrices to transfer the capacity comparison to the permanent. The argument applies to other weight lists under a quantile condition.
+\end{abstract}
+\maketitle
+\section{The prime-band problem}
+For $n\ge2$, let $0<w_1\le\cdots\le w_{n-1}$, and let $A_\sigma$ have diagonal zero and off-diagonal entries $w_{\sigma(|i-j|)}$ for $1\le i,j\le n$. Write $A_0$ for the increasing assignment. For $w_d=p_d$, the $d$th prime, Spezia conjectured $\per A_0=\min_\sigma\per A_\sigma$ \cite{oeis}. For instance at order four the permanent for bands $(a,b,c)$ is $(a^2+b^2+ac)^2$, giving $529$ at $(2,3,5)$.
+
+\begin{theorem}\label{main}
+There exists an absolute $C$ such that at every order $n\ge2$ the prime bands satisfy
+\[
+           \min_\sigma\per A_\sigma\ \le\ \per A_0\ \le\ C\min_\sigma\per A_\sigma .
+\]
+More generally, let $W=w_{n-1}$, and suppose constants $0<\eta\le1$ and $0<\delta<1/2$ satisfy
+\[
+             1+2\#\{d:w_d<\eta W\}\ \le\ \delta n .
+\]
+Then the same inequality holds with a constant depending only on $\eta,\delta$.
+\end{theorem}
+In particular the logarithmic gap in the conjecture stays bounded, and the $n$th root of the ratio tends to one. The exact comparison remains open. The two steps of the proof are an exact capacity comparison and a bound on the permanent lost when capacity replaces it.
+
+\section{Increasing order minimizes capacity}
+For a nonnegative matrix define
+\[
+ \capM(A)=\inf_{x,y>0}\frac{(x^TAy/n)^n}{\prod_i x_i y_i}.
+\]
+For a doubly stochastic matrix $D$, weighted arithmetic--geometric mean applied with weights $D_{ij}/n$ gives $\capM(D)=1$, with equality at constant vectors. Under left and right multiplication by positive diagonal matrices, capacity and permanent acquire the same product of diagonal factors.
+
+\begin{lemma}\label{rearr}
+For positive band weights $\capM(A_0)\le\capM(A_\sigma)$ for every $\sigma$.
+\end{lemma}
+\begin{proof}
+Place the entries of a nonnegative vector in decreasing order at integer locations $0,1,-1,2,-2,\ldots$, translating the first $n$ locations together onto $\{1,\ldots,n\}$. Denote this rearrangement by a star. We show $x^TA_\sigma y\ge(x^*)^TA_0 y^*$.
+
+For subsets $X,Y$ of sizes $r,s$ and for $S$ consisting of zero and $k$ pairs of opposite nonzero distances, count pairs $(i,j)\in X\times Y$ with $i-j\in S$. Order $X$ increasingly and $Y$ decreasingly. In their grid take the first row from left to right and the last column below that row from top to bottom. Repeat on the remaining rectangle. Along each chain the differences increase strictly. The successive lengths are $r+s-1-2t$ for $0\le t<\min(r,s)$, so a chain of length $l$ contributes at most $\min(l,2k+1)$. When $X,Y$ are centered as above, each chain gives consecutive integers. Its midpoint is the difference of the centers of the original intervals, since each recursion raises the minimum difference by one and lowers the maximum by one. This midpoint is $0$ or $\pm1/2$. Hence every chain attains its bound for $S=\{-k,\ldots,k\}$. Empty sets contribute zero. Decomposing $x,y$ into their nested level sets proves the corresponding weighted count inequality. This is the finite-interval form of discrete rearrangement, cf. Hajaiej \cite{haj}.
+
+Set $w_0=0$. From the constant matrix with entry $W$, subtract, for $k=0,\ldots,n-2$, the increment $w_{k+1}-w_k$ on the diagonal and the positions belonging to the $k$ cheapest bands. This recovers $A_\sigma$. The count inequality maximizes each subtracted bilinear term after centering and using the increasing assignment. Rearrangement also preserves the two coordinate products, proving the lemma by the infimum formula.
+\end{proof}
+
+\section{A scaling estimate with a uniform spectral gap}
+\begin{lemma}\label{scale}
+Let $A$ be symmetric with entries in $[0,W]$, $W>0$. Suppose $D_{ij}=s_i A_{ij}s_j$ is doubly stochastic for positive $s_i$. If every row has at most $\delta n$ entries below $\eta W$, define $a=1-2\delta$ and $b=1/(\eta\sqrt a)$. Then
+\[
+ \frac1{b\sqrt{nW}}\le s_i\le\frac b{\sqrt{nW}},\qquad
+ D_{ij}\le\frac{b^2}{n},\qquad (D^2)_{ij}\ge\frac{a\eta^2}{b^4 n}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a row $i$ and put $F=\{j:A_{ij}\ge\eta W\}$. The total mass of $D$ on $F\times F$ is at least $|F|-|F^c|\ge an$, by the row and column sums. It is at most $W(\sum_{j\in F}s_j)^2$. The $i$th row sum is therefore at least $s_i\eta W\sqrt{an/W}$, proving the upper bound on $s_i$. The row sum is also at most $s_i W n\max_j s_j$, which gives the lower bound. The bound on $D_{ij}$ follows. On a good entry $A_{ij}\ge\eta W$ we now have $D_{ij}\ge\eta/(b^2n)$. Two rows have at least $an$ common good columns. Using symmetry, these columns give the stated lower bound on $D^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Every off-diagonal position of $A_\sigma$ belongs to a positive permutation diagonal: the cyclic shift by the nonzero index difference modulo $n$ is one such permutation. Total support gives a unique scaled doubly stochastic matrix $D$ by Sinkhorn and Knopp \cite{sk}. Transposing gives the same $D$, and taking geometric means of the two representations $D_{ij}=r_i A_{ij}c_j=c_i A_{ij}r_j$ gives the symmetric scaling $s_i=\sqrt{r_ic_i}$. Thus $\per A_\sigma=\capM(A_\sigma)\per D_\sigma$.
+
+Write $J_{ij}=1/n$, $B=D-J$, and $\epsilon=a\eta^2/b^4$. The quantile assumption bounds the bad entries in every row, since a given distance occurs at most twice. Lemma~\ref{scale} gives $D^2\ge\epsilon J$ entrywise. Therefore $D^2=\epsilon J+(1-\epsilon)R$ for a doubly stochastic $R$. On the orthogonal complement of the constants, $R$ is a Euclidean contraction by Jensen's inequality. Symmetry of $D$ gives $\|B\|_{\rm op}^2\le1-\epsilon$. Also $\max|B_{ij}|\le (b^2+1)/n$ and
+\[
+ \|B\|_F^2=\sum_{ij}D_{ij}^2-1\le b^2-1 .
+\]
+
+McCullagh's permanent estimate \cite{mc}, in the uniform form of Divoux and Wang \cite[Proposition 3.1]{dw}, gives under these entry and operator norm bounds
+\[
+ \frac{n^n\per D}{n!}=(1+o(1))\det(I-B^TB)^{-1/2}.
+\]
+The error is uniform for fixed $\eta,\delta$. If $\lambda$ ranges over the eigenvalues of $B^TB$, then $-\log(1-\lambda)\le\lambda/\epsilon$. Thus the determinant factor is at most $\exp((b^2-1)/(2\epsilon))$. The van der Waerden bound gives $\per D\ge n!/n^n$. Combining these inequalities with Lemma~\ref{rearr} bounds $\per A_0/\per A_\sigma$ by a constant depending only on the two parameters. Finitely many remaining orders are covered uniformly using $\per D\le1$, since the permanent is part of the expansion of the product of the row sums.
+
+For the first $n-1$ primes take $\eta=1/10$, $\delta=1/3$. The prime number theorem gives $\pi(p_{n-1}/10)/n\to1/10$, so the quantile assumption holds for all sufficiently large $n$. The remaining finite list of positive permanent ratios has a finite maximum.
+\end{proof}
+
+\paragraph{Independent finite checks and scope.}
+The integer certificate used in our Lean submission follows by taking the geometric mean of all derangement monomials. Each off-diagonal position occurs in the same proportion $1/(n-1)$ of these monomials, by conjugation. If $K$ is the number of derangements, this gives
+\[
+ (\per A_\sigma)^{n-1}\ge K^{n-1}\prod_{d=1}^{n-1} w_{\sigma(d)}^{2(n-d)}.
+\]
+The public Lean files check this bound and its reduction of the search for competitors. Our finite set verifier checks every pair of subsets through order eight, including the extremal choice of distance classes. The capacity and constant-factor comparisons have written proofs above. Both authors contributed equally to ideas, planning, discussion and prompts. OpenAI Codex assisted with derivations, code, literature review and writing.
+\begin{thebibliography}{9}
+\bibitem{dw} A. Divoux and S. Wang, The maximum number of Hamiltonian cycles in tournaments, arXiv:2610.23755 (2026).
+\bibitem{haj} H. Hajaiej, Rearrangement inequalities in the discrete setting and some applications, Nonlinear Anal. 72 (2010), 1140--1148.
+\bibitem{mc} P. McCullagh, An asymptotic approximation for the permanent of a doubly stochastic matrix, J. Stat. Comput. Simul. 84 (2014), doi:10.1080/00949655.2012.712122.
+\bibitem{sk} R. Sinkhorn and P. Knopp, Concerning nonnegative matrices and doubly stochastic matrices, Pacific J. Math. 21 (1967), 343--348.
+\bibitem{oeis} S. Spezia, Minimum-permanent conjecture in A374068, The On-Line Encyclopedia of Integer Sequences (2024).
+\end{thebibliography}
+\end{document}

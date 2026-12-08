@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Prime Toeplitz permanents.** Assigning primes in increasing order gives a permanent within a fixed factor of the minimum, however large the matrix grows. The conjecture asks whether increasing order always attains the minimum. [Paper and checks](manuscripts/prime-toeplitz/README.md)
+
 - **Logarithmic volume forms.** Determined exactly which coordinates can stay fixed in a change of variables at a crossing. For a quadratic perturbation, choosing the fewest coordinates to change can encode minimum vertex cover. [Paper and reproducible checks](manuscripts/log-crossing/README.md)
 
 - **Union-closed families.** If every set contains at least two points and no pair appears in fourteen sets, fifteen points suffice to keep all sets distinct and of size at least two. An example needs all fifteen. The paper gives the exact bound for every size and frequency. [Proof and replay](manuscripts/union-closed/README.md)

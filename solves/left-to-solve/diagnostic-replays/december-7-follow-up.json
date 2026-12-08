@@ -89,5 +89,12 @@
     "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
     "target": "OMA.R_mo_480034_R1.H1",
     "imports": "OMAReductions.R_mo_480034_R1"
+  },
+  {
+    "file": "proofs/mo-486998.R1.H2.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "OMA.R_mo_486998_R1.H2",
+    "imports": "OMAReductions.R_mo_486998_R1"
   }
 ]
