@@ -4,9 +4,6 @@
   "problem": "oeis-a395970.R3.H1",
   "theorem": "OMA.solution",
   "target": "OMA.R_oeis_a395970_R3.H1",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "reductions/oeis-a395970.R3.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }

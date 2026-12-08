@@ -4,10 +4,6 @@
   "problem": "mo-467765",
   "theorem": "OMA.solution",
   "target": "type_of% @OMA.S_mo_467765.main",
-  "decl": "OMA.S_mo_467765.main",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "statements/mo-467765.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }

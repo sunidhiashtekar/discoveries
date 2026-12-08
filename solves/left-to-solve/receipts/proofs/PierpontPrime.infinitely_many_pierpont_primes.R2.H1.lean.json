@@ -1,0 +1,9 @@
+{
+  "file": "proofs/PierpontPrime.infinitely_many_pierpont_primes.R2.H1.lean",
+  "type": "step",
+  "problem": "PierpontPrime.infinitely_many_pierpont_primes.R2.H1",
+  "theorem": "OMA.solution",
+  "target": "OMA.R_PierpontPrime_infinitely_many_pierpont_primes_R2.H1",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

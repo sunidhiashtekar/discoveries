@@ -1,0 +1,9 @@
+{
+  "file": "reductions/mo-263236.R3.lean",
+  "type": "reduction",
+  "problem": "mo-263236.R3",
+  "target": "type_of% @OMA.S_mo_263236.main",
+  "theorem": "OMA.R_mo_263236_R3.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

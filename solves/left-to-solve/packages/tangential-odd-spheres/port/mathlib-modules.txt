@@ -1,0 +1,9 @@
+Mathlib.Algebra.Homology.Embedding.Splitting
+Mathlib.Algebra.Homology.HomotopyCategory.ChainComplex
+Mathlib.Algebra.Homology.HomologicalComplexKernels
+Mathlib.AlgebraicTopology.SimplicialSet.SSetPair
+Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+Mathlib.Geometry.Convex.ConvexSpace.Barycenter
+Mathlib.Geometry.Convex.ConvexSpace.Topology
+Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology

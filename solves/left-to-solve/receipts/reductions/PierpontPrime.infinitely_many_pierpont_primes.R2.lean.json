@@ -1,0 +1,9 @@
+{
+  "file": "reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean",
+  "type": "reduction",
+  "problem": "PierpontPrime.infinitely_many_pierpont_primes.R2",
+  "theorem": "OMA.R_PierpontPrime_infinitely_many_pierpont_primes_R2.main",
+  "target": "type_of% @PierpontPrime.infinitely_many_pierpont_primes",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

@@ -1,0 +1,34 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{One-coordinate discrepancies in presentations of the full cubical shift}
+\author{Sunidhi Ashtekar}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+Every continuous injective shift-commuting self-map of the full shift over a finite-dimensional cube has two image points that disagree at precisely one time. For an interval alphabet this answers Christian Remling's question about reconstruction from the strict past. The proof applies the Borsuk--Ulam theorem to periodic input words and takes a limit in which the inputs stay separated.
+\end{abstract}
+\maketitle
+Put $K=[0,1]^d$ for $d\ge1$, let $X=K^{\mathbb Z}$ have the product topology, and write $(Sx)_j=x_{j+1}$. A presentation of $X$ inside $X$ is a continuous injection $F:X\to X$ commuting with $S$. Compactness makes $F$ a homeomorphism onto its image. Remling calls a shift deterministic if two points agreeing at every negative time are equal \cite{remling}. The alphabet restriction matters. In his two-symbol example a single real number encodes an entire sequence by an embedding of the Cantor set in the interval.
+\begin{theorem}
+For every such $F$ there are $u,v\in F(X)$ with $u_0\ne v_0$ and $u_j=v_j$ for every $j\ne0$. In particular the full interval shift has no deterministic presentation inside itself.
+\end{theorem}
+\begin{lemma}
+For every integer $p\ge2$ there are two $p$-periodic inputs $x,y$, a component $i\le d$, and a residue $r$ modulo $p$ such that $(x_0)_i=0$, $(y_0)_i=1$, and $F(x)_j=F(y)_j$ whenever $j\not\equiv r\pmod p$.
+\end{lemma}
+\begin{proof}
+Repeat a word $a\in K^p$ periodically in both directions and apply $F$. The result is $p$-periodic by equivariance. Reading phases $0,\dots,p-2$ gives a continuous map from $K^p$ to $\mathbb R^{d(p-1)}$. On the boundary of $K^p$, central inversion $a\mapsto1-a$ is conjugate to the antipodal map on $S^{dp-1}$ by radial projection from the center. Since $d(p-1)\le dp-1$, padding the observation vector with zeros allows us to apply Borsuk--Ulam \cite{matousek}. Two opposite boundary words have the same observations. Some component in some phase of one word is zero or one. Interchanging the words and shifting both periodic sequences moves this component to phase zero with the indicated order. The omitted phase shifts by the same amount.
+\end{proof}
+\begin{proof}[Proof of the theorem]
+Choose the pairs for integers $p\to\infty$. Pass to a subsequence with constant component $i$, then use sequential compactness of $X^2$ to obtain limits $x,y$. Their $i$th components at zero are still zero and one, respectively. By injectivity their images differ at some time $j$. If they also differed at $k\ne j$, continuity into the Hausdorff alphabet would preserve both discrepancies in every sufficiently late periodic pair. The lemma would then imply $p\mid (j-k)$ for arbitrarily large $p$. Thus $j$ is the only discrepancy. Applying $S^j$ to both image points finishes the proof.
+\end{proof}
+\paragraph{Scope and verification.} The formal target is the interval case of Remling's first question. The proof in Lean adapts the cubical Borsuk--Ulam theorem from Google DeepMind's PaperLib \cite{paperlib}. The higher-dimensional statement above follows from the same argument on $K^p$. Remling's second question asks for systems whose every presentation is deterministic and remains separate. Shi's dynamical dimension theorem concerns the minimum dimension of an alphabet admitting an embedding \cite{meyer}. Here the alphabet is fixed and the assertion concerns the coordinates on which two points in an image can differ.
+\paragraph{Use of AI.} OpenAI Codex developed and formalized the periodic-word argument, checked the sources, and drafted the manuscript.
+\begin{thebibliography}{9}
+\bibitem{remling} C. Remling, Deterministic shifts, MathOverflow (2014), \url{https://mathoverflow.net/q/163171}.
+\bibitem{matousek} J. Matou\v{s}ek, \emph{Using the Borsuk--Ulam Theorem}, Springer, 2003.
+\bibitem{paperlib} Google DeepMind, PaperLib, \emph{CubicalOddZero.lean}, revision \texttt{e40841e338ca}, \url{https://github.com/google-deepmind/formal-papers}.
+\bibitem{meyer} R. Shi, Dynamical dimension and shift embeddability without the marker property, \url{https://arxiv.org/abs/2607.27880}.
+\end{thebibliography}
+\end{document}

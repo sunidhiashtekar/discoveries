@@ -4,10 +4,6 @@
   "problem": "oeis-a117223.R1",
   "theorem": "OMA.R_oeis_a117223_R1.main",
   "target": "type_of% @OMA.S_oeis_a117223.main",
-  "decl": "OMA.S_oeis_a117223.main",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "statements/oeis-a117223.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }

@@ -4,10 +4,6 @@
   "problem": "oeis-a229130",
   "theorem": "OMA.solution",
   "target": "type_of% @OMA.S_oeis_a229130.main",
-  "decl": "OMA.S_oeis_a229130.main",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "statements/oeis-a229130.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }

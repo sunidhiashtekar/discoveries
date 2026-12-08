@@ -1,0 +1,2184 @@
+--- a/Hatcher/Singular/Reduced.lean
++++ b/Hatcher/Singular/Reduced.lean
+@@ -22,6 +22,8 @@
+ 
+ open AlgebraicTopology CategoryTheory Limits Simplicial
+ 
++set_option backward.isDefEq.respectTransparency false
++
+ namespace Hatcher.Reduced
+ 
+ universe w v u
+@@ -42,7 +44,7 @@
+     (TopCat.toSSet.obj X).ιChainComplex x ≫ chainAugmentation R X = 𝟙 R := by
+   change Sigma.ι (fun _ : (TopCat.toSSet.obj X) _⦋0⦌ ↦ R) x ≫
+     Sigma.desc (fun _ ↦ 𝟙 R) = 𝟙 R
+-  rw [Sigma.ι_comp_desc]
++  rw [Sigma.ι_desc]
+ 
+ /-- The degree-one singular boundary is killed by the augmentation. -/
+ lemma d_chainAugmentation (R : C) (X : TopCat.{w}) :
+@@ -52,9 +54,8 @@
+     chainAugmentation R X = 0
+   apply (TopCat.toSSet.obj X).chainComplex_hom_ext
+   intro x
+-  dsimp [chainAugmentation]
+-  rw [← Category.assoc, SSet.ιChainComplex_d]
+-  simp [SSet.ιChainComplex]
++  erw [← Category.assoc, SSet.ιChainComplex_d]
++  simp
+ 
+ /-- Naturality of the singular-chain augmentation in the space. -/
+ lemma chainMap_f_zero_chainAugmentation
+@@ -66,10 +67,9 @@
+       chainAugmentation R Y = chainAugmentation R X
+   apply (TopCat.toSSet.obj X).chainComplex_hom_ext
+   intro x
+-  dsimp [chainAugmentation]
+-  rw [← Category.assoc]
++  erw [← Category.assoc]
+   rw [SSet.ι_chainComplexMap_f]
+-  simp [SSet.ιChainComplex]
++  simp
+ 
+ /-- A continuous map induces a map of augmented singular chain complexes. -/
+ noncomputable def augmentedMap
+--- a/Mathlib/Algebra/Homology/HomologicalComplexKernels.lean
++++ b/Mathlib/Algebra/Homology/HomologicalComplexKernels.lean
+@@ -16,6 +16,8 @@
+ 
+ open CategoryTheory Limits
+ 
++set_option backward.isDefEq.respectTransparency false
++
+ namespace HomologicalComplex
+ 
+ variable {ι C : Type*} [Category* C] [HasZeroMorphisms C] {c : ComplexShape ι}
+@@ -24,20 +26,20 @@
+ lemma hasKernel_of_hasKernel_f [∀ i, HasKernel (f.f i)] : HasKernel f :=
+   have (i : ι) : HasLimit (parallelPair f 0 ⋙ eval C c i) :=
+     hasLimit_of_iso (F := (parallelPair (f.f i) 0))
+-      (parallelPair.ext (Iso.refl _) (Iso.refl _))
++      (parallelPair.ext (Iso.refl _) (Iso.refl _) (by dsimp; simp) (by dsimp; simp))
+   ⟨_, isLimitConeOfHasLimitEval _⟩
+ 
+ lemma hasCokernel_of_hasCokernel_f [∀ i, HasCokernel (f.f i)] : HasCokernel f :=
+   have (i : ι) : HasColimit (parallelPair f 0 ⋙ eval C c i) :=
+     hasColimit_of_iso (F := (parallelPair (f.f i) 0))
+-      (parallelPair.ext (Iso.refl _) (Iso.refl _))
++      (parallelPair.ext (Iso.refl _) (Iso.refl _) (by dsimp; simp) (by dsimp; simp))
+   ⟨_, isColimitCoconeOfHasColimitEval _⟩
+ 
+ lemma eval_preservesLimit_of_hasKernel_f [∀ i, HasKernel (f.f i)] (i : ι) :
+     PreservesLimit (parallelPair f 0) (eval C c i) :=
+   have (i : ι) : HasLimit (parallelPair f 0 ⋙ eval C c i) :=
+     hasLimit_of_iso (F := (parallelPair (f.f i) 0))
+-      (parallelPair.ext (Iso.refl _) (Iso.refl _))
++      (parallelPair.ext (Iso.refl _) (Iso.refl _) (by dsimp; simp) (by dsimp; simp))
+   preservesLimit_of_preserves_limit_cone
+     (isLimitConeOfHasLimitEval _) (limit.isLimit _)
+ 
+@@ -45,7 +47,7 @@
+     PreservesColimit (parallelPair f 0) (eval C c i) :=
+   have (i : ι) : HasColimit (parallelPair f 0 ⋙ eval C c i) :=
+     hasColimit_of_iso (F := (parallelPair (f.f i) 0))
+-      (parallelPair.ext (Iso.refl _) (Iso.refl _))
++      (parallelPair.ext (Iso.refl _) (Iso.refl _) (by dsimp; simp) (by dsimp; simp))
+   preservesColimit_of_preserves_colimit_cocone
+     (isColimitCoconeOfHasColimitEval _) (colimit.isColimit _)
+ 
+--- a/Mathlib/AlgebraicTopology/SimplicialSet/Homology/Relative.lean
++++ b/Mathlib/AlgebraicTopology/SimplicialSet/Homology/Relative.lean
+@@ -4,6 +4,8 @@
+ Authors: Joël Riou, Andrew Yang
+ -/
+ module
++
++public import Mathlib.AlgebraicTopology.SimplicialSet.Nonempty
+ 
+ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+ public import Mathlib.Algebra.Homology.HomologicalComplexKernels
+@@ -34,6 +36,38 @@
+ 
+ universe w
+ 
++set_option backward.isDefEq.respectTransparency false
++namespace CategoryTheory.Limits
++variable {C : Type u_1} [Category.{v_1} C]
++variable {J C : Type*} [Category J] [Category C] [HasZeroMorphisms C] {F₁ F₂ : J ⥤ C} (f : F₁ ⟶ F₂)
++lemma hasCokernel_of_hasCokernel_app [∀ j, HasCokernel (f.app j)] : HasCokernel f :=
++  have (j : J) : HasColimit ((parallelPair f 0).flip.obj j) :=
++    hasColimit_of_iso (F := parallelPair (f.app j) 0)
++      (parallelPair.ext (Iso.refl _) (Iso.refl _) (by dsimp; simp) (by dsimp; simp))
++  functorCategoryHasColimit _
++
++lemma evaluation_preservesColimit_of_hasCokernel_app [∀ j, HasCokernel (f.app j)] (j : J) :
++    PreservesColimit (parallelPair f 0) ((evaluation _ _).obj j) :=
++  have (j : J) : HasColimit ((parallelPair f 0).flip.obj j) :=
++    hasColimit_of_iso (F := parallelPair (f.app j) 0)
++      (parallelPair.ext (Iso.refl _) (Iso.refl _) (by dsimp; simp) (by dsimp; simp))
++  preservesColimit_of_preserves_colimit_cocone
++    (combinedIsColimit (F := parallelPair f 0)
++      (fun j ↦ getColimitCocone ((parallelPair f 0).flip.obj j)))
++    (colimit.isColimit _)
++
++
++end CategoryTheory.Limits
++namespace SSet
++variable {C : Type*} [Category C] [HasCoproducts.{w} C] [Preadditive C] (X : SSet.{w}) (R : C)
++lemma isZero_chainComplex [X.HasDimensionLT 0] :
++    IsZero (X.chainComplex R) := by
++  rw [IsZero.iff_id_eq_zero]
++  ext n x
++  exact ((X.notNonempty_iff_hasDimensionLT_zero.mpr inferInstance) ⟨X.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0).op x⟩).elim
++
++end SSet
++
+ namespace SSetPair
+ 
+ section
+@@ -90,8 +124,7 @@
+ 
+ instance (R : C) (P : SSetPair.{w}) (n : ℕ) :
+     HasCokernel ((((chainComplexFunctorLeftToRight C).app R).app P).f n) := by
+-  dsimp [SSet.chainComplexFunctor]
+-  infer_instance
++  exact inferInstanceAs (HasCokernel ((sigmaConst.obj R).map (P.hom.app (op ⦋n⦌))))
+ 
+ instance (R : C) (P : SSetPair.{w}) (n : ℕ) :
+     HasCokernel ((SSet.chainComplexMap P.hom R).f n) :=
+--- a/Hatcher/Singular/ReducedRelative.lean
++++ b/Hatcher/Singular/ReducedRelative.lean
+@@ -492,11 +492,11 @@
+   ComposableArrows.isoMk₅
+     (Iso.refl _) (Iso.refl _) (augmentedRelativeHomologyIso P R n)
+     (Iso.refl _) (Iso.refl _) (augmentedRelativeHomologyIso P R m)
+-    (by simp [reducedPairSequence])
+-    (by simp [reducedPairSequence])
+-    (by simp [reducedPairSequence])
+-    (by simp [reducedPairSequence])
+-    (by simp [reducedPairSequence])
++    (by simp [reducedPairSequence, ComposableArrows.Precomp.map])
++    (by simp [reducedPairSequence, ComposableArrows.Precomp.map])
++    (by simp [reducedPairSequence, ComposableArrows.Precomp.map])
++    (by simp [reducedPairSequence, ComposableArrows.Precomp.map])
++    (by simp [reducedPairSequence, ComposableArrows.Precomp.map])
+ 
+ set_option backward.isDefEq.respectTransparency false in
+ /-- A map of pairs induces a morphism between six consecutive terms of their
+@@ -574,11 +574,12 @@
+     (Iso.refl _) (Iso.refl _) (augmentedRelativeHomologyIso P R 0)
+     (Hatcher.Reduced.isZero_augmentedHomology_zero R P.snd x).isoZero
+     (by
+-      dsimp [reducedPairZeroSequence]
+-      rw [Category.comp_id, Category.id_comp])
++      dsimp [reducedPairZeroSequence, ComposableArrows.Precomp.map]
++      rw [Category.comp_id, Category.id_comp]
++      rfl)
+     (by
+-      dsimp [reducedPairZeroSequence]
+-      simp)
++      dsimp [reducedPairZeroSequence, ComposableArrows.Precomp.map]
++      simp [ComposableArrows.Precomp.map])
+     (by exact (isZero_zero C).eq_of_tgt _ _)
+ 
+ /-- **Hatcher, §2.1 (page 118), degree-zero endpoint.** If the subspace is
+--- a/Hatcher/Singular/PointedRelative.lean
++++ b/Hatcher/Singular/PointedRelative.lean
+@@ -39,7 +39,7 @@
+       exact Subsingleton.elim _ _
+     dsimp [chainAugmentation]
+     simp [SSet.ιChainComplex]
+-    exact (Category.comp_id _).symm
++    erw [Category.comp_id, Sigma.ι_desc_assoc, Category.id_comp]
+   inv_hom_id := ι_chainAugmentation R (TopCat.of PUnit)
+     (TopCat.toSSetObj₀Equiv.symm PUnit.unit)
+ 
+--- a/Mathlib/Geometry/Convex/ConvexSpace/Topology.lean
++++ b/Mathlib/Geometry/Convex/ConvexSpace/Topology.lean
+@@ -27,6 +27,41 @@
+ variable (R : Type u) [PartialOrder R] [Ring R] [TopologicalSpace R]
+ 
+ namespace Convexity.StdSimplex
++
++section
++open Finsupp
++variable {R} {X Y Z : Type*}
++
++private lemma finsupp_map_fintype {α β M : Type*} [AddCommMonoid M] [Fintype α] (f : α → β) (g : α →₀ M) :
++    Finsupp.mapDomain f g = ∑ a : α, Finsupp.single (f a) (g a) :=
++  Finsupp.sum_fintype _ _ (by simp)
++
++@[simp]
++lemma total_of_fintype [Fintype X] (w : StdSimplex R X) :
++    ∑ i, w.weights i = 1 := by
++  have := w.total
++  rwa [Finsupp.sum_fintype _ _ (by simp)] at this
++
++lemma range_toFun_comp_weights [Fintype X] :
++    Set.range (fun t ↦ t.weights : StdSimplex R X → (X → R)) =
++    (⋂ (i : X), { s | 0 ≤ s i }) ∩ { s | ∑ i, s i = 1 } := by
++  ext s
++  simp only [Set.mem_range, Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
++  refine ⟨?_, ?_⟩
++  · rintro ⟨s, rfl⟩
++    exact ⟨s.weights_nonneg, by simp⟩
++  · rintro ⟨h₁, h₂⟩
++    exact ⟨{
++      weights := equivFunOnFinite.symm s
++      nonneg m := by simpa using h₁ m
++      total := by simpa [Finsupp.sum_fintype] }, by simp⟩
++
++
++variable [IsStrictOrderedRing R]
++lemma map_id' : map (R := R) (id : X → X) = id := by funext x; exact map_id _
++lemma map_comp' (f : X → Y) (g : Y → Z) :
++    map (R := R) (g ∘ f) = map g ∘ map f := by funext x; exact map_comp .. 
++end
+ 
+ /-- The topology on `StdSimplex R ι` that is induced by the embedding
+ `StdSimplex R ι → (ι → R)`. This is the correct topoplogy only when
+@@ -58,12 +93,11 @@
+   have (t : StdSimplex R ι₁) :
+       (map (R := R) f t).weights i₂ =
+         ∑ i₁ with f i₁ = i₂, t.weights i₁ := by
+-    rw [weights_map, Finsupp.mapDomain_fintype, Finsupp.coe_finsetSum, Finset.sum_apply,
+-      ← Finset.sum_eq_of_subset (s₁ := { i₁ | f i₁ = i₂}) (by simp)
+-        _ (fun i₁ _ hi₁ ↦ Finsupp.single_eq_of_ne' (by simpa using hi₁))]
+-    refine Finset.sum_congr rfl (fun i₁ hi₁ ↦ ?_)
+-    obtain rfl : f i₁ = i₂ := by simpa using hi₁
+-    simp
++    rw [weights_map, finsupp_map_fintype, Finsupp.coe_finsetSum, Finset.sum_apply,
++      Finset.sum_filter]
++    apply Finset.sum_congr rfl
++    intro i _
++    by_cases hi : f i = i₂ <;> simp [Finsupp.single_apply,hi]
+   simp only [this]
+   fun_prop
+ 
+--- a/Mathlib/Geometry/Convex/ConvexSpace/CompactSpaceStdSimplex.lean
++++ b/Mathlib/Geometry/Convex/ConvexSpace/CompactSpaceStdSimplex.lean
+@@ -17,6 +17,28 @@
+ public section
+ 
+ namespace Convexity.StdSimplex
++
++section
++variable {R X : Type*} [PartialOrder R] [Semiring R]
++@[simp]
++lemma weights_apply_eq_one [Subsingleton X] (s : StdSimplex R X) (m : X) :
++    s.weights m = 1 := by
++  rw [← s.total, Finsupp.sum_eq_single m
++    (fun _ _ h ↦ (h (by subsingleton)).elim) (by simp)]
++
++instance [Subsingleton X] : Subsingleton (StdSimplex R X) where
++  allEq := by aesop
++
++variable [IsStrictOrderedRing R]
++@[simp]
++lemma weights_apply_le_one
++    (s : StdSimplex R X) (m : X) : s.weights m ≤ 1 := by
++  by_cases hm : s.weights m = 0
++  · simpa only [hm] using zero_le_one' R
++  · rw [← s.total]
++    exact Finset.single_le_sum (by simp) (by simpa)
++
++end
+ 
+ section Real
+ 
+--- a/Hatcher/Singular/StandardSimplexBoundaryHorn.lean
++++ b/Hatcher/Singular/StandardSimplexBoundaryHorn.lean
+@@ -18,6 +18,10 @@
+ 
+ open CategoryTheory Set Topology
+ open Simplicial Opposite
++
++namespace Convexity.StdSimplex
++lemma total_of_fintype {I : Type*} [Fintype I] (s : StdSimplex ℝ I) : ∑ i, s.weights i = 1 := by simpa [Finsupp.sum_fintype] using s.total
++end Convexity.StdSimplex
+ 
+ namespace Hatcher.Simplex
+ 
+@@ -69,7 +73,7 @@
+ theorem standardSimplexZeroFace_weights_succ (n : ℕ)
+     (x : StandardSimplex n) (i : Fin (n + 1)) :
+     (standardSimplexZeroFace n x).weights i.succ = x.weights i := by
+-  exact Finsupp.mapDomain_apply_of_injective
++  exact Finsupp.mapDomain_apply
+     (Fin.succ_injective (n + 1)) x.weights i
+ 
+ @[simp]
+@@ -112,9 +116,39 @@
+       exact TopCat.ofHom (standardSimplexBoundaryZeroFaceToHorn n))
+     (by ext x; rfl)
+ 
++/-- Coordinate identification with the topological simplex used by the older singular functor. -/
++noncomputable def simplexCoordinates (n : ℕ) :
++    stdSimplex ℝ (Fin (n+1)) ≃ₜ StandardSimplex n where
++  toFun x := { weights := Finsupp.equivFunOnFinite.symm x.val
++               nonneg := fun i => by simpa using x.property.1 i
++               total := by simpa [Finsupp.sum_fintype] using x.property.2 }
++  invFun x := ⟨fun i => x.weights i, x.weights_nonneg, by simpa [Finsupp.sum_fintype] using x.total⟩
++  left_inv x := by ext i; simp
++  right_inv x := by ext i; simp
++  continuous_toFun := by
++    apply (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n+1))).continuous_iff.mpr
++    apply continuous_pi
++    intro i
++    simpa [Function.comp_def] using (continuous_apply i).comp (continuous_subtype_val : Continuous fun x : stdSimplex ℝ (Fin (n+1)) => x.val)
++  continuous_invFun := by
++    exact (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n+1))).continuous.subtype_mk _
++
++lemma simplexCoordinates_map {m n : ℕ} (f : Fin (m+1) → Fin (n+1))
++    (x : stdSimplex ℝ (Fin (m+1))) :
++    simplexCoordinates n (stdSimplex.map f x) =
++      Convexity.StdSimplex.map f (simplexCoordinates m x) := by
++  apply Convexity.StdSimplex.ext
++  change Finsupp.equivFunOnFinite.symm (Finsupp.equivFunOnFinite _) = _
++  exact Finsupp.equivFunOnFinite.symm_apply_apply _
++
++def singularCoordinates (X : TopCat.{w}) (k : SimplexCategoryᵒᵖ) :
++    (TopCat.toSSet.obj X).obj k ≃ C(StandardSimplex k.unop.len, X) :=
++  (TopCat.toSSetObjEquiv X k).trans
++    ((simplexCoordinates k.unop.len).continuousMapCongr (Homeomorph.refl X))
++
+ /-- The identity singular `n`-simplex of the topological standard simplex. -/
+ def standardSimplexIdentitySingularSimplex (n : ℕ) :
+     (TopCat.toSSet.obj (TopCat.of (StandardSimplex n))) _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (ContinuousMap.id _)
++  (TopCat.toSSetObjEquiv _ _).symm ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩
+ 
+ end Hatcher.Simplex
+--- a/Hatcher/Singular/DoubleSimplexCycle.lean
++++ b/Hatcher/Singular/DoubleSimplexCycle.lean
+@@ -53,12 +53,12 @@
+ /-- The first canonical singular `n`-simplex of the ordered double simplex. -/
+ noncomputable def doubleSimplexFirstSingularSimplex (n : ℕ) :
+     (TopCat.toSSet.obj (doubleSimplex n)) _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (doubleSimplexFirstInclusion n).hom
++  (TopCat.toSSetObjEquiv _ _).symm ((doubleSimplexFirstInclusion n).hom.comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ /-- The second canonical singular `n`-simplex of the ordered double simplex. -/
+ noncomputable def doubleSimplexSecondSingularSimplex (n : ℕ) :
+     (TopCat.toSSet.obj (doubleSimplex n)) _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (doubleSimplexSecondInclusion n).hom
++  (TopCat.toSSetObjEquiv _ _).symm ((doubleSimplexSecondInclusion n).hom.comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ /-- Corresponding faces of the two canonical simplices agree.  The equality
+ is the pushout relation evaluated on the ordered face whose missing
+@@ -71,8 +71,9 @@
+   apply (TopCat.toSSetObjEquiv _ _).injective
+   ext z
+   let y : standardSimplexBoundary (n + 1) :=
+-    ⟨Convexity.StdSimplex.map i.succAbove z, ⟨i, by
+-      exact Finsupp.mapDomain_of_notMem_range z.weights i (by simp)⟩⟩
++    ⟨simplexCoordinates (n+1) (stdSimplex.map i.succAbove z), ⟨i, by
++      change Finsupp.equivFunOnFinite.symm _ i = 0
++      simp [stdSimplex.map, FunOnFinite.linearMap_apply_apply]⟩⟩
+   exact ConcreteCategory.congr_hom
+     (pushout.condition (f := standardSimplexBoundaryInclusion (n + 1))
+       (g := standardSimplexBoundaryInclusion (n + 1))) y
+--- a/Mathlib/Algebra/Homology/Embedding/Splitting.lean
++++ b/Mathlib/Algebra/Homology/Embedding/Splitting.lean
+@@ -18,6 +18,14 @@
+ 
+ open CategoryTheory Limits HomologicalComplex
+ 
++def CategoryTheory.ShortComplex.Splitting.ofIsZero {C : Type*} [Category C] [Preadditive C]
++    (S : ShortComplex C) (h₁ : IsZero S.X₁) (h₂ : IsZero S.X₂) (h₃ : IsZero S.X₃) : Splitting S where
++  r := 0
++  s := 0
++  f_r := h₁.eq_of_src .. 
++  s_g := h₃.eq_of_src ..
++  id := h₂.eq_of_src ..
++
+ variable {ι₁ ι₂ : Type*} {c₁ : ComplexShape ι₁} {c₂ : ComplexShape ι₂}
+ 
+ namespace ComplexShape.Embedding
+@@ -25,6 +33,14 @@
+ variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
+   (e : Embedding c₁ c₂) {S : ShortComplex (HomologicalComplex C c₁)}
+     (σ : ∀ i, (S.map (eval _ _ i)).Splitting)
++
++set_option backward.defeqAttrib.useBackward true in
++noncomputable def extendFunctorCompEvalIso {ι₁ ι₂ : Type*} {c₁ : ComplexShape ι₁}
++    {c₂ : ComplexShape ι₂} (e : Embedding c₁ c₂) (C : Type*) [Category C]
++    [HasZeroMorphisms C] [HasZeroObject C] {i : ι₁} {i' : ι₂} (h : e.f i = i') :
++    e.extendFunctor C ⋙ HomologicalComplex.eval _ _ i' ≅ HomologicalComplex.eval _ _ i :=
++  NatIso.ofComponents (fun K ↦ K.extendXIso e h)
++    (by simp [HomologicalComplex.extendMap_f _ _ h])
+ 
+ open Classical in
+ /-- If `S` is a short complex in `HomologicalComplex C c₁` that is degreewise split,
+@@ -42,6 +58,6 @@
+       .ofIso (σ _) (S.mapNatIso (e.extendFunctorCompEvalIso C h).symm) := by
+   have : ∃ i₁, e.f i₁ = i₂ := ⟨_, h⟩
+   obtain rfl := e.injective_f (this.choose_spec.trans h.symm)
+-  apply dite_eq_left
++  simp [splittingExtend, this]
+ 
+ end ComplexShape.Embedding
+--- a/Mathlib/Algebra/Homology/HomotopyCategory/ChainComplex.lean
++++ b/Mathlib/Algebra/Homology/HomotopyCategory/ChainComplex.lean
+@@ -22,6 +22,33 @@
+ @[expose] public section
+ 
+ open CategoryTheory Limits HomologicalComplex
++
++namespace CochainComplex
++open CategoryTheory Category Limits Pretriangulated Preadditive HomologicalComplex HomComplex
++variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C] (S : ShortComplex (CochainComplex C ℤ))
++lemma trianglehOfDegreewiseSplit_distinguished [HasZeroObject C]
++    (σ : ∀ n, (S.map (eval _ _ n)).Splitting) :
++    trianglehOfDegreewiseSplit S σ ∈ distTriang _ := by
++  rw [rotate_distinguished_triangle, rotate_distinguished_triangle]
++  refine isomorphic_distinguished _ ?_ _
++    (CochainComplex.trianglehOfDegreewiseSplitRotateRotateIso S σ)
++  exact ⟨_, _, _, ⟨Iso.refl _⟩⟩
++
++lemma homotopyEquivalences_shortComplexF_iff_of_splitting [HasZeroObject C]
++    (σ : ∀ n, (S.map (eval _ _ n)).Splitting) :
++    homotopyEquivalences _ _ S.f ↔ Nonempty (Homotopy (𝟙 S.X₃) 0) := by
++  rw [← HomotopyCategory.isZero_quotient_obj_iff,
++    ← isIso_quotient_map_iff_homotopyEquivalences]
++  exact (Triangle.isZero₃_iff_isIso₁ _ (trianglehOfDegreewiseSplit_distinguished S σ)).symm
++
++lemma homotopyEquivalences_shortComplexG_iff_of_splitting [HasZeroObject C]
++    (σ : ∀ n, (S.map (eval _ _ n)).Splitting) :
++    homotopyEquivalences _ _ S.g ↔ Nonempty (Homotopy (𝟙 S.X₁) 0) := by
++  rw [← HomotopyCategory.isZero_quotient_obj_iff,
++    ← isIso_quotient_map_iff_homotopyEquivalences]
++  exact (Triangle.isZero₁_iff_isIso₂ _ (trianglehOfDegreewiseSplit_distinguished S σ)).symm
++
++end CochainComplex
+ 
+ namespace ChainComplex
+ 
+--- a/Hatcher/Excision/Devissage.lean
++++ b/Hatcher/Excision/Devissage.lean
+@@ -27,6 +27,12 @@
+ 
+ open CategoryTheory Limits Simplicial HomologicalComplex Opposite
+ 
++namespace CategoryTheory.Preadditive
++lemma hasZeroObject_of_hasCoproduct.{w} (C : Type*) [Category* C] [Preadditive C] [HasCoproduct (PEmpty.elim : PEmpty.{w + 1} → C)] : HasZeroObject C :=
++  ⟨∐ (PEmpty.elim : PEmpty.{w + 1} → C), by rw [IsZero.iff_id_eq_zero]; cat_disch⟩
++end CategoryTheory.Preadditive
++
++set_option backward.isDefEq.respectTransparency false
+ namespace Hatcher.Excision
+ 
+ universe w v u
+@@ -67,14 +73,14 @@
+         · obtain ⟨a, rfl⟩ := hb
+           aesop
+         · dsimp [sigmaConstCokernelCofork]
+-          rw [Preadditive.comp_add, Sigma.ι_comp_desc_assoc, dite_eq_right hb,
+-            Sigma.ι_comp_desc_assoc, dite_eq_left (by simpa using hb)]
++          rw [Preadditive.comp_add, Sigma.ι_desc_assoc, dif_neg hb,
++            Sigma.ι_desc_assoc, dif_pos (by simpa using hb)]
+           simp }
+ 
+ /-- Transport the standard splitting to any chosen colimit cokernel cofork. -/
+ private noncomputable def splittingSigmaConstCokernelShortComplex'
+     {c : CokernelCofork
+-      (Sigma.map' (f := fun (_ : β) ↦ R) (g := fun (_ : α) ↦ R) f (fun _ ↦ 𝟙 R))}
++      (Sigma.map' (f := fun (_ : α) ↦ R) (g := fun (_ : β) ↦ R) f (fun _ ↦ 𝟙 R))}
+     (hc : IsColimit c) :
+     (ShortComplex.mk _ _ c.condition).Splitting :=
+   (splittingSigmaConstCokernelShortComplex R f hf).ofIso
+@@ -132,7 +138,7 @@
+     (hx : x ∈ Set.range (X.hom.app _)) :
+     X.right.ιChainComplex x ≫ (X.chainComplexπ R).f n = 0 := by
+   obtain ⟨x, rfl⟩ := hx
+-  rw [iota_chainComplex_pi_f_eq_zero]
++  exact iota_chainComplex_pi_f_eq_zero X R x
+ 
+ @[reassoc]
+ private lemma iota_chainComplex_pi_f_eq_zero_of_subcomplex
+@@ -164,8 +170,9 @@
+   (CokernelCofork.IsColimit.desc' (X.isColimitCokernelCoforkChainComplexX R n)
+     (Sigma.desc f) (by
+       ext x
+-      simp only [Functor.id_obj, SSet.ι_chainComplexMap_f_assoc, comp_zero]
+-      exact (Sigma.ι_comp_desc ..).trans (hf x))).1
++      simp only [Functor.id_obj, comp_zero]
++      erw [SSet.ι_chainComplexMap_f_assoc]
++      exact (Sigma.ι_desc ..).trans (hf x))).1
+ 
+ @[reassoc]
+ private lemma iota_chainComplexXDesc (x : X.right _⦋n⦌) :
+@@ -175,7 +182,7 @@
+     (CokernelCofork.IsColimit.desc' (X.isColimitCokernelCoforkChainComplexX R n)
+       (Sigma.desc f) _).2
+   rw [hdesc]
+-  apply Sigma.ι_comp_desc
++  apply Sigma.ι_desc
+ 
+ end Desc
+ 
+@@ -280,13 +287,13 @@
+           simp only [chainComplex_pi_f_naturality_assoc,
+             SSet.ι_chainComplexMap_f_assoc, iota_chainComplexXDesc]
+           erw [Category.comp_id]
+-          exact dite_eq_left x.prop)
++          exact dif_pos x.prop)
+       s_g :=
+         chainComplexX_hom_ext (fun x hx ↦ by
+           simp only [ShortComplex.map_g, eval_map,
+             iota_chainComplexXDesc_assoc]
+           erw [Category.comp_id]
+-          rw [dite_eq_right (fun h ↦ hx ⟨⟨x, Or.inr h⟩, rfl⟩)]
++          rw [dif_neg (fun h ↦ hx ⟨⟨x, Or.inr h⟩, rfl⟩)]
+           simp [chainComplex_pi_f_naturality])
+       id :=
+         chainComplexX_hom_ext (fun x hx ↦ by
+--- a/Mathlib/Geometry/Convex/ConvexSpace/Barycenter.lean
++++ b/Mathlib/Geometry/Convex/ConvexSpace/Barycenter.lean
+@@ -4,6 +4,9 @@
+ Authors: Joël Riou
+ -/
+ module
++
++public import Mathlib.Geometry.Convex.ConvexSpace.AffineMap
++public import Mathlib.Geometry.Convex.ConvexSpace.Module
+ 
+ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+ 
+@@ -54,7 +57,8 @@
+ 
+ lemma barycenter_of_unique [Unique M] :
+     barycenter (K := K) (M := M) = .single default := by
+-  subsingleton
++  ext
++  simp [weights_barycenter_apply, weights_single]
+ 
+ @[simp]
+ lemma barycenter_fin_one :
+@@ -62,3 +66,72 @@
+   barycenter_of_unique
+ 
+ end Convexity.StdSimplex
++
++namespace Convexity.StdSimplex
++variable {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
++@[simp] lemma weights_single_comb {I : Type*} (s : StdSimplex R I) : s.iConvexComb single = s := by
++  classical
++  apply StdSimplex.ext
++  change (s.weights.mapDomain single).sum (fun d r => r • d.weights) = s.weights
++  simp [Finsupp.sum_mapDomain_index, add_smul, weights_single, Finsupp.smul_single]
++
++lemma flatten_affine {I X : Type*} [ConvexSpace R X] (f : I → X) (s : StdSimplex R (StdSimplex R I)) :
++    sConvexComb (map (fun s ↦ iConvexComb s f) s) = iConvexComb (sConvexComb s) f := by
++  calc
++    _ = iConvexComb s fun s ↦ sConvexComb (map f s) := sConvexComb_map _ _
++    _ = sConvexComb (map f (sConvexComb s)) := by
++      rw [StdSimplex.map_sConvexComb, sConvexComb_sConvexComb, sConvexComb_map, iConvexComb_map]
++/-- Given a map `f : M → X` where `X` is a convex space over `R`, this is the affine
++map `StdSimplex R M → X` which sends the vertex corresponding to `m : M` to `f m`. -/
++noncomputable def affineMapMk {M X : Type*} [ConvexSpace R X] (f : M → X) :
++    ConvexSpace.AffineMap R (StdSimplex R M) X where
++  toFun x := iConvexComb x f
++  isAffineMap_toFun.map_sConvexComb s := (flatten_affine f s).symm
++
++/-- The (bundled) affine map `StdSimplex R M → StdSimplex R N` induced
++by a map `f : M → N`. -/
++noncomputable def affineMap {M N : Type*} (f : M → N) :
++    ConvexSpace.AffineMap R (StdSimplex R M) (StdSimplex R N) where
++  toFun := map f
++
++@[simp]
++lemma coe_affineMap {M N : Type*} (f : M → N) :
++    ⇑(affineMap (R := R) f) = map f := rfl
++
++
++lemma affineMapMk_apply {M : Type*} {Y : Type*} [ConvexSpace R Y] (f : M → Y)
++    (s : StdSimplex R M) :
++    affineMapMk (R := R) f s = iConvexComb s f := rfl
++
++@[simp]
++lemma affineMapMk_single {M : Type*} {Y : Type*} [ConvexSpace R Y] (f : M → Y) (m : M) :
++    affineMapMk (R := R) f (.single m) = f m := by
++  simp [affineMapMk_apply]
++
++lemma affineMapMk_surjective {M : Type*} {Y : Type*} [ConvexSpace R Y]
++    (s : ConvexSpace.AffineMap R (StdSimplex R M) Y) :
++    ∃ (f : M → Y), affineMapMk f = s :=
++  ⟨fun i ↦ s (single i), by
++    apply ConvexSpace.AffineMap.ext
++    funext x
++    calc
++      _ = s (x.iConvexComb single) := (s.isAffineMap.map_iConvexComb x single).symm
++      _ = _ := by rw [weights_single_comb]⟩
++
++
++end Convexity.StdSimplex
++namespace Convexity
++variable {R M I : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommMonoid M] [Module R M] [ConvexSpace R M] [IsModuleConvexSpace R M]
++lemma StdSimplex.affineMapMk_apply_eq_sum_of_fintype
++    [Fintype I] (f : I → M) (w : StdSimplex R I) :
++    StdSimplex.affineMapMk (R := R) f w = ∑ (i : I), w.weights i • f i := by
++  rw [affineMapMk_apply, iConvexComb_eq_sum, Finsupp.sum_fintype _ _ (by simp)]
++
++lemma StdSimplex.coe_affineMapMk_of_fintype [Fintype I] (f : I → M) :
++    ⇑(StdSimplex.affineMapMk (R := R) f) =
++      fun w ↦ ∑ (i : I), w.weights i • f i := by
++  ext
++  rw [StdSimplex.affineMapMk_apply_eq_sum_of_fintype]
++
++
++end Convexity
+--- a/Hatcher/Excision/AffineSubdivision.lean
++++ b/Hatcher/Excision/AffineSubdivision.lean
+@@ -9,6 +9,7 @@
+ import Mathlib.Geometry.Convex.ConvexSpace.Module
+ import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
+ import Mathlib.GroupTheory.Perm.Fin
++import Mathlib.Data.Fintype.Perm
+ 
+ /-!
+ # Affine barycentric subdivision
+@@ -22,6 +23,106 @@
+ noncomputable section
+ 
+ open Convexity
++
++namespace Equiv.Perm
++
++variable {n : ℕ}
++
++/-- Given `i : Fin (n + 2)` and `σ : Perm (Fin (n + 1)`, this is the permutation
++of `Fin (n + 2)` which sends `0` to `i` and `j.succ` to `i.succAbove (σ j)`. -/
++noncomputable def decomposeFin'Symm (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) :
++    Perm (Fin (n + 2)) :=
++  Equiv.ofBijective
++    (Fin.cases i (Fin.succAbove i ∘ σ)) (by
++      rw [Nat.bijective_iff_injective_and_card]
++      refine ⟨fun j k h ↦ ?_, rfl⟩
++      induction j using Fin.cases <;> induction k using Fin.cases <;> aesop)
++
++@[simp]
++lemma decomposeFin'Symm_zero (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) :
++    decomposeFin'Symm i σ 0 = i := rfl
++
++@[simp]
++lemma decomposeFin'Symm_succ (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) (j : Fin (n + 1)) :
++    decomposeFin'Symm i σ j.succ = i.succAbove (σ j) := rfl
++
++@[simp]
++lemma decomposeFin'Symm_symm_eq_zero (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) :
++    (decomposeFin'Symm i σ).symm i = 0 :=
++  (decomposeFin'Symm i σ).injective (by simp)
++
++@[simp]
++lemma decomposeFin'Symm_symm_succAbove
++    (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) (j : Fin (n + 1)) :
++    (decomposeFin'Symm i σ).symm (i.succAbove (σ j)) = j.succ :=
++  (decomposeFin'Symm i σ).injective (by simp)
++
++variable (n) in
++lemma decomposeFin'Symm_uncurry_bijective :
++    Function.Bijective (decomposeFin'Symm (n := n)).uncurry := by
++  rw [Nat.bijective_iff_injective_and_card]
++  refine ⟨fun ⟨i, σ⟩ ⟨i', σ'⟩ h ↦ ?_, ?_⟩
++  · obtain rfl : i = i' := by simpa using DFunLike.congr_fun h 0
++    obtain rfl : σ = σ' := by
++      ext j : 1
++      simpa using DFunLike.congr_fun h j.succ
++    rfl
++  · simp only [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_perm, Fintype.card_fin]
++    exact (Nat.factorial_succ (n+1)).symm
++
++/-- A bijection between `Perm (Fin (n + 2))` and `Fin (n + 2) × Perm (Fin (n + 1))`.
++The inverse map sends `⟨i, σ⟩` (with `i : Fin (n + 2)` and `σ : Perm (Fin (n + 1)`)
++to `decomposeFin'Symm i σ` which sends `0` to `i` and `j.succ` to `i.succAbove (σ j)`.
++(This bijection is slightly different from `Equiv.Perm.decomposeFin`.) -/
++noncomputable def decomposeFin' : Perm (Fin (n + 2)) ≃ Fin (n + 2) × Perm (Fin (n + 1)) :=
++  (Equiv.ofBijective _ (decomposeFin'Symm_uncurry_bijective n)).symm
++
++@[simp]
++lemma decomposeFin'_symm (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) :
++    decomposeFin'.symm ⟨i, σ⟩ = decomposeFin'Symm i σ := rfl
++
++@[simp]
++lemma sign_decomposeFin'Symm (i : Fin (n + 2)) (σ : Perm (Fin (n + 1))) :
++    (decomposeFin'Symm i σ).sign = (-1) ^ i.val * σ.sign := by
++  rw [Equiv.Perm.sign_eq_prod_prod_Ioi, Fin.prod_univ_succ]
++  congr
++  · let S : Finset (Fin (n + 1)) := { x | i.succAbove (σ x) ≤ i }
++    have : S = Finset.image σ.symm { x | x.castSucc < i } := by
++      ext x
++      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
++      constructor
++      · intro hx
++        exact ⟨σ x, (Fin.succAbove_lt_iff_castSucc_lt ..).mp
++          (lt_of_le_of_ne hx (Fin.succAbove_ne i (σ x))), σ.symm_apply_apply x⟩
++      · rintro ⟨y, hy, rfl⟩
++        rw [σ.apply_symm_apply]
++        exact ((Fin.succAbove_lt_iff_castSucc_lt ..).mpr hy).le
++    have hS : S.card = i.val := by
++      simp only [this, Finset.card_image_of_injective _ (Equiv.injective _)]
++      exact Finset.card_eq_of_bijective (fun j hj ↦ ⟨j, by grind⟩) (by grind) (by grind) (by simp)
++    simp only [← hS, Fin.Ioi_zero_eq_map, decomposeFin'Symm_zero, Finset.prod_map, Fin.coe_succEmb,
++      decomposeFin'Symm_succ, ← S.prod_mul_prod_compl, ← Finset.prod_const]
++    nth_rw 2 [Finset.prod_eq_one (by simp [S]; grind [Fin.succAbove])]
++    rw [mul_one]
++    exact Finset.prod_congr rfl (by grind)
++  · simp [Equiv.Perm.sign_eq_prod_prod_Ioi]
++
++end Equiv.Perm
++
++namespace Convexity.StdSimplex
++variable {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
++@[ext]
++lemma affineMap_ext {M : Type*} {Y : Type*} [ConvexSpace R Y]
++    {f g : ConvexSpace.AffineMap R (StdSimplex R M) Y}
++    (h : ∀ (i : M), f (.single i) = g (.single i)) : f = g := by
++  ext x
++  conv_lhs => rw [← weights_single_comb x]
++  conv_rhs => rw [← weights_single_comb x]
++  rw [f.isAffineMap.map_iConvexComb, g.isAffineMap.map_iConvexComb]
++  aesop
++
++
++end Convexity.StdSimplex
+ 
+ namespace Hatcher.Excision
+ 
+@@ -40,7 +141,7 @@
+     Finsupp.coe_finsetSum, Finset.sum_apply]
+   by_cases! hn : ∃ (m : M) (hm : m ∈ S), f m = n
+   · obtain ⟨m, hm, rfl⟩ := hn
+-    rw [Finsupp.mapDomain_apply_of_injective hf, Finset.sum_image hf.injOn,
++    rw [Finsupp.mapDomain_apply hf, Finset.sum_image hf.injOn,
+       Finsupp.coe_finsetSum, Finset.sum_apply]
+     congr
+     ext x
+--- a/Hatcher/Excision/AffineChains.lean
++++ b/Hatcher/Excision/AffineChains.lean
+@@ -8,6 +8,7 @@
+ by this project.
+ -/
+ 
++import Hatcher.Excision.Devissage
+ import Hatcher.Excision.AffineSubdivision
+ import Mathlib.Algebra.Order.Archimedean.Real.Basic
+ import Mathlib.AlgebraicTopology.ExtraDegeneracy
+@@ -176,6 +177,7 @@
+       SSet.ιChainComplex _ (affineCone Y s y) := by
+   simp [affineChainCone, affineSimplexExtraDegeneracy,
+     SimplicialObject.Augmented.ExtraDegeneracy.map, SSet.ιChainComplex]
++  erw [Sigma.ι_comp_map', Category.id_comp]
+ 
+ @[reassoc]
+ lemma affineChainCone_naturality
+@@ -247,7 +249,7 @@
+           ((affineSimplexSSet Y).chainComplex R).d (n + 1) n ≫
+             affineSubdivisionHomotopyAux Y R n) ≫
+         affineChainCone Y (affineBarycenter Y s) R (n + 1) :=
+-  Sigma.ι_comp_desc ..
++  Sigma.ι_desc ..
+ 
+ set_option backward.defeqAttrib.useBackward true in
+ set_option backward.isDefEq.respectTransparency false in
+--- a/Mathlib/Geometry/Convex/ConvexSpace/ModuleTopology.lean
++++ b/Mathlib/Geometry/Convex/ConvexSpace/ModuleTopology.lean
+@@ -4,6 +4,8 @@
+ Authors: Joël Riou
+ -/
+ module
++
++public import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
+ 
+ public import Mathlib.Geometry.Convex.ConvexSpace.Module
+ public import Mathlib.Geometry.Convex.ConvexSpace.Topology
+--- a/Hatcher/Excision/SingularSubdivision.lean
++++ b/Hatcher/Excision/SingularSubdivision.lean
+@@ -8,6 +8,7 @@
+ to the Mathlib version pinned by this project.
+ -/
+ 
++import Hatcher.Singular.StandardSimplexBoundaryHorn
+ import Hatcher.Excision.AffineChains
+ import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+ import Mathlib.AlgebraicTopology.SingularHomology.Basic
+@@ -25,6 +26,55 @@
+ 
+ open CategoryTheory Limits AlgebraicTopology HomologicalComplex Convexity
+   Simplicial Opposite
++
++open Hatcher.Simplex
++set_option backward.isDefEq.respectTransparency false
++namespace Convexity.StdSimplex
++variable {R : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
++lemma comp_affineMapMk {M Y Z : Type*} [ConvexSpace R Y] [ConvexSpace R Z]
++    (f : ConvexSpace.AffineMap R Y Z) (g : M → Y) :
++    f.comp (affineMapMk g) = affineMapMk (f ∘ g) := by
++  apply affineMap_ext
++  intro i
++  change f (affineMapMk g (.single i)) = _
++  simp [Function.comp_def]
++end Convexity.StdSimplex
++namespace Homotopy
++variable {V : Type*} [Category* V] [Preadditive V]
++variable {I : Type*} {c : ComplexShape I} {C D : HomologicalComplex V c} {f g : C ⟶ D}
++lemma sub_eq_nullHomotopicMap (h : Homotopy f g) :
++    f - g = nullHomotopicMap h.hom := by
++  ext
++  simp [nullHomotopicMap, HomologicalComplex.sub_f_apply, h.comm]
++
++lemma eq_add_nullHomotopicMap (h : Homotopy f g) :
++    f = g + nullHomotopicMap h.hom := by
++  simp [← h.sub_eq_nullHomotopicMap]
++
++lemma eq_sub_nullHomotopicMap (h : Homotopy f g) :
++    g = f - nullHomotopicMap h.hom := by
++  simp [← h.sub_eq_nullHomotopicMap]
++
++
++end Homotopy
++section
++variable {V : Type*} [Category* V] [Preadditive V]
++namespace ChainComplex
++
++variable {K L : ChainComplex V ℕ} (h : ∀ i j, K.X i ⟶ L.X j)
++
++@[reassoc]
++lemma nullHomotopicMap_f_zero :
++    (Homotopy.nullHomotopicMap h).f 0 = h 0 1 ≫ L.d 1 0 :=
++  Homotopy.nullHomotopicMap_f_of_not_rel_left (by simp) (by simp) _
++
++lemma nullHomotopicMap_f_succ (n : ℕ) :
++    (Homotopy.nullHomotopicMap h).f (n + 1) =
++        K.d (n + 1) n ≫ h n (n + 1) + h (n + 1) (n + 2) ≫ L.d (n + 2) (n + 1) :=
++  Homotopy.nullHomotopicMap_f (by simp) (by simp) _
++
++end ChainComplex
++end
+ 
+ namespace Hatcher.Excision
+ 
+@@ -40,7 +90,7 @@
+   rw [continuous_pi_iff]
+   intro i
+   apply StdSimplex.continuous_of_isAffineMap
+-  exact ((StdSimplex.isAffineMap_weights ℝ ι₂).finsuppEval i).comp
++  exact (Finsupp.isAffineMap_eval.comp (StdSimplex.isAffineMap_weights ℝ ι₂)).comp
+     s.isAffineMap_toFun
+ 
+ /-- An affine map between finite standard simplices, regarded as a continuous
+@@ -100,8 +150,11 @@
+       ∑ i : Fin (n + 2), (-1 : ℤ) ^ i.val •
+         iotaSingularChain X ((TopCat.toSSet.obj X).δ i x) := by
+   simp [singularChains, iotaSingularChain, singularChainComplexFunctor,
+-    SSet.chainComplexFunctor, Preadditive.comp_sum]
+-  rfl
++    SSet.chainComplexFunctor]
++  erw [Preadditive.comp_sum]
++  apply Finset.sum_congr rfl
++  intro i _
++  erw [Preadditive.comp_zsmul, Sigma.ι_comp_map', Category.id_comp]
+ 
+ @[reassoc (attr := simp)]
+ lemma iota_singularChainMap {X Y : TopCat.{w}} (f : X ⟶ Y)
+@@ -146,7 +199,7 @@
+     (X : TopCat.{w}) (s : TopCat.toSSet.obj X _⦋n⦌) :
+     iotaSingularChain X s ≫ (singularChainNatTransMk f).app X =
+       f ≫ F.map s.down :=
+-  Sigma.ι_comp_desc ..
++  Sigma.ι_desc ..
+ 
+ @[simp]
+ lemma singularChainNatTransMk_zero :
+@@ -179,8 +232,7 @@
+       (StdSimplex ℝ (Fin (n + 1)))) :
+     TopCat.toSSet.obj (SimplexCategory.toTop.{w} ^⦋n⦌) _⦋m⦌ :=
+   (TopCat.toSSetObjEquiv _ _).symm
+-    ⟨fun x ↦ ULift.up (s x), continuous_uliftUp.comp
+-      (continuous_stdSimplexAffineMap s)⟩
++    ⟨fun x ↦ ULift.up ((simplexCoordinates n).symm (s (simplexCoordinates m x))), continuous_uliftUp.comp ((simplexCoordinates n).symm.continuous.comp ((continuous_stdSimplexAffineMap s).comp (simplexCoordinates m).continuous))⟩
+ 
+ @[simp]
+ lemma universalSingularOfAffine_id (n : ℕ) :
+@@ -188,7 +240,7 @@
+       (ConvexSpace.AffineMap.id _) = universalSingularSimplex n := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+   ext x
+-  rfl
++  exact congrArg ULift.up ((simplexCoordinates n).symm_apply_apply x)
+ 
+ lemma universalSingularOfAffine_face (n m : ℕ)
+     (s : ConvexSpace.AffineMap ℝ (StdSimplex ℝ (Fin (m + 2)))
+@@ -198,7 +250,7 @@
+         (universalSingularOfAffine.{w} n (m + 1) s) := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+   ext x
+-  rfl
++  exact congrArg (fun z => ULift.up ((simplexCoordinates n).symm (s z))) (simplexCoordinates_map i.succAbove x).symm
+ 
+ /-- The degreewise map from affine chains on the standard `n`-simplex to
+ singular chains on its universe lift. -/
+@@ -206,9 +258,9 @@
+     ((affineSimplexSSet (StdSimplex ℝ (Fin (n + 1)))).chainComplex R).X m ⟶
+       (singularChains (SimplexCategory.toTop.{w} ^⦋n⦌) R).X m :=
+   Sigma.map'
+-    (f := fun (_ : TopCat.toSSet.obj
++    (g := fun (_ : TopCat.toSSet.obj
+       (SimplexCategory.toTop.{w} ^⦋n⦌) _⦋m⦌) ↦ R)
+-    (g := fun (_ : affineSimplexSSet
++    (f := fun (_ : affineSimplexSSet
+       (StdSimplex ℝ (Fin (n + 1))) _⦋m⦌) ↦ R)
+     (universalSingularOfAffine.{w} n m) (fun _ ↦ 𝟙 R)
+ 
+@@ -242,7 +294,8 @@
+         iota_affineToUniversalSingularDegreeMap]
+       apply Finset.sum_congr rfl
+       intro i hi
+-      congr 2)
++      congr 2
++      exact (universalSingularOfAffine_face n m s i).symm)
+ 
+ @[reassoc (attr := simp)]
+ lemma iota_affineToUniversalSingularChainMap (R : C) (n m : ℕ)
+@@ -396,11 +449,14 @@
+ 
+ lemma singularFace_toSSetObjEquiv_symm {n : ℕ}
+     (s : C(StdSimplex ℝ (Fin (n + 2)), X)) (i : Fin (n + 2)) :
+-    (TopCat.toSSet.obj X).δ i ((TopCat.toSSetObjEquiv _ _).symm s) =
+-      (TopCat.toSSetObjEquiv _ _).symm
++    (TopCat.toSSet.obj X).δ i ((singularCoordinates _ _).symm s) =
++      (singularCoordinates _ _).symm
+         (s.comp (affineToContinuousMap
+           (StdSimplex.affineMap (R := ℝ) i.succAbove))) :=
+-  rfl
++  by
++    apply (TopCat.toSSetObjEquiv _ _).injective
++    ext x
++    exact congrArg s (simplexCoordinates_map i.succAbove x)
+ 
+ lemma affineMap_comp_affineSubdivision {n : ℕ} {Z₁ Z₂ : Type*}
+     [ConvexSpace ℝ Z₁] [ConvexSpace ℝ Z₂]
+@@ -448,8 +504,8 @@
+     (s : TopCat.toSSet.obj X _⦋n⦌)
+     (σ : Equiv.Perm (Fin (n + 1))) :
+     TopCat.toSSet.obj X _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm
+-    ((TopCat.toSSetObjEquiv _ _ s).comp
++  (singularCoordinates _ _).symm
++    ((singularCoordinates _ _ s).comp
+       (affineToContinuousMap
+         (affineSubdivision
+           (ConvexSpace.AffineMap.id (StdSimplex ℝ (Fin (n + 1)))) σ)))
+@@ -457,27 +513,27 @@
+ lemma singularSubdivision_toSSetObjEquiv_symm {n : ℕ}
+     (s : C(StdSimplex ℝ (Fin (n + 1)), X))
+     (σ : Equiv.Perm (Fin (n + 1))) :
+-    singularSubdivision ((TopCat.toSSetObjEquiv _ (op ⦋n⦌)).symm s) σ =
+-      (TopCat.toSSetObjEquiv _ (op ⦋n⦌)).symm
++    singularSubdivision ((singularCoordinates _ (op ⦋n⦌)).symm s) σ =
++      (singularCoordinates _ (op ⦋n⦌)).symm
+         (s.comp (affineToContinuousMap
+           (affineSubdivision
+             (ConvexSpace.AffineMap.id (StdSimplex ℝ (Fin (n + 1)))) σ))) :=
+-  rfl
++  by simp [singularSubdivision]
+ 
+ @[simp]
+ lemma singularSubdivision_zero
+     (s : TopCat.toSSet.obj X _⦋0⦌) (σ : Equiv.Perm (Fin 1)) :
+     singularSubdivision s σ = s := by
+   obtain ⟨x, rfl⟩ := TopCat.toSSetObj₀Equiv.symm.surjective s
+-  apply (TopCat.toSSetObjEquiv _ _).injective
++  apply (singularCoordinates _ _).injective
+   simp [singularSubdivision, affineSubdivision_fin_one]
+ 
+ lemma singularSubdivision_range_subset {n : ℕ}
+     (s : TopCat.toSSet.obj X _⦋n⦌)
+     (σ : Equiv.Perm (Fin (n + 1))) :
+-    Set.range (TopCat.toSSetObjEquiv _ _ (singularSubdivision s σ)) ⊆
+-      Set.range (TopCat.toSSetObjEquiv _ _ s) := by
+-  obtain ⟨s, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective s
++    Set.range (singularCoordinates _ _ (singularSubdivision s σ)) ⊆
++      Set.range (singularCoordinates _ _ s) := by
++  obtain ⟨s, rfl⟩ := (singularCoordinates _ _).symm.surjective s
+   simp only [singularSubdivision_toSSetObjEquiv_symm, Equiv.apply_symm_apply,
+     ContinuousMap.coe_comp]
+   exact Set.range_comp_subset_range _ _
+@@ -488,8 +544,8 @@
+     (σ : Equiv.Perm (Fin (n + 1))) :
+     singularSubdivision ((TopCat.toSSet.map f).app _ s) σ =
+       (TopCat.toSSet.map f).app _ (singularSubdivision s σ) := by
+-  obtain ⟨s, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective s
+-  apply (TopCat.toSSetObjEquiv _ _).injective
++  obtain ⟨s, rfl⟩ := (singularCoordinates _ _).symm.surjective s
++  apply (singularCoordinates _ _).injective
+   ext x
+   rfl
+ 
+@@ -530,8 +586,8 @@
+     (s : C(StdSimplex ℝ (Fin (n + 1)), X))
+     (σ : Fin k → Equiv.Perm (Fin (n + 1))) :
+     singularSubdivisionIter
+-        ((TopCat.toSSetObjEquiv _ (op ⦋n⦌)).symm s) σ =
+-      (TopCat.toSSetObjEquiv _ (op ⦋n⦌)).symm
++        ((singularCoordinates _ (op ⦋n⦌)).symm s) σ =
++      (singularCoordinates _ (op ⦋n⦌)).symm
+         (s.comp (affineToContinuousMap
+           (affineSubdivisionIter
+             (ConvexSpace.AffineMap.id _) σ))) := by
+@@ -552,8 +608,8 @@
+ lemma singularSubdivisionIter_range_subset {n k : ℕ}
+     (s : TopCat.toSSet.obj X _⦋n⦌)
+     (σ : Fin k → Equiv.Perm (Fin (n + 1))) :
+-    Set.range (TopCat.toSSetObjEquiv _ _ (singularSubdivisionIter s σ)) ⊆
+-      Set.range (TopCat.toSSetObjEquiv _ _ s) := by
++    Set.range (singularCoordinates _ _ (singularSubdivisionIter s σ)) ⊆
++      Set.range (singularCoordinates _ _ s) := by
+   induction k with
+   | zero => simp
+   | succ k ih =>
+@@ -580,7 +636,7 @@
+       singularSubdivisionIter ((TopCat.toSSet.obj X).δ i s) σ =
+         (TopCat.toSSet.obj X).δ i' (singularSubdivisionIter s σ') := by
+   obtain ⟨s, rfl⟩ :=
+-    (TopCat.toSSetObjEquiv _ (op ⦋n + 1⦌)).symm.surjective s
++    (singularCoordinates _ (op ⦋n + 1⦌)).symm.surjective s
+   obtain ⟨σ', i', h⟩ := affineSubdivisionIter_face
+     (K := ℝ) (ConvexSpace.AffineMap.id _) i σ
+   refine ⟨σ', i', ?_⟩
+@@ -616,7 +672,7 @@
+     singularSubdivision (universalSingularSimplex.{w} n) σ =
+       universalSingularOfAffine.{w} n n
+         (affineSubdivision (ConvexSpace.AffineMap.id _) σ) := by
+-  apply (TopCat.toSSetObjEquiv _ _).injective
++  apply (singularCoordinates _ _).injective
+   ext x
+   rfl
+ 
+@@ -637,6 +693,16 @@
+     iota_singularChainMap, iota_affineToUniversalSingularChainMap,
+     affineMapToSSet_app]
+   congr 1
++  apply (TopCat.toSSetObjEquiv _ _).injective
++  ext x
++  apply ULift.ext
++  apply (simplexCoordinates (n+1)).injective
++  change simplexCoordinates (n+1) ((simplexCoordinates (n+1)).symm _) = simplexCoordinates (n+1) (stdSimplex.map i.succAbove _)
++  rw [Homeomorph.apply_symm_apply, simplexCoordinates_map]
++  change StdSimplex.map i.succAbove (s (simplexCoordinates m x)) =
++    StdSimplex.map i.succAbove (simplexCoordinates n ((simplexCoordinates n).symm _))
++  rw [Homeomorph.apply_symm_apply]
++  rfl
+ 
+ set_option backward.defeqAttrib.useBackward true in
+ set_option backward.isDefEq.respectTransparency false in
+--- a/Hatcher/Excision/SubdivisionDiameter.lean
++++ b/Hatcher/Excision/SubdivisionDiameter.lean
+@@ -22,6 +22,53 @@
+ 
+ open Convexity
+ 
++namespace Convexity.StdSimplex
++variable {R X Y : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
++open Classical in
++lemma mem_range_map_iff
++    (f : X → Y) (s : StdSimplex R Y) :
++    s ∈ Set.range (map f) ↔ ∀ (x : Y), x ∉ Set.range f → s.weights x = 0 := by
++  refine ⟨?_, fun h ↦ ?_⟩
++  · rintro ⟨s, rfl⟩
++    intro x hx
++    simpa using Finsupp.mapDomain_of_notMem_range s.weights x hx
++  · have (i : s.weights.support) : ∃ (m : X), f m = i := by grind
++    choose m hm using this
++    refine ⟨{
++      weights := ∑ (y : s.weights.support), .single (m y) (s.weights y)
++      nonneg x := by
++        simp only [Finsupp.coe_finsetSum, Finset.sum_apply,
++          Finsupp.coe_zero, Pi.zero_apply]
++        refine Finset.sum_nonneg fun y ↦ ?_
++        obtain rfl | hy := eq_or_ne (m y) x <;> simp [*]
++      total := by
++        rw [← Finsupp.sum_finsetSum_index (by simp) (by simp), ← s.total]
++        conv_rhs => dsimp [Finsupp.sum]; rw [← Finset.sum_attach]
++        congr
++        ext
++        simp }, ?_⟩
++    ext y
++    by_cases hy : y ∈ s.weights.support
++    · simp only [Finset.univ_eq_attach, weights_map, Finsupp.mapDomain, Finsupp.sum_apply]
++      rw [← Finsupp.sum_finsetSum_index (by simp) (by simp),
++        Finset.sum_eq_single ⟨y, hy⟩ ?_ (by simp)]
++      · simp [hm]
++      · intro z hz hz'
++        simp only [hm, Finsupp.single_zero, Finsupp.coe_zero, Pi.zero_apply,
++          Finsupp.sum_single_index]
++        aesop
++    · rw [Finsupp.notMem_support_iff] at hy
++      rw [hy]
++      refine Finsupp.mapDomain_of_not_mem_image_support ?_
++      simp only [Finset.univ_eq_attach, Set.mem_image, SetLike.mem_coe, Finsupp.mem_support_iff,
++        Finsupp.coe_finsetSum, Finset.sum_apply, ne_eq, not_exists, not_and]
++      intro x hx rfl
++      refine hx (Finset.sum_eq_zero (fun z hz ↦ Finsupp.single_eq_of_ne ?_))
++      intro rfl
++      simp only [hm, ← Finsupp.notMem_support_iff] at hy
++      exact hy z.prop
++
++end Convexity.StdSimplex
+ namespace Hatcher.Excision
+ 
+ lemma self_div_succ_mono (a b : ℝ) (h : a ≤ b) (ha : 0 ≤ a := by positivity) :
+--- a/Hatcher/Excision/SmallSimplices.lean
++++ b/Hatcher/Excision/SmallSimplices.lean
+@@ -25,6 +25,27 @@
+ 
+ open AlgebraicTopology CategoryTheory Limits Simplicial Opposite Convexity
+ 
++open Hatcher.Simplex
++lemma CompactSpace.lebesgue_number_lemma {X : Type*} [MetricSpace X] [CompactSpace X]
++    {ι : Type*} (U : ι → Set X) (hU : ∀ i, IsOpen (U i)) (hU' : ⋃ i, U i = Set.univ) :
++    ∃ ε > 0, ∀ (S : Set X) (_ : S.Nonempty) (_ : Metric.diam S ≤ ε), ∃ (i : ι), S ⊆ U i := by
++  obtain ⟨δ, hδ, hδ'⟩ := lebesgue_number_lemma_of_metric isCompact_univ hU (by simp [hU'])
++  refine ⟨δ / 2, by simpa, fun S ⟨x, hx⟩ hS₂ ↦ ?_⟩
++  obtain ⟨i, hi⟩ := hδ' x (by simp)
++  refine ⟨i, fun s hs ↦ hi ?_⟩
++  simp only [Metric.mem_ball]
++  refine lt_of_le_of_lt (Metric.dist_le_diam_of_mem' ?_ hs hx)
++    (lt_of_le_of_lt hS₂ (by simpa))
++  simpa only [← Metric.isBounded_iff_ediam_ne_top] using
++    Metric.isBounded_of_compactSpace
++
++set_option backward.isDefEq.respectTransparency false
++namespace Convexity
++lemma IsAffineMap.pi {R X ι : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
++    [ConvexSpace R X] {Y : ι → Type*} [∀ i, ConvexSpace R (Y i)] {f : X → ∀ i, Y i}
++    (hf : ∀ i, IsAffineMap R (f · i)) : IsAffineMap R f where
++  map_sConvexComb w := by ext; simp [(hf _).map_sConvexComb, sConvexComb_map]
++end Convexity
+ namespace Hatcher.Excision
+ 
+ universe w
+@@ -42,16 +63,15 @@
+ lemma mem_smallSubcomplexOfSet_iff (V : Set X) {n : ℕ}
+     (s : TopCat.toSSet.obj X _⦋n⦌) :
+     s ∈ (smallSubcomplexOfSet V).obj _ ↔
+-      Set.range (TopCat.toSSetObjEquiv _ _ s) ⊆ V := by
++      Set.range (singularCoordinates _ _ s) ⊆ V := by
+   simp only [smallSubcomplexOfSet, Subfunctor.range_obj, Set.mem_range]
+   refine ⟨?_, fun h ↦ ?_⟩
+   · rintro ⟨s, rfl⟩
+-    obtain ⟨f, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective s
+-    change Set.range (Subtype.val ∘ f) ⊆ V
++    obtain ⟨f, rfl⟩ := (singularCoordinates _ _).symm.surjective s
+     rintro _ ⟨u, rfl⟩
+-    simp
+-  · obtain ⟨f, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective s
+-    exact ⟨(TopCat.toSSetObjEquiv _ _).symm
++    exact (f _).property
++  · obtain ⟨f, rfl⟩ := (singularCoordinates _ _).symm.surjective s
++    exact ⟨(singularCoordinates _ _).symm
+       ⟨fun x ↦ ⟨f x, h (by simp)⟩, by fun_prop⟩, rfl⟩
+ 
+ lemma smallSubcomplexOfSet_inter (V₁ V₂ : Set X) :
+@@ -80,7 +100,7 @@
+ lemma mem_smallSubcomplex_iff {n : ℕ}
+     (s : TopCat.toSSet.obj X _⦋n⦌) :
+     s ∈ (smallSubcomplex U).obj _ ↔
+-      ∃ i, Set.range (TopCat.toSSetObjEquiv _ _ s) ⊆ U i := by
++      ∃ i, Set.range (singularCoordinates _ _ s) ⊆ U i := by
+   simp only [smallSubcomplex, Subfunctor.iSup_obj, Set.mem_iUnion,
+     mem_smallSubcomplexOfSet_iff]
+ 
+@@ -92,13 +112,13 @@
+           (TopCat.ofHom ⟨Subtype.val, by fun_prop⟩)).app _ t = s := by
+   rw [mem_smallSubcomplex_iff]
+   refine exists_congr (fun i ↦ ⟨fun h ↦ ?_, ?_⟩)
+-  · obtain ⟨f, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective s
+-    exact ⟨(TopCat.toSSetObjEquiv _ _).symm
++  · obtain ⟨f, rfl⟩ := (singularCoordinates _ _).symm.surjective s
++    exact ⟨(singularCoordinates _ _).symm
+       ⟨fun x ↦ ⟨f x, h (by simp)⟩, by fun_prop⟩, rfl⟩
+   · rintro ⟨t, rfl⟩
+-    obtain ⟨t, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective t
++    obtain ⟨t, rfl⟩ := (singularCoordinates _ _).symm.surjective t
+     rintro _ ⟨x, rfl⟩
+-    exact (t x).prop
++    exact (t _).prop
+ 
+ lemma singularSubdivision_mem_smallSubcomplex {n : ℕ}
+     (s : TopCat.toSSet.obj X _⦋n⦌)
+@@ -188,7 +208,7 @@
+   toFun s := s.weights
+   isAffineMap_toFun :=
+     IsAffineMap.pi (fun i ↦
+-      (StdSimplex.isAffineMap_weights ℝ (Fin (n + 1))).finsuppEval i)
++      Finsupp.isAffineMap_eval.comp (StdSimplex.isAffineMap_weights ℝ (Fin (n + 1))))
+ 
+ /-- Every singular simplex becomes small after a simplex-dependent finite
+ number of barycentric subdivisions. -/
+@@ -196,7 +216,7 @@
+     (hU : SmallSimplicesCondition U) {n : ℕ}
+     (s : TopCat.toSSet.obj X _⦋n⦌) :
+     ∃ k, IteratedSubdivisionIsSmall U s k := by
+-  obtain ⟨f, rfl⟩ := (TopCat.toSSetObjEquiv _ _).symm.surjective s
++  obtain ⟨f, rfl⟩ := (singularCoordinates _ _).symm.surjective s
+   let V (i : ι) : Set (StdSimplex ℝ (Fin (n + 1))) :=
+     f ⁻¹' (interior (U i))
+   let α : StdSimplex ℝ (Fin (n + 1)) ≃ₜ
+@@ -211,6 +231,7 @@
+     (by
+       simp [V', V, ← Set.image_iUnion, ← Set.preimage_iUnion,
+         hU.iUnion_interior])
++  let _ : Nonempty (StdSimplex ℝ (Fin (n+1))) := ⟨.single 0⟩
+   let s₀ := ConvexSpace.AffineMap.id (R := ℝ)
+     (StdSimplex ℝ (Fin (n + 1)))
+   suffices ∃ k, ∀ σ : Fin k → Equiv.Perm (Fin (n + 1)),
+@@ -224,8 +245,13 @@
+         have hdiam := hk σ
+         dsimp [diam, Metric.diam] at hdiam ⊢
+         rw [Set.range_comp, ← isometry_subtype_coe.ediam_image]
+-        convert hdiam
+-        aesop)
++        convert hdiam <;> first | rfl | (
++          ext y
++          constructor
++          · rintro ⟨_, ⟨_, ⟨x, rfl⟩, rfl⟩, rfl⟩
++            exact ⟨x, rfl⟩
++          · rintro ⟨x, rfl⟩
++            exact ⟨_, ⟨_, ⟨x, rfl⟩, rfl⟩, rfl⟩))
+     refine ⟨i, ?_⟩
+     rintro _ ⟨x, rfl⟩
+     refine interior_subset ?_
+--- a/Hatcher/Excision/SmallChainEquivalence.lean
++++ b/Hatcher/Excision/SmallChainEquivalence.lean
+@@ -30,12 +30,22 @@
+ open AlgebraicTopology CategoryTheory Limits HomologicalComplex Simplicial
+   Opposite
+ 
++set_option backward.isDefEq.respectTransparency false
++
+ namespace Hatcher.Excision
+ 
+ universe w v u
+ 
+ variable {C : Type u} [Category.{v} C] [Preadditive C]
+   [HasCoproducts.{w} C]
++
++private lemma nullHomotopicMap_sub {ι : Type*} {c : ComplexShape ι}
++    {K L : HomologicalComplex C c} (h₁ h₂ : ∀ i j, K.X i ⟶ L.X j) :
++    Homotopy.nullHomotopicMap (h₁ - h₂) =
++      Homotopy.nullHomotopicMap h₁ - Homotopy.nullHomotopicMap h₂ := by
++  ext
++  simp [Homotopy.nullHomotopicMap]
++  abel
+ 
+ section KernelSupport
+ 
+@@ -69,14 +79,14 @@
+         · obtain ⟨a, rfl⟩ := hb
+           aesop
+         · dsimp [sigmaConstCokernelCofork]
+-          rw [Preadditive.comp_add, Sigma.ι_comp_desc_assoc,
+-            dite_eq_right hb, Sigma.ι_comp_desc_assoc,
+-            dite_eq_left (by simpa using hb)]
++          rw [Preadditive.comp_add, Sigma.ι_desc_assoc,
++            dif_neg hb, Sigma.ι_desc_assoc,
++            dif_pos (by simpa using hb)]
+           simp }
+ 
+ private noncomputable def splittingSigmaConstCokernelShortComplex'
+     {c : CokernelCofork
+-      (Sigma.map' (f := fun (_ : β) ↦ R) (g := fun (_ : α) ↦ R)
++      (Sigma.map' (f := fun (_ : α) ↦ R) (g := fun (_ : β) ↦ R)
+         f (fun _ ↦ 𝟙 R))}
+     (hc : IsColimit c) :
+     (ShortComplex.mk _ _ c.condition).Splitting :=
+@@ -184,7 +194,7 @@
+     (s : TopCat.toSSet.obj X _⦋n⦌) (k : ℕ) :
+     IteratedSubdivisionIsSmall U s k ↔
+       smallestSubdivisionDepth hU s ≤ k :=
+-  ⟨fun h ↦ WellFoundedLT.min_le h,
++  ⟨fun h ↦ Nat.lt_wfRel.wf.min_le (s := Set.ofPred (IteratedSubdivisionIsSmall U s)) h,
+     fun h ↦ (iteratedSubdivisionIsSmall_smallestDepth hU s).of_le h⟩
+ 
+ private lemma smallestSubdivisionDepth_eq_zero_iff
+@@ -223,7 +233,7 @@
+       iotaSingularChain X x ≫
+         (singularChainHomotopyIdSubdivisionIter X R
+           (smallestSubdivisionDepth hU x)).hom n (n + 1) :=
+-  Sigma.ι_comp_desc ..
++  Sigma.ι_desc ..
+ 
+ /-- The degree-indexed form of Hatcher's variable-depth homotopy. -/
+ private noncomputable def smallRetractionHomotopy (R : C) (n m : ℕ) :
+@@ -383,7 +393,7 @@
+           (smallRetractionHomotopy hU R -
+             (singularChainHomotopyIdSubdivisionIter X R
+               (smallestSubdivisionDepth hU x)).hom)).f (n + 1) := by
+-      simp [smallRetractionEndomorphism_eq_sub,
++      simp [smallRetractionEndomorphism_eq_sub, nullHomotopicMap_sub,
+         (singularChainHomotopyIdSubdivisionIter X R
+           (smallestSubdivisionDepth hU x)).eq_sub_nullHomotopicMap]
+     _ = iotaSingularChain X x ≫
+--- a/Hatcher/Singular/PointQuotientTopology.lean
++++ b/Hatcher/Singular/PointQuotientTopology.lean
+@@ -65,7 +65,7 @@
+       rw [← colimit.w (span P.map (pointQuotientCollapse P)) WalkingSpan.Hom.fst]
+       change IsOpen (P.map ⁻¹' (pointQuotientProjection P ⁻¹' s))
+       exact hs'
+-    · simpa [pointQuotientProjection, pointQuotient] using hs
++    · exact hs
+     · by_cases hmem :
+           colimit.ι (span P.map (pointQuotientCollapse P)) WalkingSpan.right PUnit.unit ∈ s
+       · have heq :
+@@ -73,8 +73,7 @@
+               Set.univ := by
+           ext u
+           cases u
+-          simp only [Set.mem_preimage, Set.mem_univ, iff_true]
+-          exact hmem
++          exact ⟨fun _ => Set.mem_univ _, fun _ => hmem⟩
+         rw [heq]
+         exact isOpen_univ
+       · have heq :
+@@ -82,7 +81,7 @@
+               ∅ := by
+           ext u
+           cases u
+-          simpa using hmem
++          exact ⟨fun h => (hmem h).elim, fun h => h.elim⟩
+         rw [heq]
+         exact isOpen_empty
+   · intro hs
+--- a/Hatcher/Singular/StandardSimplexZeroFaceQuotient.lean
++++ b/Hatcher/Singular/StandardSimplexZeroFaceQuotient.lean
+@@ -4,6 +4,7 @@
+ Authors: Jack McCarthy
+ -/
+ 
++import Hatcher.Excision.SubdivisionDiameter
+ import Hatcher.Singular.StandardSimplexBoundaryHorn
+ import Hatcher.Singular.PointQuotient
+ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
+--- a/Hatcher/Singular/RelativeSimplexFundamentalClass.lean
++++ b/Hatcher/Singular/RelativeSimplexFundamentalClass.lean
+@@ -60,7 +60,7 @@
+ simplex of the boundary. -/
+ def standardSimplexIdentityFaceInBoundary (n : ℕ) (i : Fin (n + 2)) :
+     (relativeSimplexSSetPair (n + 1)).left _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (standardSimplexFaceToBoundary n i)
++  (TopCat.toSSetObjEquiv _ _).symm ((standardSimplexFaceToBoundary n i).comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ /-- A nonzero face of the identity singular simplex, regarded as a singular
+ simplex of the zero horn. -/
+@@ -68,13 +68,13 @@
+     (i : Fin (n + 2)) (hi : i ≠ 0) :
+     (TopCat.toSSet.obj (TopCat.of (standardSimplexZeroHorn n))) _⦋n⦌ :=
+   (TopCat.toSSetObjEquiv _ _).symm
+-    (standardSimplexFaceToZeroHorn n i hi)
++    ((standardSimplexFaceToZeroHorn n i hi).comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ /-- The identity singular simplex, with its ambient type expressed through
+ the relative simplex pair. -/
+ def standardSimplexPairIdentitySingularSimplex (n : ℕ) :
+     (relativeSimplexSSetPair n).right _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (ContinuousMap.id _)
++  standardSimplexIdentitySingularSimplex n
+ 
+ @[simp]
+ theorem standardSimplexIdentityFaceInBoundary_map (n : ℕ)
+@@ -84,8 +84,9 @@
+       (relativeSimplexSSetPair (n + 1)).right.δ i
+         (standardSimplexPairIdentitySingularSimplex (n + 1)) := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+-  ext x
+-  rfl
++  apply ContinuousMap.ext
++  intro x
++  exact (simplexCoordinates_map i.succAbove x).symm
+ 
+ @[simp]
+ theorem standardSimplexIdentityFaceInZeroHorn_map (n : ℕ)
+@@ -96,8 +97,9 @@
+       (TopCat.toSSet.obj (TopCat.of (StandardSimplex (n + 1)))).δ i
+         (standardSimplexIdentitySingularSimplex (n + 1)) := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+-  ext x
+-  rfl
++  apply ContinuousMap.ext
++  intro x
++  exact (simplexCoordinates_map i.succAbove x).symm
+ 
+ @[simp]
+ theorem standardSimplexIdentity_zeroFace (n : ℕ) :
+@@ -159,26 +161,26 @@
+ private def boundaryHornIdentityFaceInBoundary (n : ℕ)
+     (i : Fin (n + 2)) :
+     (boundaryHornABPair n).right _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (standardSimplexFaceToBoundary n i)
++  (TopCat.toSSetObjEquiv _ _).symm ((standardSimplexFaceToBoundary n i).comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ private def boundaryHornXAIdentityFaceInBoundary (n : ℕ)
+     (i : Fin (n + 2)) :
+     (boundaryHornXAPair n).left _⦋n⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (standardSimplexFaceToBoundary n i)
++  (TopCat.toSSetObjEquiv _ _).symm ((standardSimplexFaceToBoundary n i).comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ private def boundaryHornIdentityFaceInZeroHorn (n : ℕ)
+     (i : Fin (n + 2)) (hi : i ≠ 0) :
+     (boundaryHornXBPair n).left _⦋n⦌ :=
+   (TopCat.toSSetObjEquiv _ _).symm
+-    (standardSimplexFaceToZeroHorn n i hi)
++    ((standardSimplexFaceToZeroHorn n i hi).comp ⟨simplexCoordinates n, (simplexCoordinates n).continuous⟩)
+ 
+ private def boundaryHornIdentitySingularSimplex (n : ℕ) :
+     (boundaryHornXBPair n).right _⦋n + 1⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (ContinuousMap.id _)
++  standardSimplexIdentitySingularSimplex (n + 1)
+ 
+ private def boundaryHornXAIdentitySingularSimplex (n : ℕ) :
+     (boundaryHornXAPair n).right _⦋n + 1⦌ :=
+-  (TopCat.toSSetObjEquiv _ _).symm (ContinuousMap.id _)
++  standardSimplexIdentitySingularSimplex (n + 1)
+ 
+ @[simp]
+ private theorem boundaryHornIdentityFaceInBoundary_map (n : ℕ)
+@@ -189,8 +191,9 @@
+       (boundaryHornXBPair n).right.δ i
+         (boundaryHornIdentitySingularSimplex n) := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+-  ext x
+-  rfl
++  apply ContinuousMap.ext
++  intro x
++  exact (simplexCoordinates_map i.succAbove x).symm
+ 
+ @[simp]
+ private theorem boundaryHornXAIdentityFaceInBoundary_map (n : ℕ)
+@@ -200,8 +203,9 @@
+       (boundaryHornXAPair n).right.δ i
+         (boundaryHornXAIdentitySingularSimplex n) := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+-  ext x
+-  rfl
++  apply ContinuousMap.ext
++  intro x
++  exact (simplexCoordinates_map i.succAbove x).symm
+ 
+ @[simp]
+ private theorem boundaryHornIdentityFaceInZeroHorn_map (n : ℕ)
+@@ -211,12 +215,20 @@
+       (boundaryHornXBPair n).right.δ i
+         (boundaryHornIdentitySingularSimplex n) := by
+   apply (TopCat.toSSetObjEquiv _ _).injective
+-  ext x
+-  rfl
++  apply ContinuousMap.ext
++  intro x
++  exact (simplexCoordinates_map i.succAbove x).symm
+ 
+ universe v u
+ 
+ variable {C : Type u} [Category.{v} C] [HasCoproducts.{0} C] [Abelian C]
++
++private instance : Subsingleton (StandardSimplex 0) where
++  allEq x y := by
++    apply Convexity.StdSimplex.ext
++    ext i
++    fin_cases i
++    simpa using x.total_of_fintype.trans y.total_of_fintype.symm
+ 
+ private noncomputable def standardSimplexZeroChainIso (R : C) :
+     R ≅ ((relativeSimplexSSetPair 0).right.chainComplex R).X 0 where
+@@ -227,7 +239,7 @@
+     change Sigma.ι (fun _ : (relativeSimplexSSetPair 0).right _⦋0⦌ ↦ R)
+         (standardSimplexPairIdentitySingularSimplex 0) ≫
+       Sigma.desc (fun _ ↦ 𝟙 R) = 𝟙 R
+-    rw [Sigma.ι_comp_desc]
++    rw [Sigma.ι_desc]
+   inv_hom_id := by
+     apply Sigma.hom_ext
+     intro x
+@@ -236,8 +248,10 @@
+       ext y
+       change (_ : StandardSimplex 0) = _
+       exact Subsingleton.elim _ _
+-    simp [SSet.ιChainComplex]
+-    exact (Category.comp_id _).symm
++    let i := standardSimplexPairIdentitySingularSimplex 0
++    let F := fun _ : (relativeSimplexSSetPair 0).right _⦋0⦌ ↦ R
++    change Sigma.ι F i ≫ Sigma.desc (fun _ ↦ 𝟙 R) ≫ Sigma.ι F i = Sigma.ι F i ≫ 𝟙 (∐ F)
++    rw [Sigma.ι_desc_assoc, Category.id_comp, Category.comp_id]
+ 
+ private theorem standardSimplexZero_singularBoundary_eq_zero (R : C) :
+     ((relativeSimplexSSetPair 0).right.chainComplex R).d 1 0 = 0 := by
+--- a/Hatcher/Singular/DoubleSimplexFundamentalClass.lean
++++ b/Hatcher/Singular/DoubleSimplexFundamentalClass.lean
+@@ -61,7 +61,7 @@
+   unfold standardSimplexPairIdentitySingularSimplex
+   change
+     (TopCat.toSSet.obj (TopCat.of (StandardSimplex n))).ιChainComplex
+-          ((TopCat.toSSetObjEquiv _ _).symm (ContinuousMap.id _)) ≫
++          (standardSimplexIdentitySingularSimplex n) ≫
+         (SSet.chainComplexMap
+           (TopCat.toSSet.map (doubleSimplexFirstInclusion n)) R).f n = _
+   rw [SSet.ι_chainComplexMap_f]
+@@ -78,7 +78,7 @@
+   unfold standardSimplexPairIdentitySingularSimplex
+   change
+     (TopCat.toSSet.obj (TopCat.of (StandardSimplex n))).ιChainComplex
+-          ((TopCat.toSSetObjEquiv _ _).symm (ContinuousMap.id _)) ≫
++          (standardSimplexIdentitySingularSimplex n) ≫
+         (SSet.chainComplexMap
+           (TopCat.toSSet.map (doubleSimplexSecondInclusion n)) R).f n = _
+   rw [SSet.ι_chainComplexMap_f]
+@@ -228,28 +228,10 @@
+ 
+ private theorem standardSimplex_contractibleSpace (n : ℕ) :
+     ContractibleSpace (StandardSimplex n) := by
+-  let weights : StandardSimplex n → Fin (n + 1) → ℝ :=
+-    fun x ↦ x.weights
+-  have hconv : Convex ℝ (Set.range weights) := by
+-    rw [Convexity.StdSimplex.range_toFun_comp_weights]
+-    intro f hf g hg a b ha hb hab
+-    simp only [Set.mem_inter_iff, Set.mem_iInter,
+-      Set.mem_ofPred_eq] at hf hg ⊢
+-    constructor
+-    · intro i
+-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+-      exact add_nonneg (mul_nonneg ha (hf.1 i))
+-        (mul_nonneg hb (hg.1 i))
+-    · simp_rw [Pi.add_apply, Pi.smul_apply]
+-      rwa [Finset.sum_add_distrib, ← Finset.smul_sum,
+-        ← Finset.smul_sum, hf.2, hg.2, smul_eq_mul,
+-        smul_eq_mul, mul_one, mul_one]
+-  let _ : ContractibleSpace (Set.range weights) := by
+-    exact hconv.contractibleSpace
+-      ⟨weights (Convexity.StdSimplex.single 0),
+-        ⟨Convexity.StdSimplex.single 0, rfl⟩⟩
+-  exact (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ
+-    (Fin (n + 1))).toHomeomorph.contractibleSpace
++  let _ : ContractibleSpace (stdSimplex ℝ (Fin (n + 1))) :=
++    (convex_stdSimplex ℝ (Fin (n + 1))).contractibleSpace
++      ⟨_, single_mem_stdSimplex _ (0 : Fin (n + 1))⟩
++  exact (simplexCoordinates n).symm.contractibleSpace
+ 
+ set_option backward.isDefEq.respectTransparency false in
+ /-- The explicit difference class projects to the image of the explicit
+--- a/Hatcher/Singular/DoubleSimplexSwap.lean
++++ b/Hatcher/Singular/DoubleSimplexSwap.lean
+@@ -73,10 +73,10 @@
+   ext x
+   change
+     (doubleSimplexSwapIso n).hom
+-        (doubleSimplexFirstInclusion n x) =
+-      doubleSimplexSecondInclusion n x
++        (doubleSimplexFirstInclusion n (simplexCoordinates n x)) =
++      doubleSimplexSecondInclusion n (simplexCoordinates n x)
+   exact ConcreteCategory.congr_hom
+-    (doubleSimplexFirstInclusion_swapMap n) x
++    (doubleSimplexFirstInclusion_swapMap n) (simplexCoordinates n x)
+ 
+ private theorem doubleSimplexSecondSingularSimplex_map_swap (n : ℕ) :
+     (TopCat.toSSet.map (doubleSimplexSwapIso n).hom).app _
+@@ -86,10 +86,10 @@
+   ext x
+   change
+     (doubleSimplexSwapIso n).hom
+-        (doubleSimplexSecondInclusion n x) =
+-      doubleSimplexFirstInclusion n x
++        (doubleSimplexSecondInclusion n (simplexCoordinates n x)) =
++      doubleSimplexFirstInclusion n (simplexCoordinates n x)
+   exact ConcreteCategory.congr_hom
+-    (doubleSimplexSecondInclusion_swapMap n) x
++    (doubleSimplexSecondInclusion_swapMap n) (simplexCoordinates n x)
+ 
+ universe v u
+ 
+--- a/Hatcher/Singular/StandardSimplexDisk.lean
++++ b/Hatcher/Singular/StandardSimplexDisk.lean
+@@ -27,7 +27,7 @@
+ namespace Hatcher.Simplex
+ 
+ attribute [local instance] Convexity.ConvexSpace.ofModule
+-  Convexity.IsModuleConvexSpace.of_module
++  Convexity.IsModuleConvexSpace.ofModule
+ 
+ private abbrev EuclideanModel (n : ℕ) := EuclideanSpace ℝ (Fin n)
+ 
+--- a/Hatcher/Singular/DoubleSimplexSphere.lean
++++ b/Hatcher/Singular/DoubleSimplexSphere.lean
+@@ -694,368 +694,3 @@
+   Hatcher.Simplex.doubleSimplexSwap_isoSphere_aux n
+ 
+ end Hatcher.Sphere
+-
+-
+-noncomputable section
+-
+-open AlgebraicTopology CategoryTheory Limits _root_.Topology
+-open scoped Simplicial
+-
+-namespace Hatcher.Sphere
+-
+-universe u
+-
+-private abbrev sphereLiftCoefficient : AddCommGrpCat.{u} :=
+-  AddCommGrpCat.of.{u} (ULift.{u} ℤ)
+-
+-noncomputable def sphereCoordinateUniverseLift (d : ℕ) :
+-    TopCat.sphere.{0} d ≃ₜ TopCat.sphere.{u} d := by
+-  change ULift.{0} (Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) ≃ₜ
+-    ULift.{u} (Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1)
+-  exact
+-    { toFun := fun x => ULift.up x.down
+-      invFun := fun x => ULift.up x.down
+-      left_inv := fun _ => rfl
+-      right_inv := fun _ => rfl
+-      continuous_toFun := continuous_uliftUp.comp continuous_uliftDown
+-      continuous_invFun := continuous_uliftUp.comp continuous_uliftDown }
+-
+-noncomputable def sphereSimplexLift (d r : ℕ) :
+-    (TopCat.toSSet.obj (TopCat.sphere.{0} d)) _⦋r⦌ ≃
+-      (TopCat.toSSet.obj (TopCat.sphere.{u} d)) _⦋r⦌ :=
+-  (TopCat.toSSetObjEquiv (TopCat.sphere.{0} d) (.op ⦋r⦌)).trans
+-    (((Homeomorph.refl (Convexity.StdSimplex ℝ (Fin (r + 1)))).continuousMapCongr
+-      (sphereCoordinateUniverseLift.{u} d)).trans
+-        (TopCat.toSSetObjEquiv (TopCat.sphere.{u} d) (.op ⦋r⦌)).symm)
+-
+-theorem sphereSimplexLift_face (d r : ℕ) (i : Fin (r + 2))
+-    (s : (TopCat.toSSet.obj (TopCat.sphere.{0} d)) _⦋r + 1⦌) :
+-    sphereSimplexLift.{u} d r
+-        ((TopCat.toSSet.obj (TopCat.sphere.{0} d)).δ i s) =
+-      (TopCat.toSSet.obj (TopCat.sphere.{u} d)).δ i
+-        (sphereSimplexLift.{u} d (r + 1) s) := by
+-  apply (TopCat.toSSetObjEquiv (TopCat.sphere.{u} d) (.op ⦋r⦌)).injective
+-  apply ContinuousMap.ext
+-  intro x
+-  rfl
+-
+-private abbrev sphereLiftOrdinaryComplex (d : ℕ) : ChainComplex AddCommGrpCat.{u} ℕ :=
+-  (TopCat.toSSet.obj (TopCat.sphere.{u} d)).chainComplex sphereLiftCoefficient.{u}
+-
+-private abbrev sphereLiftOldOrdinaryComplex (d : ℕ) : ChainComplex AddCommGrpCat.{u} ℕ :=
+-  (TopCat.toSSet.obj (TopCat.sphere.{0} d)).chainComplex sphereLiftCoefficient.{u}
+-
+-private noncomputable def sphereLiftXIso (d r : ℕ) :
+-    (sphereLiftOldOrdinaryComplex.{u} d).X r ≅
+-      (sphereLiftOrdinaryComplex.{u} d).X r :=
+-  Sigma.whiskerEquiv (sphereSimplexLift.{u} d r)
+-    (fun _ => Iso.refl sphereLiftCoefficient.{u})
+-
+-private theorem sphereLiftXIso_ι (d r : ℕ)
+-    (s : (TopCat.toSSet.obj (TopCat.sphere.{0} d)) _⦋r⦌) :
+-    (TopCat.toSSet.obj (TopCat.sphere.{0} d)).ιChainComplex
+-        (R := sphereLiftCoefficient.{u}) s ≫
+-        (sphereLiftXIso.{u} d r).hom =
+-      (TopCat.toSSet.obj (TopCat.sphere.{u} d)).ιChainComplex
+-        (R := sphereLiftCoefficient.{u}) (sphereSimplexLift.{u} d r s) := by
+-  simp [sphereLiftXIso, SSet.ιChainComplex, Sigma.whiskerEquiv]
+-
+-private theorem sphereLiftXIso_d (d r : ℕ) :
+-    (sphereLiftXIso.{u} d (r + 1)).hom ≫
+-        (sphereLiftOrdinaryComplex.{u} d).d (r + 1) r =
+-      (sphereLiftOldOrdinaryComplex.{u} d).d (r + 1) r ≫
+-        (sphereLiftXIso.{u} d r).hom := by
+-  let S₀ := TopCat.toSSet.obj (TopCat.sphere.{0} d)
+-  let S₁ := TopCat.toSSet.obj (TopCat.sphere.{u} d)
+-  apply SSet.chainComplex_hom_ext
+-  intro s
+-  change S₀.ιChainComplex (R := sphereLiftCoefficient.{u}) s ≫
+-      ((sphereLiftXIso.{u} d (r + 1)).hom ≫ (S₁.chainComplex _).d (r + 1) r) =
+-    S₀.ιChainComplex s ≫ ((S₀.chainComplex _).d (r + 1) r ≫
+-      (sphereLiftXIso.{u} d r).hom)
+-  rw [← Category.assoc, sphereLiftXIso_ι, SSet.ιChainComplex_d]
+-  rw [← Category.assoc, SSet.ιChainComplex_d]
+-  simp only [Preadditive.sum_comp, Preadditive.zsmul_comp]
+-  apply Finset.sum_congr rfl
+-  intro i _hi
+-  have hm := sphereLiftXIso_ι.{u} d r
+-    ((TopCat.toSSet.obj (TopCat.sphere.{0} d)).δ i s)
+-  have hf := sphereSimplexLift_face.{u} d r i s
+-  have hterm := hm.trans (congrArg
+-    (fun t : (TopCat.toSSet.obj (TopCat.sphere.{u} d)) _⦋r⦌ =>
+-      (TopCat.toSSet.obj (TopCat.sphere.{u} d)).ιChainComplex
+-        (R := sphereLiftCoefficient.{u}) t) hf)
+-  exact congrArg
+-    (fun f : sphereLiftCoefficient.{u} ⟶ (sphereLiftOrdinaryComplex.{u} d).X r =>
+-      ((-1 : ℤ) ^ i.val) • f) hterm.symm
+-
+-private theorem sphereLiftAugmentation (d : ℕ) :
+-    (sphereLiftXIso.{u} d 0).hom ≫
+-        Hatcher.Reduced.chainAugmentation sphereLiftCoefficient.{u}
+-          (TopCat.sphere.{u} d) =
+-      Hatcher.Reduced.chainAugmentation sphereLiftCoefficient.{u}
+-        (TopCat.sphere.{0} d) := by
+-  let R : AddCommGrpCat.{u} := sphereLiftCoefficient.{u}
+-  let ε₀ : (sphereLiftOldOrdinaryComplex.{u} d).X 0 ⟶ R :=
+-    Hatcher.Reduced.chainAugmentation R (TopCat.sphere.{0} d)
+-  let ε₁ : (sphereLiftOrdinaryComplex.{u} d).X 0 ⟶ R :=
+-    Hatcher.Reduced.chainAugmentation R (TopCat.sphere.{u} d)
+-  change (sphereLiftXIso.{u} d 0).hom ≫ ε₁ = ε₀
+-  apply SSet.chainComplex_hom_ext
+-  intro s
+-  let i₀ : R ⟶ (sphereLiftOldOrdinaryComplex.{u} d).X 0 :=
+-    (TopCat.toSSet.obj (TopCat.sphere.{0} d)).ιChainComplex s
+-  let i₁ : R ⟶ (sphereLiftOrdinaryComplex.{u} d).X 0 :=
+-    (TopCat.toSSet.obj (TopCat.sphere.{u} d)).ιChainComplex
+-      (sphereSimplexLift.{u} d 0 s)
+-  have hi : i₀ ≫ (sphereLiftXIso.{u} d 0).hom = i₁ := sphereLiftXIso_ι d 0 s
+-  change i₀ ≫ ((sphereLiftXIso.{u} d 0).hom ≫ ε₁) = i₀ ≫ ε₀
+-  calc
+-    _ = (i₀ ≫ (sphereLiftXIso.{u} d 0).hom) ≫ ε₁ := (Category.assoc _ _ _).symm
+-    _ = i₁ ≫ ε₁ := congrArg (fun f => f ≫ ε₁) hi
+-    _ = 𝟙 R := Hatcher.Reduced.ι_chainAugmentation R (TopCat.sphere.{u} d)
+-      (sphereSimplexLift.{u} d 0 s)
+-    _ = i₀ ≫ ε₀ := (Hatcher.Reduced.ι_chainAugmentation R (TopCat.sphere.{0} d) s).symm
+-
+-private abbrev sphereLiftAugmentedComplex (d : ℕ) : ChainComplex AddCommGrpCat.{u} ℕ :=
+-  (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{u}
+-    sphereLiftCoefficient.{u}).obj (TopCat.sphere.{u} d)
+-
+-private abbrev sphereLiftOldAugmentedComplex (d : ℕ) : ChainComplex AddCommGrpCat.{u} ℕ :=
+-  (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{0}
+-    sphereLiftCoefficient.{u}).obj (TopCat.sphere.{0} d)
+-
+-private noncomputable def sphereLiftAugmentedXIso (d : ℕ) :
+-    ∀ r : ℕ, (sphereLiftOldAugmentedComplex.{u} d).X r ≅
+-      (sphereLiftAugmentedComplex.{u} d).X r :=
+-  fun r => match r with
+-    | 0 => Iso.refl sphereLiftCoefficient.{u}
+-    | r + 1 => sphereLiftXIso.{u} d r
+-
+-/-- The actual augmentation-preserving singular-chain universe lift. -/
+-noncomputable def sphereAugmentedSpaceLiftIso (d : ℕ) :
+-    (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{0}
+-      (AddCommGrpCat.of.{u} (ULift.{u} ℤ))).obj (TopCat.sphere.{0} d) ≅
+-      (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{u}
+-        (AddCommGrpCat.of.{u} (ULift.{u} ℤ))).obj (TopCat.sphere.{u} d) :=
+-  HomologicalComplex.Hom.isoOfComponents (sphereLiftAugmentedXIso.{u} d) (by
+-    intro i j h
+-    have hij : j + 1 = i := h
+-    subst i
+-    cases j with
+-    | zero =>
+-        change (sphereLiftXIso.{u} d 0).hom ≫
+-          Hatcher.Reduced.chainAugmentation sphereLiftCoefficient.{u}
+-            (TopCat.sphere.{u} d) =
+-          Hatcher.Reduced.chainAugmentation sphereLiftCoefficient.{u}
+-            (TopCat.sphere.{0} d) ≫ 𝟙 _
+-        rw [Category.comp_id]
+-        exact sphereLiftAugmentation d
+-    | succ r => exact sphereLiftXIso_d d r)
+-
+-@[simp]
+-theorem sphereAugmentedSpaceLiftIso_f_zero (d : ℕ) :
+-    (sphereAugmentedSpaceLiftIso.{u} d).hom.f 0 =
+-      𝟙 (AddCommGrpCat.of.{u} (ULift.{u} ℤ)) := rfl
+-
+-/-- Each actual singular simplex goes to its canonical coordinate lift. -/
+-theorem sphereAugmentedSpaceLiftIso_ι (d r : ℕ)
+-    (s : (TopCat.toSSet.obj (TopCat.sphere.{0} d)) _⦋r⦌) :
+-    (TopCat.toSSet.obj (TopCat.sphere.{0} d)).ιChainComplex
+-        (R := AddCommGrpCat.of.{u} (ULift.{u} ℤ)) s ≫
+-        (sphereAugmentedSpaceLiftIso.{u} d).hom.f (r + 1) =
+-      (TopCat.toSSet.obj (TopCat.sphere.{u} d)).ιChainComplex
+-        (R := AddCommGrpCat.of.{u} (ULift.{u} ℤ)) (sphereSimplexLift.{u} d r s) :=
+-  sphereLiftXIso_ι d r s
+-
+-end Hatcher.Sphere
+-
+-noncomputable section
+-
+-namespace Hatcher.Sphere
+-
+-open AlgebraicTopology CategoryTheory CategoryTheory.Limits
+-open scoped Simplicial
+-
+-universe u
+-
+-private abbrev liftedOrderedSphereCoefficient : AddCommGrpCat.{u} :=
+-  AddCommGrpCat.of.{u} (ULift.{u} ℤ)
+-
+-private abbrev liftedOrderedSphereAugmentedComplex (k : ℕ) :
+-    ChainComplex AddCommGrpCat.{u} ℕ :=
+-  (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{u}
+-    liftedOrderedSphereCoefficient.{u}).obj (TopCat.sphere.{u} (k + 1))
+-
+-private noncomputable def liftedOrderedSphereReducedLiftIso (k : ℕ) :
+-    (Hatcher.Reduced.homologyFunctor.{0} liftedOrderedSphereCoefficient.{u} (k + 1)).obj
+-        (TopCat.sphere.{0} (k + 1)) ≅
+-      (Hatcher.Reduced.homologyFunctor.{u} liftedOrderedSphereCoefficient.{u} (k + 1)).obj
+-        (TopCat.sphere.{u} (k + 1)) :=
+-  (HomologicalComplex.homologyFunctor AddCommGrpCat.{u}
+-    (ComplexShape.down ℕ) (k + 2)).mapIso (sphereAugmentedSpaceLiftIso.{u} (k + 1))
+-
+-private noncomputable def liftedOrderedSphereChainMap (k : ℕ) :
+-    (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{0}
+-      liftedOrderedSphereCoefficient.{u}).obj (Hatcher.Simplex.doubleSimplex (k + 1)) ⟶
+-        liftedOrderedSphereAugmentedComplex.{u} k :=
+-  Hatcher.Reduced.augmentedMap liftedOrderedSphereCoefficient.{u}
+-      (Hatcher.Simplex.doubleSimplexIsoSphere (k + 1)).hom ≫
+-    (sphereAugmentedSpaceLiftIso.{u} (k + 1)).hom
+-
+-/-- The actual first ordered double-simplex map, followed by the fixed sphere
+-model and its canonical coordinate universe lift. -/
+-noncomputable def liftedOrderedSphereFirstSimplex (k : ℕ) :
+-    (TopCat.toSSet.obj (TopCat.sphere.{u} (k + 1))) _⦋k + 1⦌ :=
+-  sphereSimplexLift.{u} (k + 1) (k + 1)
+-    ((TopCat.toSSet.map (Hatcher.Simplex.doubleSimplexIsoSphere (k + 1)).hom).app
+-      (.op ⦋k + 1⦌) (Hatcher.Simplex.doubleSimplexFirstSingularSimplex (k + 1)))
+-
+-/-- The actual second ordered double-simplex map with the same fixed transports. -/
+-noncomputable def liftedOrderedSphereSecondSimplex (k : ℕ) :
+-    (TopCat.toSSet.obj (TopCat.sphere.{u} (k + 1))) _⦋k + 1⦌ :=
+-  sphereSimplexLift.{u} (k + 1) (k + 1)
+-    ((TopCat.toSSet.map (Hatcher.Simplex.doubleSimplexIsoSphere (k + 1)).hom).app
+-      (.op ⦋k + 1⦌) (Hatcher.Simplex.doubleSimplexSecondSingularSimplex (k + 1)))
+-
+-/-- The transported actual ordered cycle, with its coefficient-copy map retained. -/
+-noncomputable def liftedOrderedSphereCycle (k : ℕ) :
+-    liftedOrderedSphereCoefficient.{u} ⟶
+-      (liftedOrderedSphereAugmentedComplex.{u} k).X (k + 2) :=
+-  Hatcher.Simplex.doubleSimplexFundamentalCycle liftedOrderedSphereCoefficient.{u} (k + 1) ≫
+-    (liftedOrderedSphereChainMap.{u} k).f (k + 2)
+-
+-/-- The cycle is literally the first simplex inclusion minus the second. -/
+-theorem liftedOrderedSphereCycle_eq_difference (k : ℕ) :
+-    liftedOrderedSphereCycle.{u} k =
+-      (TopCat.toSSet.obj (TopCat.sphere.{u} (k + 1))).ιChainComplex
+-          (R := AddCommGrpCat.of.{u} (ULift.{u} ℤ))
+-          (liftedOrderedSphereFirstSimplex.{u} k) -
+-        (TopCat.toSSet.obj (TopCat.sphere.{u} (k + 1))).ιChainComplex
+-          (R := AddCommGrpCat.of.{u} (ULift.{u} ℤ))
+-          (liftedOrderedSphereSecondSimplex.{u} k) := by
+-  let R : AddCommGrpCat.{u} := liftedOrderedSphereCoefficient.{u}
+-  let S : SSet.{0} := TopCat.toSSet.obj (Hatcher.Simplex.doubleSimplex (k + 1))
+-  let T : SSet.{0} := TopCat.toSSet.obj (TopCat.sphere.{0} (k + 1))
+-  let U : SSet.{u} := TopCat.toSSet.obj (TopCat.sphere.{u} (k + 1))
+-  let f : S ⟶ T :=
+-    TopCat.toSSet.map (Hatcher.Simplex.doubleSimplexIsoSphere (k + 1)).hom
+-  let Γ := sphereAugmentedSpaceLiftIso.{u} (k + 1)
+-  let first : S _⦋k + 1⦌ := Hatcher.Simplex.doubleSimplexFirstSingularSimplex (k + 1)
+-  let second : S _⦋k + 1⦌ := Hatcher.Simplex.doubleSimplexSecondSingularSimplex (k + 1)
+-  let p : (S.chainComplex R).X (k + 1) ⟶ (T.chainComplex R).X (k + 1) :=
+-    (SSet.chainComplexMap f R).f (k + 1)
+-  let q : (T.chainComplex R).X (k + 1) ⟶ (U.chainComplex R).X (k + 1) :=
+-    Γ.hom.f (k + 2)
+-  let i₁ : R ⟶ (S.chainComplex R).X (k + 1) := S.ιChainComplex (R := R) first
+-  let i₂ : R ⟶ (S.chainComplex R).X (k + 1) := S.ιChainComplex (R := R) second
+-  let j₁ : R ⟶ (T.chainComplex R).X (k + 1) :=
+-    T.ιChainComplex (R := R) (f.app (.op ⦋k + 1⦌) first)
+-  let j₂ : R ⟶ (T.chainComplex R).X (k + 1) :=
+-    T.ιChainComplex (R := R) (f.app (.op ⦋k + 1⦌) second)
+-  let t₁ : R ⟶ (U.chainComplex R).X (k + 1) := U.ιChainComplex (R := R)
+-    (sphereSimplexLift.{u} (k + 1) (k + 1) (f.app (.op ⦋k + 1⦌) first))
+-  let t₂ : R ⟶ (U.chainComplex R).X (k + 1) := U.ιChainComplex (R := R)
+-    (sphereSimplexLift.{u} (k + 1) (k + 1) (f.app (.op ⦋k + 1⦌) second))
+-  have hfirst : i₁ ≫ p = j₁ :=
+-    SSet.ι_chainComplexMap_f (X := S) (Y := T) (f := f) (R := R) first
+-  have hsecond : i₂ ≫ p = j₂ :=
+-    SSet.ι_chainComplexMap_f (X := S) (Y := T) (f := f) (R := R) second
+-  have hfirstLift : j₁ ≫ q = t₁ := sphereAugmentedSpaceLiftIso_ι.{u}
+-    (k + 1) (k + 1) (f.app (.op ⦋k + 1⦌) first)
+-  have hsecondLift : j₂ ≫ q = t₂ := sphereAugmentedSpaceLiftIso_ι.{u}
+-    (k + 1) (k + 1) (f.app (.op ⦋k + 1⦌) second)
+-  have h₁ : i₁ ≫ (p ≫ q) = t₁ :=
+-    (Category.assoc i₁ p q).symm.trans
+-      ((congrArg (fun g : R ⟶ (T.chainComplex R).X (k + 1) ↦ g ≫ q) hfirst).trans
+-        hfirstLift)
+-  have h₂ : i₂ ≫ (p ≫ q) = t₂ :=
+-    (Category.assoc i₂ p q).symm.trans
+-      ((congrArg (fun g : R ⟶ (T.chainComplex R).X (k + 1) ↦ g ≫ q) hsecond).trans
+-        hsecondLift)
+-  change (i₁ - i₂) ≫ (p ≫ q) = t₁ - t₂
+-  exact (Preadditive.sub_comp i₁ i₂ (p ≫ q)).trans
+-    (congrArg₂ (fun a b : R ⟶ (U.chainComplex R).X (k + 1) ↦ a - b) h₁ h₂)
+-
+-/-- Differential compatibility transports the proved ordered cycle equation. -/
+-theorem liftedOrderedSphereCycle_d (k : ℕ) :
+-    liftedOrderedSphereCycle.{u} k ≫
+-        (liftedOrderedSphereAugmentedComplex.{u} k).d (k + 2) (k + 1) = 0 := by
+-  let R : AddCommGrpCat.{u} := liftedOrderedSphereCoefficient.{u}
+-  let F := liftedOrderedSphereChainMap.{u} k
+-  change (Hatcher.Simplex.doubleSimplexFundamentalCycle R (k + 1) ≫
+-    F.f (k + 2)) ≫ _ = 0
+-  rw [Category.assoc, F.comm, ← Category.assoc,
+-    Hatcher.Simplex.doubleSimplexFundamentalCycle_d R (k + 1), zero_comp]
+-
+-/-- The accepted ordered sphere class transported through the actual augmented
+-space-universe isomorphism. This definition fixes the orientation. -/
+-noncomputable def liftedOrderedSphereFundamentalClass (k : ℕ) :
+-    AddCommGrpCat.of.{u} (ULift.{u} ℤ) ⟶
+-      (Hatcher.Reduced.homologyFunctor.{u}
+-        (AddCommGrpCat.of.{u} (ULift.{u} ℤ)) (k + 1)).obj
+-          (TopCat.sphere.{u} (k + 1)) :=
+-  Hatcher.Simplex.doubleSimplexSphereFundamentalClass liftedOrderedSphereCoefficient.{u}
+-      (k + 1) ≫
+-    (liftedOrderedSphereReducedLiftIso.{u} k).hom
+-
+-/-- The transported orientation is the class of the exact lifted ordered cycle. -/
+-theorem liftedOrderedSphereFundamentalClass_eq_cycle (k : ℕ) :
+-    liftedOrderedSphereFundamentalClass.{u} k =
+-      (liftedOrderedSphereAugmentedComplex.{u} k).liftCycles
+-          (liftedOrderedSphereCycle.{u} k) (k + 1) (by simp)
+-          (liftedOrderedSphereCycle_d.{u} k) ≫
+-        (liftedOrderedSphereAugmentedComplex.{u} k).homologyπ (k + 2) := by
+-  let R : AddCommGrpCat.{u} := liftedOrderedSphereCoefficient.{u}
+-  let K : ChainComplex AddCommGrpCat.{u} ℕ :=
+-    (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{0} R).obj
+-      (Hatcher.Simplex.doubleSimplex (k + 1))
+-  let M : ChainComplex AddCommGrpCat.{u} ℕ :=
+-    (Hatcher.Reduced.augmentedSingularChainComplexFunctor.{0} R).obj
+-      (TopCat.sphere.{0} (k + 1))
+-  let L : ChainComplex AddCommGrpCat.{u} ℕ := liftedOrderedSphereAugmentedComplex.{u} k
+-  let F₁ : K ⟶ M := Hatcher.Reduced.augmentedMap R
+-    (Hatcher.Simplex.doubleSimplexIsoSphere (k + 1)).hom
+-  let F₂ : M ⟶ L := (sphereAugmentedSpaceLiftIso.{u} (k + 1)).hom
+-  let F : K ⟶ L := F₁ ≫ F₂
+-  let H : ChainComplex AddCommGrpCat.{u} ℕ ⥤ AddCommGrpCat.{u} :=
+-    HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.down ℕ) (k + 2)
+-  let c : R ⟶ K.X (k + 2) :=
+-    Hatcher.Simplex.doubleSimplexFundamentalCycle R (k + 1)
+-  have hc : c ≫ K.d (k + 2) (k + 1) = 0 :=
+-    Hatcher.Simplex.doubleSimplexFundamentalCycle_d R (k + 1)
+-  let l : R ⟶ K.cycles (k + 2) := K.liftCycles c (k + 1) (by simp) hc
+-  let r : R ⟶ L.cycles (k + 2) := L.liftCycles
+-    (liftedOrderedSphereCycle.{u} k) (k + 1) (by simp) (liftedOrderedSphereCycle_d.{u} k)
+-  let b : R ⟶ H.obj K := Hatcher.Simplex.doubleSimplexFundamentalClass R (k + 1)
+-  have hmap : (b ≫ H.map F₁) ≫ H.map F₂ = b ≫ H.map F :=
+-    (Category.assoc b (H.map F₁) (H.map F₂)).trans
+-      (congrArg (fun g : H.obj K ⟶ H.obj L ↦ b ≫ g) (H.map_comp F₁ F₂).symm)
+-  have hπ : K.homologyπ (k + 2) ≫ H.map F =
+-      HomologicalComplex.cyclesMap F (k + 2) ≫ L.homologyπ (k + 2) :=
+-    HomologicalComplex.homologyπ_naturality (φ := F) (i := k + 2)
+-  have hl : l ≫ HomologicalComplex.cyclesMap F (k + 2) = r :=
+-    HomologicalComplex.liftCycles_comp_cyclesMap (φ := F) (i := k + 2)
+-      c (k + 1) (by simp) hc
+-  have hclass : b ≫ H.map F = r ≫ L.homologyπ (k + 2) := by
+-    change (l ≫ K.homologyπ (k + 2)) ≫ H.map F = r ≫ L.homologyπ (k + 2)
+-    exact (Category.assoc l (K.homologyπ (k + 2)) (H.map F)).trans
+-      ((congrArg (fun g : K.cycles (k + 2) ⟶ L.homology (k + 2) ↦ l ≫ g) hπ).trans
+-        ((Category.assoc l (HomologicalComplex.cyclesMap F (k + 2))
+-          (L.homologyπ (k + 2))).symm.trans
+-            (congrArg (fun g : R ⟶ L.cycles (k + 2) ↦ g ≫ L.homologyπ (k + 2)) hl)))
+-  change (b ≫ H.map F₁) ≫ H.map F₂ = r ≫ L.homologyπ (k + 2)
+-  exact hmap.trans hclass
+-
+-/-- The fixed ordered difference class generates reduced sphere homology in
+-every space universe and every positive sphere dimension. -/
+-theorem liftedOrderedSphereFundamentalClass_isIso (k : ℕ) :
+-    IsIso (liftedOrderedSphereFundamentalClass.{u} k) := by
+-  change IsIso
+-    (Hatcher.Simplex.doubleSimplexSphereFundamentalClass liftedOrderedSphereCoefficient.{u}
+-        (k + 1) ≫ (liftedOrderedSphereReducedLiftIso.{u} k).hom)
+-  exact IsIso.comp_isIso'
+-    (Hatcher.Simplex.doubleSimplexSphereFundamentalClass_isIso
+-      liftedOrderedSphereCoefficient.{u} (k + 1)) (by infer_instance)
+-
+-end Hatcher.Sphere
+--- a/Hatcher/Sphere/DegreeProperties.lean
++++ b/Hatcher/Sphere/DegreeProperties.lean
+@@ -5,7 +5,6 @@
+ -/
+ 
+ import Hatcher.Sphere.Degree
+-import Hatcher.Sphere.Homology
+ import Mathlib.Algebra.Ring.Int.Units
+ import Mathlib.Topology.Homotopy.Equiv
+ 
+@@ -94,193 +93,4 @@
+     degreeEndomorphism n hn g (1 : ℤ)
+   rw [degreeEndomorphism_eq_of_homotopy n hn H]
+ 
+-/-- The degrees of the forward and inverse maps of a sphere
+-self-homotopy-equivalence multiply to one. -/
+-theorem degree_mul_degree_invFun_of_homotopyEquiv
+-    (n : ℕ) (hn : 0 < n)
+-    (e : ((TopCat.sphere.{0} n : TopCat.{0}) : Type) ≃ₕ
+-      ((TopCat.sphere.{0} n : TopCat.{0}) : Type)) :
+-    degree n hn (TopCat.ofHom e.toFun) *
+-        degree n hn (TopCat.ofHom e.invFun) =
+-      1 := by
+-  let f := TopCat.ofHom e.toFun
+-  let g := TopCat.ofHom e.invFun
+-  have H : TopCat.Homotopy (f ≫ g) (𝟙 _) := by
+-    change (e.invFun.comp e.toFun).Homotopy (ContinuousMap.id _)
+-    exact e.left_inv.some
+-  calc
+-    degree n hn f * degree n hn g = degree n hn (f ≫ g) :=
+-      (degree_comp n hn f g).symm
+-    _ = degree n hn (𝟙 _) := degree_eq_of_homotopy n hn H
+-    _ = 1 := degree_id n hn
+-
+-/-- The degree of the forward map of a sphere self-homotopy-equivalence is a
+-unit of `ℤ`. -/
+-theorem isUnit_degree_of_homotopyEquiv
+-    (n : ℕ) (hn : 0 < n)
+-    (e : ((TopCat.sphere.{0} n : TopCat.{0}) : Type) ≃ₕ
+-      ((TopCat.sphere.{0} n : TopCat.{0}) : Type)) :
+-    IsUnit (degree n hn (TopCat.ofHom e.toFun)) :=
+-  IsUnit.of_mul_eq_one
+-    (degree n hn (TopCat.ofHom e.invFun))
+-    (degree_mul_degree_invFun_of_homotopyEquiv n hn e)
+-
+-/-- The degree of a sphere homeomorphism is a unit of `ℤ`. -/
+-theorem isUnit_degree_of_homeomorph
+-    (n : ℕ) (hn : 0 < n)
+-    (e : ((TopCat.sphere.{0} n : TopCat.{0}) : Type) ≃ₜ
+-      ((TopCat.sphere.{0} n : TopCat.{0}) : Type)) :
+-    IsUnit (degree n hn (TopCat.isoOfHomeo e).hom) := by
+-  exact isUnit_degree_of_homotopyEquiv n hn e.toHomotopyEquiv
+-
+-/-- **Hatcher, degree property (d), printed page 134.** The forward map of a
+-sphere self-homotopy-equivalence has degree `1` or `-1`. -/
+-theorem degree_eq_one_or_neg_one_of_homotopyEquiv
+-    (n : ℕ) (hn : 0 < n)
+-    (e : ((TopCat.sphere.{0} n : TopCat.{0}) : Type) ≃ₕ
+-      ((TopCat.sphere.{0} n : TopCat.{0}) : Type)) :
+-    degree n hn (TopCat.ofHom e.toFun) = 1 ∨
+-      degree n hn (TopCat.ofHom e.toFun) = -1 := by
+-  obtain ⟨u, hu⟩ := isUnit_degree_of_homotopyEquiv n hn e
+-  obtain rfl | rfl := Int.units_eq_one_or u
+-  · left
+-    simpa using hu.symm
+-  · right
+-    simpa using hu.symm
+-
+-/-- In particular, a sphere homeomorphism has degree `1` or `-1`. -/
+-theorem degree_eq_one_or_neg_one_of_homeomorph
+-    (n : ℕ) (hn : 0 < n)
+-    (e : ((TopCat.sphere.{0} n : TopCat.{0}) : Type) ≃ₜ
+-      ((TopCat.sphere.{0} n : TopCat.{0}) : Type)) :
+-    degree n hn (TopCat.isoOfHomeo e).hom = 1 ∨
+-      degree n hn (TopCat.isoOfHomeo e).hom = -1 := by
+-  change degree n hn (TopCat.ofHom e.toHomotopyEquiv.toFun) = 1 ∨
+-    degree n hn (TopCat.ofHom e.toHomotopyEquiv.toFun) = -1
+-  exact degree_eq_one_or_neg_one_of_homotopyEquiv
+-    n hn e.toHomotopyEquiv
+-
+ end Hatcher.Sphere
+-
+-namespace Hatcher.Sphere
+-
+-/-- The canonical reduced suspension boundary transported to ordinary
+-homology by the positive-degree natural comparisons. -/
+-private def ordinarySphereSuspensionBoundaryIso (n : ℕ) (hn : 0 < n) :
+-    (((singularHomologyFunctor AddCommGrpCat (n + 1)).obj
+-      (AddCommGrpCat.of ℤ)).obj (TopCat.sphere.{0} (n + 1))) ≅
+-    (((singularHomologyFunctor AddCommGrpCat n).obj
+-      (AddCommGrpCat.of ℤ)).obj (TopCat.sphere.{0} n)) :=
+-  ((Hatcher.Reduced.homologyIsoOfPositiveDegree
+-    (C := AddCommGrpCat.{0}) (AddCommGrpCat.of ℤ) (n + 1)
+-    (Nat.zero_lt_succ n)).app (TopCat.sphere.{0} (n + 1))).symm ≪≫
+-    sphereSuspensionBoundaryIso n ≪≫
+-    ((Hatcher.Reduced.homologyIsoOfPositiveDegree
+-      (C := AddCommGrpCat.{0}) (AddCommGrpCat.of ℤ) n hn).app
+-        (TopCat.sphere.{0} n))
+-
+-private theorem ordinary_sphere_suspension_boundary_naturality
+-    (n : ℕ) (hn : 0 < n)
+-    (f : TopCat.sphere.{0} n ⟶ TopCat.sphere.{0} n) :
+-    ((singularHomologyFunctor AddCommGrpCat (n + 1)).obj
+-      (AddCommGrpCat.of ℤ)).map (sphereSuspensionMap n f) ≫
+-        (ordinarySphereSuspensionBoundaryIso n hn).hom =
+-      (ordinarySphereSuspensionBoundaryIso n hn).hom ≫
+-        ((singularHomologyFunctor AddCommGrpCat n).obj
+-          (AddCommGrpCat.of ℤ)).map f := by
+-  let R := AddCommGrpCat.of ℤ
+-  let H := (singularHomologyFunctor AddCommGrpCat (n + 1)).obj R
+-  let L := (singularHomologyFunctor AddCommGrpCat n).obj R
+-  let RH := Hatcher.Reduced.homologyFunctor.{0} R (n + 1)
+-  let RL := Hatcher.Reduced.homologyFunctor.{0} R n
+-  let τH := Hatcher.Reduced.homologyIsoOfPositiveDegree
+-    (C := AddCommGrpCat.{0}) R (n + 1) (Nat.zero_lt_succ n)
+-  let τL := Hatcher.Reduced.homologyIsoOfPositiveDegree
+-    (C := AddCommGrpCat.{0}) R n hn
+-  let a := τH.inv.app (TopCat.sphere.{0} (n + 1))
+-  let b := (sphereSuspensionBoundaryIso n).hom
+-  let c := τL.hom.app (TopCat.sphere.{0} n)
+-  have hD : (ordinarySphereSuspensionBoundaryIso n hn).hom = a ≫ b ≫ c := by
+-    simp only [ordinarySphereSuspensionBoundaryIso, a, b, c, τH, τL, R,
+-      Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom]
+-  have ha : H.map (sphereSuspensionMap n f) ≫ a =
+-      a ≫ RH.map (sphereSuspensionMap n f) :=
+-    τH.inv.naturality (sphereSuspensionMap n f)
+-  have hb : RH.map (sphereSuspensionMap n f) ≫ b = b ≫ RL.map f :=
+-    sphere_suspension_boundary_naturality n f
+-  have hc : RL.map f ≫ c = c ≫ L.map f := τL.hom.naturality f
+-  rw [hD]
+-  change H.map (sphereSuspensionMap n f) ≫ (a ≫ b ≫ c) =
+-    (a ≫ b ≫ c) ≫ L.map f
+-  calc
+-    H.map (sphereSuspensionMap n f) ≫ (a ≫ b ≫ c) =
+-        (H.map (sphereSuspensionMap n f) ≫ a) ≫ (b ≫ c) :=
+-      (Category.assoc (H.map (sphereSuspensionMap n f)) a (b ≫ c)).symm
+-    _ = (a ≫ RH.map (sphereSuspensionMap n f)) ≫ (b ≫ c) :=
+-      congrArg (fun t => t ≫ (b ≫ c)) ha
+-    _ = a ≫ (RH.map (sphereSuspensionMap n f) ≫ b) ≫ c := by
+-      simp only [Category.assoc]
+-    _ = a ≫ (b ≫ RL.map f) ≫ c :=
+-      congrArg (fun t => a ≫ t ≫ c) hb
+-    _ = (a ≫ b) ≫ (RL.map f ≫ c) := by simp only [Category.assoc]
+-    _ = (a ≫ b) ≫ (c ≫ L.map f) := congrArg (fun t => (a ≫ b) ≫ t) hc
+-    _ = (a ≫ b ≫ c) ≫ L.map f := by simp only [Category.assoc]
+-
+-/-- Every additive endomorphism of the actual integer object is its scalar
+-map, determined by the image of `1`. -/
+-private theorem integer_endomorphism_eq_as_hom
+-    (g : AddCommGrpCat.of ℤ ⟶ AddCommGrpCat.of ℤ) :
+-    g = AddCommGrpCat.asHom (g (1 : ℤ)) := by
+-  apply AddCommGrpCat.int_hom_ext
+-  change g (1 : ℤ) = (1 : ℤ) • g (1 : ℤ)
+-  simp
+-
+-private theorem integer_endomorphisms_commute
+-    (g h : AddCommGrpCat.of ℤ ⟶ AddCommGrpCat.of ℤ) : g ≫ h = h ≫ g := by
+-  have hg := integer_endomorphism_eq_as_hom g
+-  have hh := integer_endomorphism_eq_as_hom h
+-  calc
+-    g ≫ h = AddCommGrpCat.asHom (g (1 : ℤ)) ≫
+-        AddCommGrpCat.asHom (h (1 : ℤ)) :=
+-      congrArg₂ (fun a b : AddCommGrpCat.of ℤ ⟶ AddCommGrpCat.of ℤ => a ≫ b) hg hh
+-    _ = AddCommGrpCat.asHom (h (1 : ℤ)) ≫
+-        AddCommGrpCat.asHom (g (1 : ℤ)) := by
+-      apply AddCommGrpCat.int_hom_ext
+-      change ((1 : ℤ) • g (1 : ℤ)) • h (1 : ℤ) =
+-        ((1 : ℤ) • h (1 : ℤ)) • g (1 : ℤ)
+-      simpa only [one_zsmul, Int.zsmul_eq_mul] using
+-        mul_comm (g (1 : ℤ)) (h (1 : ℤ))
+-    _ = h ≫ g :=
+-      (congrArg₂ (fun a b : AddCommGrpCat.of ℤ ⟶ AddCommGrpCat.of ℤ => a ≫ b) hh hg).symm
+-
+-/-- **Hatcher, Proposition 2.33 (printed page 137).** The genuine suspension
+-preserves the ordered ordinary integral degree. Naturality gives conjugate
+-integer endomorphisms commuting with the actual boundary isomorphism, which
+-can be cancelled without choosing its sign. -/
+-theorem sphere_suspension_preserves_degree (n : ℕ) (hn : 0 < n)
+-    (f : TopCat.sphere.{0} n ⟶ TopCat.sphere.{0} n) :
+-    degree (n + 1) (Nat.zero_lt_succ n) (sphereSuspensionMap n f) =
+-      degree n hn f := by
+-  let R := AddCommGrpCat.of ℤ
+-  let H := (singularHomologyFunctor AddCommGrpCat (n + 1)).obj R
+-  let L := (singularHomologyFunctor AddCommGrpCat n).obj R
+-  let OH := integralSphereHomologyIso (n + 1) (Nat.zero_lt_succ n)
+-  let OL := integralSphereHomologyIso n hn
+-  let D := ordinarySphereSuspensionBoundaryIso n hn
+-  let K : AddCommGrpCat.of ℤ ≅ AddCommGrpCat.of ℤ := OH.symm ≪≫ D ≪≫ OL
+-  have hD : H.map (sphereSuspensionMap n f) ≫ D.hom = D.hom ≫ L.map f :=
+-    ordinary_sphere_suspension_boundary_naturality n hn f
+-  have hConj : degreeEndomorphism (n + 1) (Nat.zero_lt_succ n)
+-      (sphereSuspensionMap n f) ≫ K.hom =
+-      K.hom ≫ degreeEndomorphism n hn f := by
+-    simpa only [degreeEndomorphism, K, OH, OL, H, L, R,
+-      Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_assoc] using
+-        congrArg (fun t => OH.inv ≫ t ≫ OL.hom) hD
+-  have hEq : degreeEndomorphism (n + 1) (Nat.zero_lt_succ n)
+-      (sphereSuspensionMap n f) = degreeEndomorphism n hn f :=
+-    (cancel_mono K.hom).1
+-      (hConj.trans (integer_endomorphisms_commute K.hom
+-        (degreeEndomorphism n hn f)))
+-  exact congrArg (fun g : AddCommGrpCat.of ℤ ⟶ AddCommGrpCat.of ℤ => g (1 : ℤ)) hEq
+-
+-end Hatcher.Sphere

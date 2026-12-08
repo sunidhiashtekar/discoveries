@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-07T22:19:45.751770+00:00",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "hatcher_commit": "27393b34e0dcabac69b9f35f8f5b5e66e10e98ec",
+  "new_mathlib_source_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "target": "type_of% @OMA.S_mo_220619.main",
+  "verified_support_modules": 65,
+  "axiom_report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "status": "Local modular proof. The official whole-proof submission requires a single Lean file using only permitted imports.",
+  "sha256": {
+    "Geometry433.lean": "2c6b7e3704a11bcf6f53e1065227179bebde0f2f9c4762fe5d60e2535179a809",
+    "Root433.lean": "6f7073812c7de30a4b9b8c0a309b555505d7d7c0b6da84a4313dd32b2d440b10",
+    "lean-4.33.1.patch": "d929393126c3300a42b203d15f309cdb971ed191f56f43cebc9e6c4453a725c6",
+    "modules.txt": "f71f3759c13d460077f4f7e6d5602b77088e734698efb6c082c324ba1ce0ac3f",
+    "statement": "c5d4d6d2bc85aa937db3a28152489f4165b2aa51802666d3e45bcf555b2a4d02"
+  },
+  "single_file": {
+    "source": "submission-draft.lean",
+    "bytes": 516552,
+    "sha256": "5b4731d5aae308f61d33d6aaea4e30aa6e4a672019a2a0f3ce4abce4e62a1135",
+    "verdict": "submission-verdict.json",
+    "static_gate": "passed",
+    "official_checker": "rejected: does not compile",
+    "verified_prefix": {
+      "bytes": 404410,
+      "sha256": "52061300ae603dd761a87ad0e1cb2aeff3ba27dad4cd9037c7561b918e33c1b9",
+      "ends_before_section": "Hatcher.Singular.DoubleSimplexFundamentalClass",
+      "hatcher_sections": 39,
+      "mathlib_backports": 9,
+      "lean_exit_code": 0
+    }
+  },
+  "clean_replay": {
+    "exit_code": 0,
+    "verified_at": "2026-12-07T22:29:08.315645+00:00",
+    "support_modules": 65,
+    "axiom_report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "script_sha256": "e997f346404e49a5e5202afd44f6fe79d1a858d2ce660e0236ca6bd759d58cb7"
+  }
+}

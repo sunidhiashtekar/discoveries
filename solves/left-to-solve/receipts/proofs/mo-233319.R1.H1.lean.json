@@ -4,9 +4,6 @@
   "problem": "mo-233319.R1.H1",
   "theorem": "OMA.solution",
   "target": "OMA.R_mo_233319_R1.H1",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "reductions/mo-233319.R1.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }

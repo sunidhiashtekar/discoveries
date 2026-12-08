@@ -4,10 +4,6 @@
   "problem": "oeis-a395970.R3",
   "theorem": "OMA.R_oeis_a395970_R3.main",
   "target": "type_of% @OMA.S_oeis_a395970.main",
-  "decl": "OMA.S_oeis_a395970.main",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "statements/oeis-a395970.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }

@@ -4,10 +4,6 @@
   "problem": "oeis-a384004.R1",
   "theorem": "OMA.R_oeis_a384004_R1.main",
   "target": "type_of% @OMA.S_oeis_a384004.main",
-  "decl": "OMA.S_oeis_a384004.main",
-  "kind": "open",
-  "polarity": "proof",
   "verdict": "accepted",
-  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-  "prerequisite": "statements/oeis-a384004.lean"
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 }
