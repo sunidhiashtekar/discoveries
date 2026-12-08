@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,url}
+\addtolength{\textheight}{2\baselineskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\D}{\mathcal D}
+\title[Intervals of sums with a consecutive-product LCM]{Long intervals of sums with a consecutive-product least common multiple}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11B13, Secondary 11A05, 11B75}
+\keywords{Least common multiple, factorial divisors, additive basis, numerical semigroup}
+\begin{document}
+\begin{abstract}
+Zhi-Wei Sun asked whether sums of exactly $k$ positive integers whose least common multiple is a product of $k$ consecutive integers fill a half-line. We show that for every sufficiently large $k$ they fill an interval from the known minimum through $\exp(c k(\log k)^2)$ for each $c<1/(2\log 2)$ with $c>0$. The proof transfers bounds for short sums of factorial divisors to products at successive starting points. With the least common multiple fixed at $k!$, we identify every missing sum between the minimum and $k\,k!$ for large $k$ as a reflected gap of a numerical semigroup. The full half-line question remains open.
+\end{abstract}
+\maketitle
+\section{The interval}
+Put $M=k!$, $M_t=t(t+1)\cdots(t+k-1)$, and let $S(k)$ be the sums of $k$ positive integers whose LCM equals some $M_t$, $t\ge1$. For $N\ge1$ let $\D(N)$ be its positive divisors. When $\omega(N)\le k$, put
+\[
+ L_k(N)=k+\sum_{p\mid N}(p^{v_p(N)}-1),\qquad L(k)=L_k(M).
+\]
+Sun conjectured that $S(k)$ contains every integer above its minimum for $k>2$ \cite{sun}. The minimum $L(k)$ and the cases $3\le k\le 7$ are established in YizhiJiao's project reduction \cite{parent}. Indeed, $k!\mid M_t$ by the binomial coefficient formula. Each prime power of $k!$ must divide at least one summand, and placing several coprime powers in one summand costs at least the sum of their individual increments above one. Taking the prime powers separately and filling the remaining slots with ones attains the bound. This also proves the formula $L_k(N)$ for a fixed LCM $N$ when $\omega(N)\le k$.
+
+For a factorial $M$, let $h(M)$ be the least number such that every $1\le r\le M$ is a sum of at most $h(M)$ distinct divisors of $M$. Our representations permit repetitions. The distinct-divisor problem supplies the upper bound used below.
+\begin{theorem}\label{main}
+Fix $\delta>0$. For sufficiently large $k$, set $b=\lceil(1+\delta)h(k!)\rceil$ and $R=\lfloor (k!)^{1/b}\rfloor-k$. Every integer in $[L(k),R^k]$ belongs to $S(k)$. In particular, for any fixed $0<c<1/(2\log 2)$, the same is true up to $\lfloor\exp(c k(\log k)^2)\rfloor$ for all sufficiently large $k$.
+\end{theorem}
+Hughes \cite{hughes} proves $h(k!)\le(2\log 2+o(1))k/\log k$. By this bound and Stirling's formula, $\liminf \log(R)/(\log k)^2\ge 1/((1+\delta)2\log 2)$. Taking $\delta$ sufficiently small gives the second assertion. Our preceding constructive Lean bound reaches $L(k)+k!/\pi(k)!-1$ at every $k\ge1$ using just $M_1$ \cite{ours}. Theorem~\ref{main} has an asymptotic hypothesis and reaches farther by using additional LCMs.
+
+\section{Padding and changing the LCM}
+\begin{lemma}\label{pad}
+Suppose $k!\mid N$, $N>1$, and every $0\le r\le N-2$ is a sum of at most $H$ divisors of $N$, the empty sum being allowed. For $H+1\le s\le k$ every $s+r$ is a sum of exactly $s$ divisors of $N$. In particular, if $k\ge H+2$, all integers in
+\[
+ [k+N-1,\ k+(k-H)(N-1)-1]
+\]
+are sums of $k$ positive integers with LCM $N$.
+\end{lemma}
+\begin{proof}
+If $r$ uses $j\le H$ terms, append $j+1$ and $s-j-1$ ones. The added terms sum to $s$, and $j+1\le k$ divides $N$. For the interval write the desired total as $k+q(N-1)+r$ with $1\le q\le k-H-1$, $0\le r<N-1$. Take $q$ copies of $N$ and use the first assertion with $s=k-q$. A copy of $N$ ensures the exact LCM.
+\end{proof}
+If $k-\omega(N)\ge H+1$, one may also reserve the $\omega(N)$ full prime powers and pad the other slots. This yields $[L_k(N),L_k(N)+N-2]$. Since $k+1\le L_k(N)\le k+N-1$ for $N>1$, the two intervals meet or are adjacent.
+
+\begin{lemma}\label{radix}
+Suppose $N=M a_1\cdots a_l$ with $1\le a_i\le M=k!$. Each $0\le u\le N$ is a sum of at most $(l+1)h(M)$ divisors of $N$.
+\end{lemma}
+\begin{proof}
+Take the successive remainders on division by $a_1,\ldots,a_l$. The digits are at most $M$, including the final quotient. Express each nonzero digit as a sum of at most $h(M)$ divisors of $M$. A term from the $i$th digit is multiplied by the product of its preceding radices. It divides $N$, since after removing this prefix there is still a factor $M$. Positional expansion gives the required sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $M=k!$ and $h=h(M)$. By Hughes's bound $h=o(k)$, and $R/k$ tends to infinity. For each $t\le R$ distribute the factors of $M$ among $t,\ldots,t+k-1$ by successive greatest common divisors. The remaining $k$ factors have product $M_t/M$, since $M\mid M_t$. Each is at most $R+k$. Group them in batches of at most $b$ factors. Every batch has product at most $(R+k)^b\le M$. By Lemma~\ref{radix} every $u\le M_t$ is a sum of at most
+\[
+ H=(\lceil k/b\rceil+1)h\le k/(1+\delta)+2h
+\]
+divisors. In particular $k-H$ grows at least linearly in $k$.
+
+We first connect the products starting at $1$ and at $k$. Both $M_1$ and $M_k$ divide $(2k)!$, so have at most $\pi(2k)=o(k)$ distinct prime factors. For large $k$ both admit the prime-power padding following Lemma~\ref{pad}. Legendre's formula and $p\le2^{p-1}$ show that each full prime power dividing $(2k)!$ is at most $p^{2k/(p-1)}\le 2^{2k}$. Hence
+\[
+ L_k(M_k)\le k+2k\,2^{2k}<M
+\]
+eventually. The initial interval for $M_1$ therefore reaches the start of the interval for $M_k$, which in turn covers through $k+M_k-1$.
+
+For $k\le t<R$ we have $M_{t+1}/M_t=(t+k)/t\le2$. Since $k-H\ge3$ and $M_t\ge2$, we have $(k-H)(M_t-1)\ge M_{t+1}-1$. Thus the intervals in Lemma~\ref{pad} meet or are adjacent from $t=k$ through $t=R$. The last interval reaches beyond $M_R\ge R^k$.
+\end{proof}
+
+The proof displays its dependence on $h$ explicitly. Two examples are
+\begin{align*}
+ h(k!)&=O((\log k)^9) &&\Longrightarrow &\log(R^k)&\gg k^2/(\log k)^8,\\
+ h(k!)&=O((\log k)^3\log\log k) &&\Longrightarrow &\log(R^k)&\gg \frac{k^2}{(\log k)^2\log\log k}.
+\end{align*} Recent preprints report these respective inputs \cite{hhkk,vinnor}; the numerical constant in Theorem~\ref{main} uses the published result of Hughes alone.
+
+\section{The missing sums for a fixed factorial}
+Fix $M=k!$ and write $T_k$ for sums of $k$ positive integers of LCM exactly $M$. Let $\Gamma_M$ be the additive semigroup, containing zero, generated by $M-d$ for the proper divisors $d\mid M$. For $k\ge3$ this semigroup contains $M-1$ and $M=2(M-M/2)$, so it has finitely many positive gaps. Denote the largest gap by $F_M$. Upper-end exceptions of iterated sumsets are classically described by reflected semigroups \cite{gw}. Here the number of summands and the set of generators both vary, and we impose an exact LCM.
+
+\begin{theorem}\label{fringe}
+For all sufficiently large $k$, and all $L(k)\le n\le kM$,
+\[
+                 n\in T_k\quad\Longleftrightarrow\quad kM-n\in\Gamma_M.
+\]
+Consequently the first missing integer at or above $L(k)$ is $kM-F_M$. Moreover $F_M$ is at least a constant times $M(\log k)^2$ and at most $M h(M)$ for large $k$.
+\end{theorem}
+\begin{proof}
+If $n\in T_k$, subtract each summand from $M$. Conversely, each positive generator is at least $M/2$. A deficit $g\in\Gamma_M$ with $g<kM/2$ therefore uses fewer than $k$ positive generators. Pad it by zero deficits. An unchanged summand $M$ remains, giving the prescribed LCM. The lower half from $L(k)$ through $\lceil kM/2\rceil$ is covered by the two intervals for $N=M$, $H=h(M)=o(k)$, in Lemma~\ref{pad} and the paragraph following it.
+
+Every residue modulo $M$ has a representative in $\Gamma_M$ of size at most $Mh(M)$: write its negative residue in $[0,M-1]$ as a short sum of proper divisors and subtract each from $M$. Since $M\in\Gamma_M$, every integer at least $Mh(M)$ belongs to $\Gamma_M$. In particular $F_M<kM/2$ for large $k$. We have $L(k)\le M+k-1<kM/2$, so the largest gap is reflected into the asserted range and gives its first exception.
+
+For the lower bound put $T=|\D(M)|$ and $j=\lfloor\log M/(4\log(T+1))\rfloor$. Deficits less than $(j+1)M$ use at most $2j+2$ nonzero generators. Padding by zeros counts at most $(T+1)^{2j+2}$ different values, which is less than $M$ for large $k$. In fact $\log T=O(k/\log k)$: use $1+v_p(k!)\le3k/p$ for $p\le k$, then sum $\log(3k/p)$ over primes. The sum of $\log(k/p)$ equals $\int_2^k\pi(t)\,dt/t=O(k/\log k)$ by the prime number theorem. Thus $j\gg (\log k)^2$ by Stirling's formula. The $M$ integers in $[jM,(j+1)M)$ cannot all occur in $\Gamma_M$, giving the lower bound claimed.
+\end{proof}
+
+\paragraph{Finite checks and authorship.}
+For $k=3$ through $8$, the first missing sums with LCM $k!$ are respectively $16$, $65$, $337$, $2099$, $18853$, and $154433$. The last value belongs to $S(8)$: the eight summands
+\[
+128,\ 81,\ 5,\ 7,\ 420,\ 2592,\ 60480,\ 90720
+\]
+have sum $154433$ and LCM $9!=2\cdot3\cdots9$. A bit-set dynamic program enumerates exact sums by length and LCM. Independently, a shortest-path computation gives the least semigroup representative of each residue modulo $M$, from which membership follows by adding copies of $M$. The companion code checks their agreement above the minimum at these orders; these are fixed-LCM gaps, which other products may fill. The companion Lean file verifies exact-length padding and the insertion of whole copies in Lemma~\ref{pad}. The earlier Lean contribution checks the descending-radix interval, with two independent checker receipts. Theorems~\ref{main} and~\ref{fringe} have written proofs. Both authors contributed equally to planning, discussion, ideas and prompts. OpenAI Codex assisted with proofs, source comparison, code and writing.
+\begin{thebibliography}{9}
+\bibitem{ours} S. Ashtekar, Checked descending-radix interval for MO 507228, Open Math Agents, PR 221809 (2026).
+\bibitem{gw} A. Granville and A. Walker, A tight structure theorem for sumsets, arXiv:2006.01041v2 (2021).
+\bibitem{hhkk} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, Harmonic dyadic shifts and short sums of factorial divisors, Hexagon 2611.00748v1 (2026).
+\bibitem{hughes} S. D. Hughes, Sums of distinct divisors of factorials, Integers 26 (2026), A140.
+\bibitem{sun} Z.-W. Sun, Integers of the form $x_1+\cdots+x_k$ with a consecutive-product least common multiple, MathOverflow 507228 and OEIS A392684 (2026).
+\bibitem{vinnor} vinnor, An elementary carry-free proof for Erd\H os Problem 18, Hexagon 2611.01177v1 (2026).
+\bibitem{parent} YizhiJiao and project contributors, Minimum and reductions for MO 507228, Open Math Agents, \texttt{reductions/mo-507228.R1.lean}, with prior project note 514696.
+\end{thebibliography}
+\end{document}
