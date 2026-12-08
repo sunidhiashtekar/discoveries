@@ -28,8 +28,8 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | --- | --- | --- |
 | [proofs/PierpontPrime.infinitely_many_pierpont_primes.R2.H1.lean](proofs/PierpontPrime.infinitely_many_pierpont_primes.R2.H1.lean) | Subproblem | [PR 220375](https://github.com/lefttosolve2/open-math-agents/pull/220375) |
 | [proofs/arxiv-2506.22564.R1.H2.lean](proofs/arxiv-2506.22564.R1.H2.lean) | Subproblem | Local check |
-| [proofs/arxiv-2602.20390.R2.H1.lean](proofs/arxiv-2602.20390.R2.H1.lean) | Subproblem | Local kernel check |
-| [proofs/arxiv-2602.20390.R2.H2.lean](proofs/arxiv-2602.20390.R2.H2.lean) | Subproblem | Local kernel check |
+| [proofs/arxiv-2602.20390.R2.H1.lean](proofs/arxiv-2602.20390.R2.H1.lean) | Subproblem | Local kernel check · [PR 226241](https://github.com/lefttosolve2/open-math-agents/pull/226241) |
+| [proofs/arxiv-2602.20390.R2.H2.lean](proofs/arxiv-2602.20390.R2.H2.lean) | Subproblem | Local kernel check · [PR 226241](https://github.com/lefttosolve2/open-math-agents/pull/226241) |
 | [proofs/mo-106746.R1.H1.lean](proofs/mo-106746.R1.H1.lean) | Subproblem | Local check |
 | [proofs/mo-106746.R1.H2.lean](proofs/mo-106746.R1.H2.lean) | Subproblem | Local check |
 | [proofs/mo-106746.R1.H3.lean](proofs/mo-106746.R1.H3.lean) | Subproblem | [PR 219675](https://github.com/lefttosolve2/open-math-agents/pull/219675) |
@@ -45,7 +45,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/mo-233319.R1.H1.lean](proofs/mo-233319.R1.H1.lean) | Subproblem | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
 | [proofs/mo-233319.R1.H2.lean](proofs/mo-233319.R1.H2.lean) | Subproblem | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
 | [proofs/mo-266531.R2.H1.lean](proofs/mo-266531.R2.H1.lean) | Subproblem | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
-| [proofs/mo-272816.lean](proofs/mo-272816.lean) | Full statement | Local check |
+| [proofs/mo-272816.lean](proofs/mo-272816.lean) | Full statement | Local check · [PR 226276](https://github.com/lefttosolve2/open-math-agents/pull/226276) |
 | [proofs/mo-281949.lean](proofs/mo-281949.lean) | Full statement, analytic spread under quotients | [Local checker receipt](receipts/proofs/mo-281949.lean.json). The fiber-cone map appears in [Heinzer and Kim](https://www.math.purdue.edu/~heinzer/preprints/cone19.pdf). [faddat’s earlier PR](https://github.com/lefttosolve2/open-math-agents/pull/226237) covers the same target. |
 | [proofs/mo-292129.lean](proofs/mo-292129.lean) | Full statement | [PR 220955](https://github.com/lefttosolve2/open-math-agents/pull/220955) |
 | [proofs/mo-314229.R1.H2.R1.H1.lean](proofs/mo-314229.R1.H2.R1.H1.lean) | Subproblem | [PR 224409](https://github.com/lefttosolve2/open-math-agents/pull/224409) |
@@ -106,7 +106,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/oeis-a367082.R1.H2.lean](proofs/oeis-a367082.R1.H2.lean) | Subproblem | Local check |
 | [proofs/oeis-a367082.R1.H4.lean](proofs/oeis-a367082.R1.H4.lean) | Subproblem | Local check |
 | [proofs/oeis-a372128.R1.H2.R1.H1.lean](proofs/oeis-a372128.R1.H2.R1.H1.lean) | Subproblem | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
-| [proofs/oeis-a374068.R1.H1.lean](proofs/oeis-a374068.R1.H1.lean) | Matching-product lower bound | Pinned Lean check and project lint. |
+| [proofs/oeis-a374068.R1.H1.lean](proofs/oeis-a374068.R1.H1.lean) | Matching-product lower bound | Pinned Lean check and project lint. · [PR 226314](https://github.com/lefttosolve2/open-math-agents/pull/226314) |
 | [proofs/oeis-a376338.R1.H2.R4.H2.R1.H2.lean](proofs/oeis-a376338.R1.H2.R4.H2.R1.H2.lean) | Subproblem | [PR 225610](https://github.com/lefttosolve2/open-math-agents/pull/225610) |
 | [proofs/oeis-a380414.R2.H1.lean](proofs/oeis-a380414.R2.H1.lean) | Subproblem | [PR 224728](https://github.com/lefttosolve2/open-math-agents/pull/224728) |
 | [proofs/oeis-a382261.R1.H1.lean](proofs/oeis-a382261.R1.H1.lean) | Subproblem | Local check |
@@ -115,7 +115,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/oeis-a395970.R3.H1.lean](proofs/oeis-a395970.R3.H1.lean) | Subproblem | [PR 219673](https://github.com/lefttosolve2/open-math-agents/pull/219673) |
 | [proofs/oeis-a397323.R1.H1.lean](proofs/oeis-a397323.R1.H1.lean) | Subproblem | [PR 219962](https://github.com/lefttosolve2/open-math-agents/pull/219962) |
 | [reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean](reductions/PierpontPrime.infinitely_many_pierpont_primes.R2.lean) | Reduction | [PR 220375](https://github.com/lefttosolve2/open-math-agents/pull/220375) |
-| [reductions/arxiv-2602.20390.R2.lean](reductions/arxiv-2602.20390.R2.lean) | Reduction | Official checker accepted |
+| [reductions/arxiv-2602.20390.R2.lean](reductions/arxiv-2602.20390.R2.lean) | Reduction | Official checker accepted · [PR 226241](https://github.com/lefttosolve2/open-math-agents/pull/226241) |
 | [reductions/mo-113783.R2.lean](reductions/mo-113783.R2.lean) | Reduction | [PR 225200](https://github.com/lefttosolve2/open-math-agents/pull/225200) |
 | [reductions/mo-220619.R1.lean](reductions/mo-220619.R1.lean) | Reduction | [PR 224856](https://github.com/lefttosolve2/open-math-agents/pull/224856) |
 | [reductions/mo-233319.R1.lean](reductions/mo-233319.R1.lean) | Reduction | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
@@ -205,7 +205,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a366278.R1.lean](reductions/oeis-a366278.R1.lean) | Reduction | [PR 220417](https://github.com/lefttosolve2/open-math-agents/pull/220417) |
 | [reductions/oeis-a372128.R1.H2.R1.lean](reductions/oeis-a372128.R1.H2.R1.lean) | Reduction | [PR 220149](https://github.com/lefttosolve2/open-math-agents/pull/220149) |
 | [reductions/oeis-a372975.R1.H2.R1.H1.R1.lean](reductions/oeis-a372975.R1.H2.R1.H1.R1.lean) | Reduction | [PR 219797](https://github.com/lefttosolve2/open-math-agents/pull/219797) |
-| [reductions/oeis-a374068.R1.lean](reductions/oeis-a374068.R1.lean) | Reduction to the remaining permutations | Pinned Lean check and project lint. |
+| [reductions/oeis-a374068.R1.lean](reductions/oeis-a374068.R1.lean) | Reduction to the remaining permutations | Pinned Lean check and project lint. · [PR 226314](https://github.com/lefttosolve2/open-math-agents/pull/226314) |
 | [reductions/oeis-a374242.R1.H2.R1.lean](reductions/oeis-a374242.R1.H2.R1.lean) | Reduction | [PR 226071](https://github.com/lefttosolve2/open-math-agents/pull/226071) |
 | [reductions/oeis-a375204.R3.lean](reductions/oeis-a375204.R3.lean) | Reduction | [PR 220575](https://github.com/lefttosolve2/open-math-agents/pull/220575) |
 | [reductions/oeis-a375567.R1.lean](reductions/oeis-a375567.R1.lean) | Reduction | [PR 219906](https://github.com/lefttosolve2/open-math-agents/pull/219906) |

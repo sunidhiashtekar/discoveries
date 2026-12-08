@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Logarithmic volume forms.** Determined exactly which coordinates can stay fixed in a change of variables at a crossing. For a quadratic perturbation, choosing the fewest coordinates to change can encode minimum vertex cover. [Paper and reproducible checks](manuscripts/log-crossing/README.md)
+
 - **Union-closed families.** If every set contains at least two points and no pair appears in fourteen sets, fifteen points suffice to keep all sets distinct and of size at least two. An example needs all fifteen. The paper gives the exact bound for every size and frequency. [Proof and replay](manuscripts/union-closed/README.md)
 
 - **Analytic spread under coordinate quotients.** Characterized when deleting variables lowers dimension by the number of generators removed. A four-cycle shows how the count can fail. [Paper and finite checks](manuscripts/analytic-spread/README.md)
