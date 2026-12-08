@@ -1,0 +1,82 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.55in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Simultaneous divisor identities]{Three simultaneous commutation identities\\ for the sum of divisors}
+\author{Sunidhi Ashtekar}\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}\address[Sarvesh Kapre]{Independent researcher}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 11A25, Secondary 11N36}
+\keywords{Sum of divisors, divisor function, prime factors, Chen's theorem}
+\begin{document}
+\begin{abstract}
+We prove that at least \(cX/(\log X)^2\) integers \(n\le X\) satisfy
+\(f(\sigma(n))=\sigma(f(n))\) simultaneously for the divisor count and for the prime factor counts with and without multiplicity. The three common values are fixed. In particular, this gives an unconditional infinitude result for OEIS A076361. The proof matches two explicit factorizations to the two possible outcomes of Chen's theorem on shifted primes.
+\end{abstract}
+\maketitle
+
+Let \(\sigma(n)\) be the sum of the positive divisors of \(n\). Write
+\(\tau(n)\) for their number, \(\omega(n)\) for the number of distinct prime divisors, and \(\Omega(n)\) for the number of prime factors counted with multiplicity. K\'ez\'er \cite[Props.~5.1--5.3]{kezer} studied the commutation of each of these three functions with \(\sigma\). For instance, her Proposition~5.2 gives a solution of
+\(\tau(\sigma(n))=\sigma(\tau(n))\) from a prime \(p\ne43\) for which \((p+1)/4\) is an odd prime. The existence of infinitely many such pairs is open. An earlier observation by Hickerson \cite{oeis} produces infinitely many square solutions under Schinzel's Hypothesis H.
+
+\begin{theorem}\label{thm}
+There is an absolute \(c>0\) such that for all sufficiently large \(X\), at least \(cX/(\log X)^2\) positive integers \(n\le X\) satisfy all three identities
+\begin{align*}
+ \tau(\sigma(n))&=\sigma(\tau(n))=480,\\
+ \omega(\sigma(n))&=\sigma(\omega(n))=6,\\
+ \Omega(\sigma(n))&=\sigma(\Omega(n))=12.
+\end{align*}
+These integers can be chosen with prime exponents \(6,2,1,1,1\) in \(n\) and \(4,3,2,1,1,1\) in \(\sigma(n)\).
+\end{theorem}
+
+The exponent lists explain the constants. The first gives \(\tau(n)=168\), \(\omega(n)=5\) and \(\Omega(n)=11\). The corresponding divisor sums are \(480,6,12\), respectively. The second list gives those same values directly: \((4+1)(3+1)(2+1)2^3=480\), it has six entries, and its entries sum to twelve. It remains to realize both lists on the same integers.
+
+\begin{lemma}\label{sieve}
+Fix an even integer \(K\ge2\) and a finite set \(S\) of primes.
+For all sufficiently large \(T\), there are \(\gg_K T/(\log T)^2\) primes \(p\le T\) for which \(p+1=Km\), with \(m\) either prime or a product of two distinct primes and every prime factor of \(m\) outside \(S\).
+\end{lemma}
+\begin{proof}
+The linear-form version of Chen's theorem \cite[Thm.~25.11]{fi}, in the form of \cite[Thm.~6]{garcia}, counts primes \(p\le T\) satisfying \(ap+b=cm\). Take \(a=b=1\) and \(c=K\); these coefficients are pairwise coprime and their product is even. The bound is \(\gg_K T/(\log T)^2\), and \(m\) has at most two prime factors, all exceeding \(T^{3/11}\). This use of \(a=b=1\) is also made in \cite[\S3]{garcia}. Once \(T\) is large these factors avoid \(S\). Remove \(m=1\) and the squares \(m=q^2\). The number removed is at most \(1+\sqrt{(T+1)/K}\), since \(m\) determines \(p\). The lower bound survives.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Use Lemma~\ref{sieve} with \(K=98\). For each possible number \(r\) of prime factors of \(m\), use the multiplier \(a_r\) in the following table:
+\[
+\begin{array}{ccll}
+\toprule
+r & a_r & \text{factorization of }a_r & 98\,\sigma(a_r)\\
+\midrule
+1 &172480&2^6\cdot5\cdot7^2\cdot11&2^4\,3^3\,7^2\cdot19\cdot127\\
+2 &160380&2^2\cdot3^6\cdot5\cdot11&2^4\,3^2\,7^3\cdot1093\\
+\bottomrule
+\end{array}
+\]
+The entries follow from the geometric sum for each prime power. In particular \(\sigma(a_1)=521208\) and \(\sigma(a_2)=550872\). Choose \(S\) to contain all prime divisors of the two entries in the last column, and discard \(p\le172480\), a fixed number of primes.
+
+Set \(n=a_rp\). The prime \(p\) contributes one new exponent to \(a_r\), giving the required list for \(n\). By multiplicativity,
+\[
+ \sigma(n)=\sigma(a_r)(p+1)=98\,\sigma(a_r)m .
+\]
+In the first row \(m\) appends one exponent equal to one to the five displayed exponents. In the second row it appends two to the four displayed exponents. The coprimality from \(S\) and the squarefree condition ensure that in both cases the sorted list is \(4,3,2,1,1,1\).
+
+Finally take \(T=X/172480\). Each constructed \(n\) is at most \(X\), and \(p\) is its largest prime factor. Distinct primes therefore produce distinct \(n\). The lower bound follows from Lemma~\ref{sieve}.
+\end{proof}
+
+For an example of the first row, \(p=3037\) gives \(m=31\) and \(n=523821760\).
+In the second row \(p=8329\) gives \(m=5\cdot17\) and \(n=1335805020\).
+In these examples direct coprimality suffices. The count does not distinguish the prime and semiprime contributions. Infinitude among the square terms of A076361 also remains a separate question.
+
+\smallskip
+\noindent\textit{Contributions and reproducibility.}
+Both authors contributed equally to ideas, planning, discussion and prompting.
+OpenAI Codex assisted with the proof search, arithmetic checks and writing. The two factorizations and the examples can be checked by hand or with the \href{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/divisor-commutation}{accompanying verifier}.
+
+\begin{thebibliography}{9}
+\bibitem{fi} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. 57, American Mathematical Society, 2010, Thm.~25.11.
+\bibitem{garcia} S. R. Garcia, F. Luca, K. Shi and G. Udell, \emph{Primitive root bias for twin primes II: Schinzel-type theorems for totient quotients and the sum-of-divisors function}, J. Number Theory 208 (2020), 400--417, \href{https://doi.org/10.1016/j.jnt.2019.08.003}{doi:10.1016/j.jnt.2019.08.003}. See also \href{https://arxiv.org/pdf/1906.05927}{arXiv:1906.05927}, Thm.~6.
+\bibitem{kezer} I. K\'ez\'er, \emph{On some problems on composition of arithmetic functions}, Teaching Math. Comput. Sci. 16 (2018), 161--181. \href{https://doi.org/10.5485/TMCS.2018.0443}{doi:10.5485/TMCS.2018.0443}.
+\bibitem{oeis} E. Labos, \emph{Numbers \(k\) such that \(d(\sigma(k))=\sigma(d(k))\)}, \href{https://oeis.org/A076361}{OEIS A076361} (2002), with a comment by D. Hickerson (2006).
+\end{thebibliography}
+\end{document}

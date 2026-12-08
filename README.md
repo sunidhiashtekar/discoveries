@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Three divisor identities hold on the same infinite family.** Taking the divisor sum and counting divisors in either order gives 480. Counting distinct prime factors gives 6 in either order, and counting with multiplicity gives 12. [Two-page proof and arithmetic checks](manuscripts/divisor-commutation/README.md)
+
 - **Four primitive roots at every prime above 13.** Two primitive roots can be chosen so their ordinary sum is below the prime and both their sum and the product of all three are primitive roots. The finite check supplies 362,240 explicit witnesses for Sun’s conjecture. [Paper and reproducible certificate](manuscripts/primitive-root-sums/README.md)
 
 - **A Brownian path spends a definite time outside an inner region before exit.** The mean is at least the squared boundary separation divided by four times the dimension. This makes two hypotheses of a proposed elliptic existence test incompatible. [Paper and Lean checks](manuscripts/annulus-exit/README.md)
