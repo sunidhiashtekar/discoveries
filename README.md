@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **How many distinct oblongs make a square?** Seven pieces suffice only at sides 16 and 22. Eight pieces give 62 layouts up to symmetry. Requiring full cuts raises the minimum to nine. [Paper, earlier examples and replay](manuscripts/oblong-square-tilings/README.md)
+
 - **Products of three consecutive integers.** Every finite list of fixed rational rescalings misses an entire arithmetic progression of sums. This explains a limitation of an earlier search that reached 100 million. [Paper and checks](manuscripts/three-factor-transfers/README.md)
 
 - **Sums with prescribed least common multiple.** Eight terms with LCM 8! realize every sum from 153 through 154,432. The next sum needs a different LCM, and 9! works. For large orders, the paper proves a growing interval from the minimum. [Paper and checks](manuscripts/lcm-interval/README.md)
@@ -45,7 +47,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 - **A degenerate wave equation.** Verified that the prescribed quadratic coefficient admits no square-integrable pair of fields in the smooth-test formulation. The preprint gives the exact threshold of one half for this relaxed problem and credits the other cutoff proof. [Preprint](manuscripts/wave-flux/flux.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-354948.lean)
 - **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
-The December 7 [replay archive](solves/left-to-solve/README.md) includes 88 proofs of statements or subproblems, 111 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
+The December 7 [replay archive](solves/left-to-solve/README.md) includes 89 proofs of statements or subproblems, 111 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
 

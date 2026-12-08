@@ -101,6 +101,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/oeis-a350359.R2.H1.lean](proofs/oeis-a350359.R2.H1.lean) | Subproblem | [PR 222635](https://github.com/lefttosolve2/open-math-agents/pull/222635) |
 | [proofs/oeis-a351538.R2.H1.R1.H1.lean](proofs/oeis-a351538.R2.H1.R1.H1.lean) | Subproblem | [PR 220223](https://github.com/lefttosolve2/open-math-agents/pull/220223) |
 | [proofs/oeis-a354575.R1.H2.R2.H1.lean](proofs/oeis-a354575.R1.H2.R2.H1.lean) | Subproblem | [PR 224340](https://github.com/lefttosolve2/open-math-agents/pull/224340) |
+| [proofs/oeis-a355476.R1.H1.R1.H1.lean](proofs/oeis-a355476.R1.H1.R1.H1.lean) | Divisor-multiplicity walk, visit-product subproblem | Accepted by the official checker in the contributor checkout. |
 | [proofs/oeis-a359795.R1.H2.R4.H1.lean](proofs/oeis-a359795.R1.H2.R4.H1.lean) | Subproblem | [PR 221258](https://github.com/lefttosolve2/open-math-agents/pull/221258) |
 | [proofs/oeis-a367082.R1.H1.lean](proofs/oeis-a367082.R1.H1.lean) | Subproblem | Local check |
 | [proofs/oeis-a367082.R1.H2.lean](proofs/oeis-a367082.R1.H2.lean) | Subproblem | Local check |
