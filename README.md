@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Union-closed families.** If every set contains at least two points and no pair appears in fourteen sets, fifteen points suffice to keep all sets distinct and of size at least two. An example needs all fifteen. The paper gives the exact bound for every size and frequency. [Proof and replay](manuscripts/union-closed/README.md)
+
 - **Analytic spread under coordinate quotients.** Characterized when deleting variables lowers dimension by the number of generators removed. A four-cycle shows how the count can fail. [Paper and finite checks](manuscripts/analytic-spread/README.md)
 
 - **Golden-ratio prime generators.** Gave a construction of a least prime-generating constant for every fixed exponent above 4/3, including the golden ratio. The proposed digits of the least constant remain unverified. [Preprint and Lean checks](manuscripts/prime-generators/README.md)
