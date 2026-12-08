@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Analytic spread under coordinate quotients.** Characterized when deleting variables lowers dimension by the number of generators removed. A four-cycle shows how the count can fail. [Paper and finite checks](manuscripts/analytic-spread/README.md)
+
 - **Golden-ratio prime generators.** Gave a construction of a least prime-generating constant for every fixed exponent above 4/3, including the golden ratio. The proposed digits of the least constant remain unverified. [Preprint and Lean checks](manuscripts/prime-generators/README.md)
 
 - **Nearly self-distributive Laver tables.** Constructed tables with fast-growing row periods where self-distributivity fails but holds on an arbitrarily large fraction of triples. The same construction preserves any classical identity on a large subalgebra. [Paper](manuscripts/laver-families/lifts.pdf) · [Finite replay](manuscripts/laver-families/check.py)

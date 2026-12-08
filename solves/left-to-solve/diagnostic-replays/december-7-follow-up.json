@@ -1,0 +1,37 @@
+[
+  {
+    "file": "proofs/mo-281949.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "type_of% @OMA.S_mo_281949.main",
+    "imports": "OMAStatements.S_mo_281949"
+  },
+  {
+    "file": "proofs/mo-480034.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "type_of% @OMA.S_mo_480034.main",
+    "imports": "OMAStatements.S_mo_480034"
+  },
+  {
+    "file": "proofs/arxiv-2602.20390.R2.H1.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "OMA.R_arxiv_2602_20390_R2.H1",
+    "imports": "OMAReductions.R_arxiv_2602_20390_R2"
+  },
+  {
+    "file": "proofs/arxiv-2602.20390.R2.H2.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "OMA.R_arxiv_2602_20390_R2.H2",
+    "imports": "OMAReductions.R_arxiv_2602_20390_R2"
+  },
+  {
+    "file": "proofs/mo-113783.R2.H1.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "OMA.R_mo_113783_R2.H1",
+    "imports": "OMAReductions.R_mo_113783_R2"
+  }
+]

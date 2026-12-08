@@ -17,3 +17,5 @@ python3 replay.py /path/to/fc
 ## Related work
 
 Matomäki’s Lemma 10 bounds how many disjoint short intervals in a dyadic band can contain few primes. Her paper obtains continuum many generators at c = 2. Järviniemi’s Theorem 1.3 proves existence for c ≥ 20/11. Here the parent set is the entire reachable subset of a dyadic band. Enough children survive collectively to propagate its lower cardinality bound. We found no earlier source giving this same range by this argument in the literature checked. The manuscript awaits independent review. [Matomäki, pp. 312–313](https://users.utu.fi/ksmato/wp-content/uploads/sites/1432/2025/04/Primerepfunc.pdf#page=7) · [Järviniemi, Theorem 1.3](https://arxiv.org/pdf/2212.10965#page=2)
+
+The published replay script rebuilt its imports and both theorems on the pinned checkout. The imported statement file declares the target with a placeholder. Both proved theorems report only the three standard axioms. [Kernel output](kernel-audit.txt)

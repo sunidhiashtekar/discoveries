@@ -1,0 +1,3 @@
+OMAStatements/S_oeis_a382261.lean:32:8: warning: declaration uses `sorry`
+'band_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'generator_of_matomaki_lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
