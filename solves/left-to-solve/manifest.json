@@ -1982,6 +1982,17 @@
     "head": "e5bce91433e21f8a35f71b620e996100673d7945"
   },
   {
+    "path": "reductions/oeis-a355476.R1.H1.R1.lean",
+    "pr": null,
+    "blob": "e0e95ec911db94cf9cdb9e03a37c5ca1c5f91c68",
+    "project": "OEIS:A355476",
+    "status": "queued",
+    "inputs": {
+      "statements/oeis-a355476.lean": "85d7040113167dbbc3a82472f9bd255b9a529d16",
+      "reductions/oeis-a355476.R1.lean": "7afde208cb3cc7a361cb81b809c7e8d6c11fa3fe"
+    }
+  },
+  {
     "path": "reductions/oeis-a359795.R1.H2.R4.lean",
     "pr": 221258,
     "head": "7e43f54e0e3b171f4c5621640eac278b4f1ac338",
