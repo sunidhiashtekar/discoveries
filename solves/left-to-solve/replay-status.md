@@ -42,3 +42,5 @@ If a cold run reaches the checker’s 20-minute import-build limit, the pinned c
 (cd fc && lake build OMAReductions.R_mo_507228_R1)
 python3 replay.py reductions/mo-507228.R1.H1.R1.lean --checker checker --fc fc
 ```
+
+On December 8 the independent replay of [the odd-deficiency-six subproblem](proofs/oeis-a087485.R2.H1.lean) passed after its parent statement was built. The 54 overnight additions have individual checker receipts next to their index entries. Those receipts record the original checks.

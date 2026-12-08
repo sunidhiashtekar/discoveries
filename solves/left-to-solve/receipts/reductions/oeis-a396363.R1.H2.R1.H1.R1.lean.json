@@ -1,0 +1,7 @@
+{
+  "file": "reductions/oeis-a396363.R1.H2.R1.H1.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a396363.R1.H2.R1.H1.R1",
+  "verdict": "accepted",
+  "reason": "Official CLI output: kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

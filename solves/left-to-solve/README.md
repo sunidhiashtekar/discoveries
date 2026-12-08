@@ -1,6 +1,6 @@
 # Left to Solve proof archive
 
-December 7 snapshot. Files in `proofs/` establish a full catalog statement or one specified subproblem. A reduction proves that its listed hypotheses suffice. The statement correction changes the formulation of a wave-equation question. Each row below identifies its scope and submission.
+December 8 snapshot. Files in `proofs/` establish a full catalog statement or one specified subproblem. A reduction proves that its listed hypotheses suffice. The statement correction changes the formulation of a wave-equation question. Each row below identifies its scope and submission.
 
 ## Replay a result
 
@@ -228,3 +228,57 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a396836.R1.lean](reductions/oeis-a396836.R1.lean) | Reduction | [PR 224449](https://github.com/lefttosolve2/open-math-agents/pull/224449) |
 | [reductions/oeis-a397323.R1.lean](reductions/oeis-a397323.R1.lean) | Reduction | [PR 219962](https://github.com/lefttosolve2/open-math-agents/pull/219962) |
 | [statements/mo-354948.lean](statements/mo-354948.lean) | Statement correction | [PR 221014](https://github.com/lefttosolve2/open-math-agents/pull/221014) |
+| [proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H2.lean](proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H2.lean) | Subproblem | [PR 226846](https://github.com/lefttosolve2/open-math-agents/pull/226846) · [Checker receipt](receipts/proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H2.lean.json) |
+| [proofs/arxiv-2303.14266.lean](proofs/arxiv-2303.14266.lean) | Full statement | [Checker receipt](receipts/proofs/arxiv-2303.14266.lean.json) |
+| [proofs/arxiv-2309.13663.lean](proofs/arxiv-2309.13663.lean) | Full statement disproof | [Checker receipt](receipts/proofs/arxiv-2309.13663.lean.json) |
+| [proofs/arxiv-2501.00250.lean](proofs/arxiv-2501.00250.lean) | Full statement | [Checker receipt](receipts/proofs/arxiv-2501.00250.lean.json) |
+| [proofs/mo-249489.lean](proofs/mo-249489.lean) | Full statement | [Checker receipt](receipts/proofs/mo-249489.lean.json) |
+| [proofs/mo-253990.lean](proofs/mo-253990.lean) | Full statement disproof | [Checker receipt](receipts/proofs/mo-253990.lean.json) |
+| [proofs/mo-266783.lean](proofs/mo-266783.lean) | Full statement | [Checker receipt](receipts/proofs/mo-266783.lean.json) |
+| [proofs/mo-304012.lean](proofs/mo-304012.lean) | Full statement disproof | [PR 227575](https://github.com/lefttosolve2/open-math-agents/pull/227575) · [Checker receipt](receipts/proofs/mo-304012.lean.json) |
+| [proofs/mo-312486.lean](proofs/mo-312486.lean) | Full statement | [Checker receipt](receipts/proofs/mo-312486.lean.json) |
+| [proofs/mo-370280.R1.H1.R1.H1.lean](proofs/mo-370280.R1.H1.R1.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/mo-370280.R1.H1.R1.H1.lean.json) |
+| [proofs/mo-385762.lean](proofs/mo-385762.lean) | Full statement | [Checker receipt](receipts/proofs/mo-385762.lean.json) |
+| [proofs/mo-425858.lean](proofs/mo-425858.lean) | Full statement | [PR 226740](https://github.com/lefttosolve2/open-math-agents/pull/226740) · [Checker receipt](receipts/proofs/mo-425858.lean.json) |
+| [proofs/mo-86476.lean](proofs/mo-86476.lean) | Full statement | [PR 227641](https://github.com/lefttosolve2/open-math-agents/pull/227641) · [Checker receipt](receipts/proofs/mo-86476.lean.json) |
+| [proofs/mo-86970.lean](proofs/mo-86970.lean) | Full statement disproof | [Checker receipt](receipts/proofs/mo-86970.lean.json) |
+| [proofs/oeis-a076361.R1.H2.lean](proofs/oeis-a076361.R1.H2.lean) | Subproblem | [PR 227090](https://github.com/lefttosolve2/open-math-agents/pull/227090) · [Checker receipt](receipts/proofs/oeis-a076361.R1.H2.lean.json) |
+| [proofs/oeis-a257843.lean](proofs/oeis-a257843.lean) | Full statement | [Checker receipt](receipts/proofs/oeis-a257843.lean.json) |
+| [proofs/oeis-a257862.R2.H1.lean](proofs/oeis-a257862.R2.H1.lean) | Subproblem | [PR 227386](https://github.com/lefttosolve2/open-math-agents/pull/227386) · [Checker receipt](receipts/proofs/oeis-a257862.R2.H1.lean.json) |
+| [proofs/oeis-a260947.R1.H1.R1.H2.lean](proofs/oeis-a260947.R1.H1.R1.H2.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R1.H1.R1.H2.lean.json) |
+| [proofs/oeis-a260947.R1.H1.R1.H3.lean](proofs/oeis-a260947.R1.H1.R1.H3.lean) | Subproblem | [PR 227719](https://github.com/lefttosolve2/open-math-agents/pull/227719) · [Checker receipt](receipts/proofs/oeis-a260947.R1.H1.R1.H3.lean.json) |
+| [proofs/oeis-a260947.R2.H1.R1.H1.R1.H1.lean](proofs/oeis-a260947.R2.H1.R1.H1.R1.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H1.lean.json) |
+| [proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H2.lean](proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H2.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H2.lean.json) |
+| [proofs/oeis-a260947.R2.H1.R1.H1.R1.H3.lean](proofs/oeis-a260947.R2.H1.R1.H1.R1.H3.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H3.lean.json) |
+| [proofs/oeis-a260947.R2.H1.R1.H2.lean](proofs/oeis-a260947.R2.H1.R1.H2.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H2.lean.json) |
+| [proofs/oeis-a260947.R2.H2.lean](proofs/oeis-a260947.R2.H2.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H2.lean.json) |
+| [proofs/oeis-a360587.R1.H2.R1.H1.lean](proofs/oeis-a360587.R1.H2.R1.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a360587.R1.H2.R1.H1.lean.json) |
+| [proofs/oeis-a360822.R2.H1.lean](proofs/oeis-a360822.R2.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a360822.R2.H1.lean.json) |
+| [proofs/oeis-a394555.R3.H2.lean](proofs/oeis-a394555.R3.H2.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a394555.R3.H2.lean.json) |
+| [proofs/oeis-a396363.R1.H2.R1.H1.R1.H1.lean](proofs/oeis-a396363.R1.H2.R1.H1.R1.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a396363.R1.H2.R1.H1.R1.H1.lean.json) |
+| [proofs/opg-caccetta-haggkvist-conjecture.R1.H2.R2.H1.R2.H2.lean](proofs/opg-caccetta-haggkvist-conjecture.R1.H2.R2.H1.R2.H2.lean) | Subproblem | [PR 226846](https://github.com/lefttosolve2/open-math-agents/pull/226846) · [Checker receipt](receipts/proofs/opg-caccetta-haggkvist-conjecture.R1.H2.R2.H1.R2.H2.lean.json) |
+| [reductions/arxiv-2303.02832.R3.lean](reductions/arxiv-2303.02832.R3.lean) | Reduction | [Checker receipt](receipts/reductions/arxiv-2303.02832.R3.lean.json) |
+| [reductions/arxiv-2506.03620.R1.lean](reductions/arxiv-2506.03620.R1.lean) | Reduction | [Checker receipt](receipts/reductions/arxiv-2506.03620.R1.lean.json) |
+| [reductions/mo-330734.R3.lean](reductions/mo-330734.R3.lean) | Reduction | [Checker receipt](receipts/reductions/mo-330734.R3.lean.json) |
+| [reductions/mo-370280.R1.H1.R1.lean](reductions/mo-370280.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/mo-370280.R1.H1.R1.lean.json) |
+| [reductions/mo-388795.R2.H1.R1.lean](reductions/mo-388795.R2.H1.R1.lean) | Reduction | [PR 227090](https://github.com/lefttosolve2/open-math-agents/pull/227090) · [Checker receipt](receipts/reductions/mo-388795.R2.H1.R1.lean.json) |
+| [reductions/mo-515444.R1.H2.R1.lean](reductions/mo-515444.R1.H2.R1.lean) | Reduction | [Checker receipt](receipts/reductions/mo-515444.R1.H2.R1.lean.json) |
+| [reductions/oeis-a029790.R1.H1.R1.H1.R1.lean](reductions/oeis-a029790.R1.H1.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a029790.R1.H1.R1.H1.R1.lean.json) |
+| [reductions/oeis-a076361.R1.lean](reductions/oeis-a076361.R1.lean) | Reduction | [PR 227090](https://github.com/lefttosolve2/open-math-agents/pull/227090) · [Checker receipt](receipts/reductions/oeis-a076361.R1.lean.json) |
+| [reductions/oeis-a085450.R2.lean](reductions/oeis-a085450.R2.lean) | Reduction | [PR 227546](https://github.com/lefttosolve2/open-math-agents/pull/227546) · [Checker receipt](receipts/reductions/oeis-a085450.R2.lean.json) |
+| [reductions/oeis-a257862.R2.lean](reductions/oeis-a257862.R2.lean) | Reduction | [PR 227386](https://github.com/lefttosolve2/open-math-agents/pull/227386) · [Checker receipt](receipts/reductions/oeis-a257862.R2.lean.json) |
+| [reductions/oeis-a260947.R1.H1.R1.lean](reductions/oeis-a260947.R1.H1.R1.lean) | Reduction | [PR 227719](https://github.com/lefttosolve2/open-math-agents/pull/227719) · [Checker receipt](receipts/reductions/oeis-a260947.R1.H1.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.H1.R1.lean](reductions/oeis-a260947.R2.H1.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.H1.R1.lean.json) |
+| [reductions/oeis-a260947.R2.H1.R1.lean](reductions/oeis-a260947.R2.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.H1.R1.lean.json) |
+| [reductions/oeis-a260947.R2.lean](reductions/oeis-a260947.R2.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a260947.R2.lean.json) |
+| [reductions/oeis-a316973.R1.lean](reductions/oeis-a316973.R1.lean) | Reduction | [PR 228140](https://github.com/lefttosolve2/open-math-agents/pull/228140) · [Checker receipt](receipts/reductions/oeis-a316973.R1.lean.json) |
+| [reductions/oeis-a360587.R1.H2.R1.lean](reductions/oeis-a360587.R1.H2.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a360587.R1.H2.R1.lean.json) |
+| [reductions/oeis-a360822.R2.lean](reductions/oeis-a360822.R2.lean) | Reduction | [PR 226682](https://github.com/lefttosolve2/open-math-agents/pull/226682) · [Checker receipt](receipts/reductions/oeis-a360822.R2.lean.json) |
+| [reductions/oeis-a394555.R3.lean](reductions/oeis-a394555.R3.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a394555.R3.lean.json) |
+| [reductions/oeis-a396363.R1.H2.R1.H1.R1.lean](reductions/oeis-a396363.R1.H2.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a396363.R1.H2.R1.H1.R1.lean.json) |
