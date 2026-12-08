@@ -1,0 +1,87 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\DeclareMathOperator{\per}{per}
+\title[Terminal bands of a distance matrix]{Permuting the terminal bands of the path distance matrix}
+\author{Sunidhi Ashtekar}\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}\address[Sarvesh Kapre]{Independent researcher}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 15A15, Secondary 05A05}
+\keywords{Permanent, path distance matrix, symmetric Toeplitz matrix, rearrangement}
+\begin{document}
+\begin{abstract}
+Spezia conjectured that the path distance matrix minimizes the permanent among all permutations of its distance bands. We prove strict minimality under any nonidentity permutation of the last $1+\lfloor n/30\rfloor$ bands for $n\ge48$. Asymptotically the same conclusion holds on the last $\lfloor\alpha n\rfloor$ bands for each $0<\alpha<(13-\sqrt{145})/24$. An insertion estimate for permanental minors controls the change in mean cofactor between consecutive bands.
+\end{abstract}
+\maketitle
+\section{The band permutation problem}
+Index the rows and columns by $0,\ldots,n-1$. Put $A_{ij}=|i-j|$ and $A(f)_{ij}=f(|i-j|)$, where $f(0)=0$ and $f$ permutes $1,\ldots,n-1$. The sequence $\per A$ was entered in the OEIS by Yuval Dekel in 2003. In 2024 Stefano Spezia asked whether $\per A(f)\ge\per A$ for every $f$ \cite{oeis}. Sun's earlier question concerns the residue of $\per A$ at prime orders \cite{sun}.
+\begin{thm}\label{main}
+Suppose $f$ fixes all but the last $t$ bands.
+\begin{enumerate}
+\item If $n\ge48$ and $t=1+\lfloor n/30\rfloor$, then $\per A(f)>\per A$ for every nonidentity $f$.
+\item Fix $0<\alpha<(13-\sqrt{145})/24$. The same strict inequality holds for $t=\lfloor\alpha n\rfloor$ and all sufficiently large $n$.
+\end{enumerate}
+\end{thm}
+Here the last $t$ bands have distances $n-t,\ldots,n-1$. Earlier project work by qtyan0721 proved a different all-order comparison for reversal of the middle bands and suggested the outermost swap \cite{project}. Our preceding formal argument established weak minimality on the last $\max(2,1+\lfloor n/152\rfloor)$ bands for $n\ge7$ \cite{formal}. The improvement comes from retaining the contributions of all insertions in a matching. The unrestricted minimum remains open.
+
+\section{Insertion in a deleted minor}
+Write $C_{ij}$ for the permanent of $A$ with row $i$ and column $j$ removed. All these cofactors are positive for $n\ge 3$:
+in a square submatrix of order at least two with at most one zero in each row and column, extend the positions of the zeros to a permutation, then cyclically shift its assigned columns to obtain a positive matching.
+\begin{lem}\label{minor}
+Let $n\ge5$. If $M$ deletes one row and one column of $A$, and $N$ deletes one more row and column of $M$, then
+\[
+ \per N\le \frac{24(n-1)}{(n-2)(n-3)(n-4)}\per M.
+\]
+\end{lem}
+\begin{proof}
+Let $r,s$ be the further deleted indices, and set $m=n-2$. For a positive matching $\sigma$ of $N$ and a remaining row $k$, replace the edge $(k,\sigma(k))$ by $(k,s)$ and $(r,\sigma(k))$. These matchings of $M$ are distinct over all pairs $(\sigma,k)$: the preimage of $s$ recovers $k$ and the image of $r$ recovers $\sigma(k)$. Their weights, relative to the original matching, sum to at least
+\[
+ \frac{1}{n-1}\sum_k |k-s|\,|\sigma(k)-r|,
+\]
+since the removed edge has weight at most $n-1$. A list of distances from distinct integers to a fixed integer contains at most one zero and at most two copies of each positive distance. Its $i$th smallest term is at least $(i-1)/2$ for $1\le i\le m$. The rearrangement inequality, applied to the two lists in opposite order, now gives
+\[
+ \sum_k |k-s|\,|\sigma(k)-r|
+ \ge \frac14\sum_{i=1}^{m}(i-1)(m-i)
+ =\frac{m(m-1)(m-2)}{24}.
+\]
+Summing over the positive matchings of $N$ proves the bound.
+\end{proof}
+Define $L_n=24(n-1)^2/[(n-2)(n-3)(n-4)]$. When one deleted index moves by one, expand the two adjacent cofactors along their differing row or column. Each entry changes by at most one. The $n-1$ common expansion coefficients are further minors of the original cofactor. Lemma~\ref{minor} gives $C_{\mathrm{new}}\le(1+L_n)C_{\mathrm{old}}$ in either direction.
+
+\section{Weighted comparisons}
+Sample a derangement $\pi$ with probability $\prod_i |i-\pi(i)|/\per A$ and let $s_d$ be its expected number of edges of distance $d$. Jensen's inequality for the logarithm of the mean weight ratio gives
+\[
+ \log\frac{\per A(f)}{\per A}\ge
+ \sum_{d=1}^{n-1}s_d\big(\log f(d)-\log d\big).
+\]
+On an interval where $s_d$ strictly decreases, pairing it with the strictly increasing $\log d$ uniquely minimizes the sum over permutations. It suffices to show strict decrease on the terminal interval.
+
+Put $k=n-d$ and $b_d=k^{-1}\sum_{i=0}^{k-1}C_{i,i+d}$. By expansion and symmetry, $s_d=2dk b_d/\per A$. Start uniformly at position $i$ on band $d+1$ ($0\le i\le k-2$). Move to position $i$ on band $d$ with probability $(k-1-i)/k$ and to position $i+1$ otherwise. Each resulting position has mass $1/k$, including the endpoints. Each move changes one deleted index by one. Hence $b_{d+1}\le(1+L_n)b_d$, and
+\[
+ \frac{s_{d+1}}{s_d}\le\frac{k-1}{k}(1+1/d)(1+L_n).
+\]
+In particular a sufficient criterion for strict decrease is
+\begin{equation}\label{crit}
+ (k-1)\big[L_n+(1+L_n)/d\big]<1.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $n\ge48$, $nL_n\le 48L_{48}<28$, because each factor in
+$24[n/(n-2)][(n-1)/(n-3)][(n-1)/(n-4)]$ decreases. In the indicated terminal interval $k-1\le n/30$ and $d\ge 9n/10$. Thus the left side of \eqref{crit} is at most
+$[28+(10/9)(1+28/48)]/30<1$.
+For the second assertion use $k\le\alpha n$ and $d\ge(1-\alpha)n$. The limsup of the left side, uniformly on these bands, is at most
+$\alpha[24+1/(1-\alpha)]$ because $nL_n\to24$. This is less than one up to the smaller root of $24\alpha^2-26\alpha+1=0$, as claimed.
+\end{proof}
+
+\paragraph{Verification and authorship.}
+Both authors contributed equally to the ideas, planning and discussion and supplied prompts for AI-assisted research and writing. The archived Lean proof covers the earlier terminal-score bound. The strengthened estimates in this paper have the direct proofs above. The accompanying exact-arithmetic script independently checks the small-order scores and permanent comparisons.
+
+\begin{thebibliography}{3}
+\bibitem{oeis} Y. Dekel, OEIS A085807, with a conjecture by S. Spezia (July 5, 2024), \url{https://oeis.org/A085807}.
+\bibitem{sun} Z.-W. Sun, Arithmetic properties of some permanents, \href{https://arxiv.org/abs/2108.07723}{arXiv:2108.07723}.
+\bibitem{project} Left to Solve, Project notes on A085807, especially qtyan0721 (November 29, 2026), \url{https://lefttosolve.com/p/oeis-a085807}.
+\bibitem{formal} S. Ashtekar and S. Kapre, Weighted comparison and terminal-band formalization, \href{https://github.com/sunidhiashtekar/discoveries/tree/main/solves/left-to-solve}{Lean sources and checker records}, December 2026.
+\end{thebibliography}
+\end{document}
