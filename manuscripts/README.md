@@ -4,9 +4,11 @@ Sunidhi Ashtekar and Sarvesh Kapre are the authors of these manuscripts. They co
 
 The links pair each mathematical claim with its formal source. Submission dates record delivery to a journal. Four earlier journal submissions began under Sunidhi Ashtekar’s name. The corresponding author requested the joint byline on December 7. Editorial confirmation is pending.
 
+[December 7 report on twelve full proofs and their attribution](2026-12-07-proof-report.md)
+
 | Manuscript | Result and scope | Manuscript status on December 7, 2026 |
 | --- | --- | --- |
-| [Two bases in a Hausdorff space](../solves/left-to-solve/proofs/mo-467765.lean) | The formal example has a σ-locally finite base and admits no σ-discrete base. The manuscript also characterizes the associated graph spaces by countable colorability. | Submitted to *Commentationes Mathematicae Universitatis Carolinae*, December 7. |
+| [Two bases in a Hausdorff space](hausdorff/ashtekar.pdf) | Characterizes countably colorable graphs by their connector spaces. The complete-graph example appeared in [bufoproover’s December 3 proof](https://github.com/lefttosolve2/open-math-agents/pull/188471). | Submitted to *Commentationes Mathematicae Universitatis Carolinae* on December 7. This public revision corrects the attribution. [Source](hausdorff/ashtekar.tex) · [Our Lean proof](../solves/left-to-solve/proofs/mo-467765.lean) |
 | [Universal cofibrancy in all topological spaces](../solves/left-to-solve/proofs/mo-233007.lean) | A large cocountable space obstructs a model structure making every space cofibrant while preserving weak homotopy equivalences. The proof applies to ordinary Top. | Submitted to the *New York Journal of Mathematics*, December 7. |
 | [Countable networks in sequential extensions](../solves/left-to-solve/proofs/mo-292129.lean) | A countable Hausdorff space embeds in a sequential space. Every sequential host of this space requires an uncountable k-network. This answers Banakh’s Question 1. | Submitted to *Commentationes Mathematicae Universitatis Carolinae*, December 7. |
 | [Coprime successor permutations](coprime-successor-permutations/permutations.pdf) | Settles the positive-sign existence assertion of A229130 at every eligible index. The proof credits JinhyeokYun’s earlier sufficiently-large-index argument. | Public preprint. [Source](coprime-successor-permutations/permutations.tex) · [Lean proof](../solves/left-to-solve/proofs/oeis-a229130.lean) |

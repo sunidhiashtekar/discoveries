@@ -1,0 +1,129 @@
+\documentclass[10pt]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{124mm}
+\setlength{\textheight}{186mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\title[A Hausdorff space with two different base properties]{A Hausdorff space with a $\sigma$-locally finite base and no $\sigma$-discrete base}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\email[Sarvesh Kapre]{sarveshkapre@gmail.com}
+\subjclass[2020]{Primary 54D70; Secondary 54D10, 54G20}
+\keywords{Hausdorff space, locally finite family, discrete family, base, graph coloring}
+\date{December 7, 2026 (revised attribution)}
+\begin{document}
+\begin{abstract}
+To a simple graph we associate a first-countable Hausdorff space with a
+$\sigma$-locally finite base. The space has a $\sigma$-discrete base
+precisely when the graph is countably colorable. Taking an uncountable
+complete graph recovers the connector example previously given by
+\texttt{bufoproover} for a question of Cla. Our Lean proof verifies
+the existence assertion directly.
+\end{abstract}
+\maketitle
+
+In a regular Hausdorff space the existence of a $\sigma$-locally finite
+base implies metrizability, and every metrizable space has a
+$\sigma$-discrete base \cite{Kelley}. Cla asked whether Hausdorff separation
+alone suffices for this implication \cite{Cla}. On December 3, 2026,
+\texttt{bufoproover} posted a Lean construction with an uncountable set
+of vertices, a connector for each vertex pair at each level, and two
+isolated tails approaching each connector \cite{Bufo}. That construction
+already gives the Hausdorff example. Here we allow an arbitrary graph
+to specify which vertex pairs have connectors. We obtain a family in which
+the obstruction to a $\sigma$-discrete base is precisely the chromatic
+number of a graph being uncountable.
+
+Recall that a family of subsets of a space is \emph{locally finite} if
+every point has a neighborhood meeting only finitely many members. It is
+\emph{discrete} if each point has a neighborhood meeting at most one
+member. The prefix $\sigma$ denotes a countable union of such families.
+
+\begin{theorem}
+For every simple graph $G=(V,E)$ there is a first-countable Hausdorff
+space $X_G$ with a $\sigma$-locally finite base. It has a $\sigma$-discrete
+base if and only if $V$ is the union of countably many independent sets.
+\end{theorem}
+
+\begin{proof}
+Take one point $v_i$ for each vertex $i$. For each edge $e$ and each
+level $k\in\N$, take a point $c(e,k)$. For each endpoint $i\in e$ add
+isolated points $d(e,k,i,t)$ for $t\in\N$. All labels of different types
+denote distinct points; within a type the indices uniquely determine
+the point. Specify the following basic neighborhoods:
+\begin{align*}
+ S(i,n)&=\{v_i\}\cup\{d(e,k,i,t):i\in e,\ k\ge n,\ t\in\N\},\\
+ C(e,k,n)&=\{c(e,k)\}\cup\{d(e,k,i,t): i\in e,\ t\ge n\}.
+\end{align*}
+At an isolated point use its singleton. The displayed neighborhoods
+decrease with $n$ at each center. Their other points are isolated, so
+the basis intersection axiom holds at every point. This defines a
+first-countable topology.
+
+Stars centered at distinct vertices are disjoint, as are basic
+neighborhoods centered at distinct connector points. A vertex can
+avoid $C(e,k,0)$ by using its star of depth $k+1$. Either kind of
+nonisolated point can exclude a prescribed isolated point by choosing
+a depth exceeding its level or its tail index, respectively. Thus the
+space is Hausdorff.
+
+For each $n$, the stars $S(i,n)$ form a locally finite family: a
+connector has a neighborhood meeting stars only of its two endpoints;
+at a vertex or isolated point a neighborhood meets at most one.
+For fixed $k,n$ the sets $C(e,k,n)$ form a discrete family. A vertex
+has a star deeper than $k$, and a neighborhood of any other point
+meets at most the member associated with its own connector. For fixed
+$k,t$ the singletons of all $d(e,k,i,t)$ likewise form a discrete
+family. At a connector use a tail of depth greater than $t$, and at a
+vertex use a star of depth greater than $k$. These countably many
+families cover the displayed base.
+
+Suppose now that $V$ has a proper coloring by $\N$. Split each family
+of depth-$n$ stars by color. At any connector the two endpoints have
+different colors, so a connector neighborhood meets at most one star
+in each refined family. The argument at the remaining points is
+unchanged. Together with the connector and singleton families these
+layers give a $\sigma$-discrete base.
+
+Conversely let $\bigcup_n\mathcal D_n$ be any base, with each
+$\mathcal D_n$ discrete. For every $i$ choose a base element $B_i$
+with $v_i\in B_i\subseteq S(i,0)$. These elements are distinct.
+Choose $f(i)$ with $B_i\in\mathcal D_{f(i)}$, and a depth $n_i$
+such that $S(i,n_i)\subseteq B_i$. If adjacent vertices $i,j$ have
+$f(i)=f(j)$, write $e=\{i,j\}$ and $k=\max(n_i,n_j)$. Every
+neighborhood of $c(e,k)$ contains a tail of points incident with $i$
+and a tail incident with $j$. It consequently meets both $B_i$ and
+$B_j$. This contradicts discreteness and proves that $f$ is a proper
+coloring.
+\end{proof}
+
+\begin{corollary}
+There is a first-countable Hausdorff space with a $\sigma$-locally
+finite base and no $\sigma$-discrete base.
+\end{corollary}
+\begin{proof}
+Apply the theorem to the complete graph on $\mathcal P(\N)$. Every
+independent set has at most one point, and the vertex set is uncountable.
+\end{proof}
+
+\paragraph{Formal verification and credits.}
+The Lean artifact \cite{Lean} checks the corollary against the
+formalization by the contributor \texttt{jeremyfo} of Cla's question.
+It uses ordered pairs of vertices, including diagonal pairs, to label
+connectors. These additional connectors preserve the bounds of two
+vertex stars locally, and distinct vertex pairs suffice for the
+obstruction. The general graph equivalence is proved above. OpenAI
+Codex was used to develop the construction, its formalization, the
+graph argument and this manuscript.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{Bufo} \texttt{bufoproover}, Lean proof of the Hausdorff basis counterexample, file \texttt{proofs/mo-467765.lean}, December 3, 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/188471}.
+\bibitem{Cla} Cla, Is there a Hausdorff space with a $\sigma$-locally finite basis but no $\sigma$-discrete basis?, MathOverflow, question 467765, \url{https://mathoverflow.net/q/467765}.
+\bibitem{Kelley} J. L. Kelley, \emph{General Topology}, D. Van Nostrand, Princeton, NJ, 1955, Chapter 4.
+\bibitem{Lean} S. Ashtekar, A formal Hausdorff basis counterexample, Lean source and checker dependencies, \url{https://github.com/sunidhiashtekar/discoveries/tree/6cc21ee/solves/left-to-solve}.
+\end{thebibliography}
+\end{document}
