@@ -101,7 +101,8 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/oeis-a350359.R2.H1.lean](proofs/oeis-a350359.R2.H1.lean) | Subproblem | [PR 222635](https://github.com/lefttosolve2/open-math-agents/pull/222635) |
 | [proofs/oeis-a351538.R2.H1.R1.H1.lean](proofs/oeis-a351538.R2.H1.R1.H1.lean) | Subproblem | [PR 220223](https://github.com/lefttosolve2/open-math-agents/pull/220223) |
 | [proofs/oeis-a354575.R1.H2.R2.H1.lean](proofs/oeis-a354575.R1.H2.R2.H1.lean) | Subproblem | [PR 224340](https://github.com/lefttosolve2/open-math-agents/pull/224340) |
-| [proofs/oeis-a355476.R1.H1.R1.H1.lean](proofs/oeis-a355476.R1.H1.R1.H1.lean) | Divisor-multiplicity walk, visit-product subproblem | Accepted by the official checker in the contributor checkout. |
+| [proofs/oeis-a355476.R1.H1.lean](proofs/oeis-a355476.R1.H1.lean) | Every integer at least two recurs. | Project checker accepted |
+| [proofs/oeis-a355476.R1.H1.R1.H1.lean](proofs/oeis-a355476.R1.H1.R1.H1.lean) | Divisor-multiplicity walk, visit-product subproblem | Project checker accepted · [PR 226453](https://github.com/lefttosolve2/open-math-agents/pull/226453) |
 | [proofs/oeis-a359795.R1.H2.R4.H1.lean](proofs/oeis-a359795.R1.H2.R4.H1.lean) | Subproblem | [PR 221258](https://github.com/lefttosolve2/open-math-agents/pull/221258) |
 | [proofs/oeis-a367082.R1.H1.lean](proofs/oeis-a367082.R1.H1.lean) | Subproblem | Local check |
 | [proofs/oeis-a367082.R1.H2.lean](proofs/oeis-a367082.R1.H2.lean) | Subproblem | Local check |
@@ -199,7 +200,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a353025.R1.lean](reductions/oeis-a353025.R1.lean) | Reduction | [PR 219930](https://github.com/lefttosolve2/open-math-agents/pull/219930) |
 | [reductions/oeis-a354073.R1.lean](reductions/oeis-a354073.R1.lean) | Reduction | [PR 225724](https://github.com/lefttosolve2/open-math-agents/pull/225724) |
 | [reductions/oeis-a354575.R1.H2.R2.lean](reductions/oeis-a354575.R1.H2.R2.lean) | Reduction | [PR 224340](https://github.com/lefttosolve2/open-math-agents/pull/224340) |
-| [reductions/oeis-a355476.R1.H1.R1.lean](reductions/oeis-a355476.R1.H1.R1.lean) | Divisor-multiplicity walk, recurrence reduction | Accepted by the official checker in the contributor checkout. |
+| [reductions/oeis-a355476.R1.H1.R1.lean](reductions/oeis-a355476.R1.H1.R1.lean) | Divisor-multiplicity walk, recurrence reduction | Project checker accepted · [PR 226453](https://github.com/lefttosolve2/open-math-agents/pull/226453) |
 | [reductions/oeis-a359795.R1.H2.R4.lean](reductions/oeis-a359795.R1.H2.R4.lean) | Reduction | [PR 221258](https://github.com/lefttosolve2/open-math-agents/pull/221258) |
 | [reductions/oeis-a362809.R2.lean](reductions/oeis-a362809.R2.lean) | Reduction | [PR 225148](https://github.com/lefttosolve2/open-math-agents/pull/225148) |
 | [reductions/oeis-a363097.R2.lean](reductions/oeis-a363097.R2.lean) | Reduction | [PR 225424](https://github.com/lefttosolve2/open-math-agents/pull/225424) |

@@ -1,0 +1,72 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ta}{\tau}
+\newcommand{\N}{\mathbb N}
+\title[Recurrence in the divisor-count walk]{Every integer greater than one recurs in the divisor-count and multiplicity walk}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11B83, Secondary 11A25}
+\keywords{Divisor function, recurrence, integer sequence}
+\begin{document}
+\begin{abstract}
+In a walk introduced by David James Sycamore, the first visit to a positive integer sends the walk to its number of divisors, while its $j$th visit for $j\ge2$ sends it to $j$ times its value. We prove that every integer greater than one occurs infinitely often. Multiplying transition ratios forces some large integers to have many visits. Two transfers along prime multiples then preserve a lower bound on the number of visits while decreasing the integer. This supplies the recurrent value needed in an earlier propagation argument.
+\end{abstract}
+\maketitle
+\section{The walk}
+Let $a_1=1$ and let $j$ be the number of occurrences of $a_n$ among $a_1,\ldots,a_n$. Put $a_{n+1}=\ta(a_n)$ if $j=1$ and $a_{n+1}=ja_n$ otherwise. Here $\ta$ counts positive divisors. The walk starts $1,1,2,2,4,3,2,6,4,8$. David James Sycamore asked about recurrence and the order of first appearances of primes in his 2022 entry for A355476 \cite{oeis}.
+\begin{theorem}
+For each integer $v\ge2$, infinitely many $n$ satisfy $a_n=v$.
+\end{theorem}
+The two assertions about first appearances of primes remain open. A previous formal argument by \texttt{jh005479-sudo} \cite{prior} shows that a single recurrent value implies the theorem. We prove that such a value must exist and give the propagation argument for completeness.
+
+\section{Forcing large visit counts}
+Assume that each integer $x$ has a finite lifetime count $C(x)$. Then infinitely many distinct values occur. Write $c_N(x)$ for the number of visits up to and including term $N$. Multiplying the ratios $a_{n+1}/a_n$ for $1\le n\le N$, and grouping by $a_n$, gives
+\[
+ a_{N+1}=\prod_{c_N(x)>0}\frac{\ta(x)c_N(x)!}{x}.
+\]
+Indeed a first visit contributes $\ta(x)/x$, and the subsequent visits contribute $2,3,\ldots,c_N(x)$.
+
+Arbitrarily large $x$ satisfy $C(x)\ge(\log x)^{0.9}$, with natural logarithms. Otherwise, for all sufficiently large visited $x$, divisor pairing gives $\ta(x)\le2\sqrt{x}$, while $\log(c_N(x)!)\le C(x)\log C(x)=o(\log x)$ uniformly in $N$. Each such factor is at most $1/2$. The product of the finitely many remaining factors is bounded above independently of $N$ since their lifetime counts are finite. The product would tend to zero, although $a_{N+1}$ is a positive integer.
+
+\section{Transferring visits to a smaller integer}
+Fix a sufficiently large such $x$. Write $L=\log x$ and $K=C(x)\ge L^{0.9}$. For every prime $p\le K$, the $p$th visit to $x$ places $px$ on the walk. The first visit to $px$ sends it to $\ta(px)$, regardless of when the first visit took place. Distinct primes give distinct source values and therefore distinct successor positions.
+
+We use the elementary Chebyshev estimate $\pi(t)\gg t/\log t$, in particular $\pi(t)\ge t^{0.99}$ for all sufficiently large $t$. Let $e_p$ be the exponent of $p$ in $x$, including zero. Since $\sum_p e_p\le L/\log 2$, at most $L/(K^{0.14}\log 2)$ primes have $e_p>K^{0.14}$. This is $o(K^{0.99})$ because $L\le K^{10/9}$. The remaining primes have at most $1+K^{0.14}$ different exponents. For all large $K$ some exponent $e$ occurs for at least $K^{0.83}$ primes. Each gives the same integer
+\[
+ y=\ta(xp)=\ta(x)\frac{e+2}{e+1},\qquad C(y)\ge K^{0.83}.
+\]
+
+Let $\omega(y)$ count the distinct prime divisors of $y$. We claim that $\omega(y)=O(\sqrt L)$ and $\log y=O(L)$ with absolute constants. If $p\mid x$, write $u=xp\le x^2$. For $u=\prod r^{b_r}$ over its distinct prime factors, $\ta(u)=\prod (b_r+1)$. The sum of the distinct primes dividing any integer $d\ge2$ is at most $d$, since for two or more distinct primes their sum is at most their product. The sum of distinct primes dividing $\ta(u)$ is therefore at most $\sum_r(b_r+1)\le 2\log u/\log 2$. If $p\nmid x$, we have $y=2\ta(x)$ and the same bound with $u=x$ and an additional 2. Since $h$ distinct positive integers have sum at least $h(h+1)/2$, the bound on $\omega(y)$ follows. Also $y\le\max(x^2,2x)$.
+
+For each prime $q\le C(y)$ with $q\nmid y$, the visit with multiplier $q$ ensures that $yq$ appears. The first visit to $yq$ sends the walk to the same integer $z=2\ta(y)$. Consequently
+\[
+ C(z)\ge C(y)^{0.99}-O(\sqrt L)\ge K^{0.80}
+\]
+for all sufficiently large $x$, since $0.83\cdot0.99>0.80$ and $\sqrt L\le K^{5/9}$. Each exponent in $y$ is $O(L)$. The product formula for $\ta(y)$ thus gives
+\[
+ \log z\le \log 2+O(\sqrt L)\log(1+O(L))\le L^{0.60}.
+\]
+In particular $z<x$ and $C(z)\ge(\log z)^{0.9}$.
+
+\section{Descent and propagation}
+Set $H(x)=\max(1,\log\log x)$ for $x\ge2$, with $H(1)=1$. For $x$ above an absolute threshold the transfer just proved gives $H(z)\le0.60H(x)$ and
+\[
+ \frac{\log C(z)}{\sqrt{H(z)}}\ \ge\ \frac{0.80}{\sqrt{0.60}}\frac{\log C(x)}{\sqrt{H(x)}} .
+\]
+The factor exceeds one. The transfer can be repeated while the base exceeds the threshold, and the base decreases strictly. At a starting value satisfying the visit bound the last ratio on the right, before multiplication by the constant, is at least $0.9\sqrt{\log\log x}$. The starting ratios are unbounded, whereas the finitely many possible visited terminal values have bounded ratios. This contradicts the assumption of finite lifetime counts.
+
+For the propagation step \cite{prior}, let $m$ be recurrent. Every positive multiple of $m$ appears by the visit rule. Choose a multiple $u$ of $m$ with $\ta(u)=2^s$: raise all prime factors of $m$ to a common exponent $2^b-1$ large enough, taking $u=1$ if $m=1$. For infinitely many primes $q\nmid u$, the first visit to $uq$ produces $2^{s+1}$. This recurrent power of two has all its multiples on the walk. In particular $2^{p-1}$ appears for every sufficiently large prime $p$, and its first visit produces $p$. The first visit to each such prime produces 2, so 2 recurs. Now $2^{v-1}$ appears for every $v\ge2$, making $v$ appear. Finally the infinitely many distinct values $p^{v-1}$ all appear and all produce $v$ on their first visit. This proves the theorem.
+
+\paragraph{Formal verification and contributions.}
+The accompanying Lean proof implements the descent with integer logarithms. The Left to Solve checker accepted the recurrence theorem, with the standard axioms of Lean's mathematics library. The file credits the previous formal propagation argument. Both authors contributed equally to research ideas, planning, discussion and prompting. OpenAI Codex assisted with the mathematical argument, formal proof, literature search and writing.
+\begin{thebibliography}{9}
+\bibitem{oeis} D. J. Sycamore, Entry A355476, The On-Line Encyclopedia of Integer Sequences, 2022, \url{https://oeis.org/A355476}.
+\bibitem{prior} \texttt{jh005479-sudo}, Recurrence dichotomy for A355476, \href{https://github.com/jh005479-sudo/open-math-agents/blob/1eb04f90bc656d2cf6d5167d058c406143988d52/reductions/oeis-a355476.R1.lean}{public Lean source, revision 1eb04f90}.
+\end{thebibliography}
+\end{document}
