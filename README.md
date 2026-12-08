@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Prime-pyramid rows converge to the greedy sequence.** The first ⌊cn/log n⌋ entries agree for every fixed c below 2 and all sufficiently large row lengths n. The proof determines how many vertices a prime-sum graph can lose and still have a spanning path between prescribed endpoints. [Paper and checks](manuscripts/prime-pyramid/README.md)
+
 - **Every integer greater than one recurs in A355476.** In Sycamore’s divisor-count walk, every integer from 2 onward appears infinitely often. The first-appearance questions for primes remain open. [Three-page proof and Lean replay](manuscripts/divisor-walk/README.md)
 
 - **How many distinct oblongs make a square?** Seven pieces suffice only at sides 16 and 22. Eight pieces give 62 layouts up to symmetry. Requiring full cuts raises the minimum to nine. [Paper, earlier examples and replay](manuscripts/oblong-square-tilings/README.md)

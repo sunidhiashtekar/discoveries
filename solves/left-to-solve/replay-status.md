@@ -30,7 +30,7 @@ The [E₈ parity proof](receipts/proofs/mo-272816.lean.json) passed the independ
 
 The [MO 448407 proof](proofs/mo-448407.lean) passed the [independent checker replay](diagnostic-replays/proofs/mo-448407.lean.json).
 
-A subsequent run accepted 16 more source files, including the analytic-spread quotient and two-regular graph theorems. The [checker results](diagnostic-replays/december-7-follow-up.json) give the target and imports for each file.
+A subsequent run accepted 17 more source files, including the analytic-spread quotient and two-regular graph theorems. The [checker results](diagnostic-replays/december-7-follow-up.json) give the target and imports for each file.
 
 ### LCM interval follow-up
 

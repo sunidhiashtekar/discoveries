@@ -151,7 +151,7 @@ d37d23f24df28f1ca27b47b270d3366455a9a66a701685b567ec376b0e83909e  solves/inversi
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  solves/left-to-solve/LICENSE
 0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc  solves/left-to-solve/NOTICE
 b9bc05be25510c7c333a26b8da93956dc45408b2607e7667dc7bc49a0d023ed4  solves/left-to-solve/README.md
-1e5118b9799f49bc29e51b97a81a13c253a6145f466f8012bc82f6af8e0a9dd5  solves/left-to-solve/diagnostic-replays/december-7-follow-up.json
+8a3a218a682448f976fb2ca87ec737bba1790bef9bcfddbe515721d4b1697988  solves/left-to-solve/diagnostic-replays/december-7-follow-up.json
 a6897d8cf372af5dbb17c9affd8b55dbf6aed2bfd5128edd5163f586e6d6a811  solves/left-to-solve/diagnostic-replays/proofs/mo-106746.R1.H1.lean.json
 95f7d2dd0c7c2c7512968cc565a18b94e2d657849e7a1208a410fe23444aacbb  solves/left-to-solve/diagnostic-replays/proofs/mo-106746.R1.H2.lean.json
 79dbe5f5e0563fac6791703d7eb9c8edb08e1e885414a6264acf961acedc9af6  solves/left-to-solve/diagnostic-replays/proofs/mo-448407.lean.json
@@ -749,7 +749,7 @@ f9adfc92d4f83cfe8c41d664a8765e1efc46749ab04d8a4ca4bc58c2775ec0c6  solves/left-to
 b976f24062f671deed43c42830e96f710c642b14dee79fe93632498072c46c67  solves/left-to-solve/reductions/oeis-a395970.R3.lean
 fac5a16a0dd9ce91b7cc1b30a6aad8e984c1d699aec654eaa617c2e36f34859a  solves/left-to-solve/reductions/oeis-a396836.R1.lean
 6f062b278166d611c45bb7bffbaab55044788d2bb77ddf39c72c7c19700efb23  solves/left-to-solve/reductions/oeis-a397323.R1.lean
-3f9021ae51811bbed2fecd0303194496000266327f2758a76571ff4ef1962dea  solves/left-to-solve/replay-status.md
+71508a9b3088735a4931e4c3eaa85a90290946a4bc634104c82d2902f69c70ae  solves/left-to-solve/replay-status.md
 d59bfc13cda14f3794d954bf1523e021985793a8fed56adbbe8313e1fde4f47d  solves/left-to-solve/replay.py
 aa8989a80d106301bc302c6b800db6ee4240d58b088a90b7a669187e2702bea0  solves/left-to-solve/statements/mo-354948.lean
 41b19026b59621c2a09faddfd23ba8c218f34ee0b0e79ec243dbdec3ce2762db  solves/lucas-collatz/Excursion.lean

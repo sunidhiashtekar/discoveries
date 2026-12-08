@@ -1,0 +1,111 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{\Gamma_m}
+\newcommand{\eps}{\varepsilon}
+\title[Hamilton paths in prime-sum graphs]{Hamilton paths after balanced deletions in prime-sum graphs}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 05C45, Secondary 11A41, 11B83}
+\keywords{Hamilton path, prime-sum graph, vertex deletion, prime pyramid}
+\begin{document}
+\begin{abstract}
+Join two distinct integers in $[2m]$ when their sum is prime. We prove that the largest deletion budget per parity class that guarantees a spanning path between any two surviving endpoints of opposite parity is asymptotic to $2m/\log m$. Isolating a vertex gives the matching upper bound. As an application, for every fixed $c<2$, all sufficiently large rows of the lexicographically earliest prime pyramid agree with the unrestricted greedy sequence throughout their first $\lfloor cn/\log n\rfloor$ positions, where $n$ is the row length. The proof uses prime-graph estimates of She and the Hamiltonicity theorem of Lo and Patel.
+\end{abstract}
+\maketitle
+\section{Two questions about prime sums}
+Write $[n]=\{1,\dots,n\}$. The graph $\G$ on $[2m]$ joins distinct integers of prime sum. Its parts are the $m$ odd and $m$ even integers. Chen, Fu and Guo proved Hamiltonicity for infinitely many orders \cite{cfg}. She obtained it for all sufficiently large orders by estimating cuts and applying robust expansion \cite{she}. JinhyeokYun observed that prescribed endpoints of opposite parity can be joined by a spanning path after any bounded number of balanced deletions \cite{yun}. We determine the first-order threshold when the number of deletions grows with the graph. A budget $D$ guarantees the property if it holds for every $0\le d\le D$.
+
+\begin{theorem}\label{th:res}
+For each fixed $0<\eps<2$, all sufficiently large $m$, and every $d\le(2-\eps)m/\log m$, delete any $d$ vertices of each parity from $\G$. The remaining graph contains a spanning path between every prescribed pair of vertices of opposite parity. The coefficient 2 is best possible.
+\end{theorem}
+
+A prime-pyramid row of order $n$ is a permutation of $[n]$ that starts at 1, ends at $n$, and has prime adjacent sums. Among all such rows take the lexicographically least. Separately, let $g_1=1$ and let $g_{i+1}$ be the least unused positive integer whose sum with $g_i$ is prime. A fresh choice always exists since there are arbitrarily large primes. Wilson conjectured that the rows converge entry by entry to $(g_i)$ \cite{oeis}. Katsurado identified extension of a fixed greedy prefix as a sufficient condition \cite{desk}. We prove a uniform lower bound for the length of the common prefix.
+
+\begin{corollary}\label{cor:prefix}
+Fix $0<c<2$. For every sufficiently large $n$ the earliest row exists and its first $\lfloor cn/\log n\rfloor$ entries are $g_1,\dots,g_{\lfloor cn/\log n\rfloor}$.
+\end{corollary}
+
+\section{Estimates before and after deletion}
+Put $L=\log m$. For sets in opposite parts let $e(X,Y)$ be their number of edges in $\G$. We use three estimates of She \cite[Lemmas 2.2, 2.4, 3.1 and 3.4]{she}. All vertex degrees are $(2+o(1))m/L$ uniformly. There are constants $C,c_0,c_1>0$ such that, writing $\rho=c_0/(\log\log m)^2$, we have
+\begin{align}
+ e(X,U)&\le |X|m/(2L) &&\text{if } |U|\le2|X|,\ |X|\le\rho m,\label{eq:small}\\
+ e(X,Y)&\ge c_1|X||Y|/L &&\text{if } |X|,|Y|\ge\rho m,\
+ |X|+|Y|\ge m-m/L^2.\label{eq:large}
+\end{align}
+We will also need the stronger small-set estimate
+\begin{equation}\label{eq:tiny}
+ e(X,U)=o(|X|m/L)\quad\text{if }0<|X|=O(m/L),\quad |U|\le2|X|.
+\end{equation}
+Indeed, summing squared degrees into $X$ counts common neighbors of ordered pairs in $X$. The degree and codegree bounds give
+\[
+ \sum_y d_X(y)^2\le C|X|\left(m/L+
+             |X|m(\log\log m)^2/L^2\right).
+\]
+By Cauchy--Schwarz, multiplication by $|U|$ bounds $e(X,U)^2$. Dividing by $(|X|m/L)^2$ gives $O(L/m+|X|(\log\log m)^2/m)=o(1)$. The estimate applies with either parity in the role of $X$.
+
+For $|X|,|Y|\ge\rho m$ we can relax the last hypothesis of \eqref{eq:large} to
+\begin{equation}\label{eq:pad}
+  |X|+|Y|\ge m-O(m/L)
+  \quad\Longrightarrow\quad e(X,Y)\ge(c_1/2)|X||Y|/L
+  .
+\end{equation}
+If necessary enlarge $X$ to give total size $m$. This is possible within its part and adds $O(m/L)$ vertices. Their incident edges number $O(m^2/L^2)$ by the maximum degree. This is $o(|X||Y|/L)$ since $\rho^2L\to\infty$.
+
+\section{Pairing the surviving labels}
+Delete $d$ vertices of each parity and put $h=m-d$. Pair the remaining odd labels $o_i$ bijectively with the even labels $b_i$, $1\le i\le h$, in any order. Form a loopless digraph $D$ with arc $i\to j$ if $i\ne j$ and $o_i+b_j$ is prime. No primality assumption is made on the designated pairs themselves.
+
+\begin{lemma}\label{lem:pair}
+Under the deletion bound in Theorem~\ref{th:res}, $D$ has a directed Hamilton cycle for every pairing.
+\end{lemma}
+\begin{proof}
+Fix $\eps$ and take $m$ large. Each vertex in the surviving bipartite graph has degree at least $\eps m/(2L)$, and dropping the diagonal costs at most one. Set
+\[
+ \eta=\eps/(4L),\qquad \tau=\eta/16,\qquad \nu=L^{-3}.
+\]
+The minimum in- and outdegrees in $D$ exceed $\eta h$. For a set $S$ of $s$ indices with $\tau h\le s\le(1-\tau)h$, let $R$ contain the indices with at least $\nu h$ incoming arcs from $S$. We must show $|R|\ge s+\nu h$. If this fails let $T=[h]\setminus R$ and $t=|T|$. We have
+\[
+ h-t<s+\nu h,\qquad h-s<t+\nu h,\qquad t>(\tau-\nu)h.
+\]
+Take $X=\{o_i:i\in S\}$ and $Y=\{b_i:i\in T\}$. Counting deleted diagonal arcs gives the upper bound
+\begin{equation}\label{eq:upper}
+ e(X,Y)\le \nu ht+h.
+\end{equation}
+
+Suppose first that the smaller of $X,Y$, denoted by $A$, has size $a\le\rho m$. The opposite surviving vertices outside the other set form a set $U$ of size at most $a+\nu h$. Since $s,t\gg_{\eps}m/L$, we have $|U|\le2a$ for large $m$. If $a\le 2(d+\nu h)$ then $a=O(m/L)$, so \eqref{eq:tiny} shows $e(A,U)=o(am/L)$. Subtracting this from the surviving degrees on $A$ yields $e(X,Y)\ge\eps am/(3L)$. If $a>2(d+\nu h)$, adjoin the deleted opposite vertices to $U$. The enlarged set has size at most $a+\nu h+d<2a$. By \eqref{eq:small} it captures at most $am/(2L)$ edges from $A$. The original degree bound now gives $e(X,Y)\ge am/L$. Both lower bounds are $\gg_{\eps}m^2/L^2$, contradicting \eqref{eq:upper}.
+
+If $s,t>\rho m$, their sum exceeds $m-d-\nu h=m-O(m/L)$. By \eqref{eq:pad}, $e(X,Y)\gg \rho^2 m^2/L$, again contradicting \eqref{eq:upper}. Thus $D$ is a robust $(\nu,\tau)$-outexpander. For large $h$, $4(\log^2h/h)^{1/13}<\nu\le\tau\le\eta/16$. The Hamilton cycle follows from the quantitative theorem of Lo and Patel \cite[Theorem 3]{lp}, in the form stated in \cite[Theorem 2.1]{she}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:res}]
+Designate opposite endpoints $u,v$ and remove them temporarily. There are now $d+1$ deletions per part, within the lemma's bound with $\eps/2$ in place of $\eps$ for large $m$. Pair the remaining vertices arbitrarily and take a directed Hamilton cycle. Its arcs give a genuine perfect matching: each odd vertex is used as a tail and each even vertex as a head exactly once. Restore $u,v$. Use that matching together with the formal pair $(u,v)$ as a new bijection. A second application of Lemma~\ref{lem:pair} produces a directed Hamilton cycle. Alternating its arcs with the paired edges gives a cyclic ordering through all vertices. Removing the formal pair leaves the required path; every retained edge has prime sum.
+
+For sharpness, take a vertex of minimum degree $\delta=(2+o(1))m/L$. Delete its $\delta$ neighbors, and $\delta$ vertices of its own parity other than itself. The vertex is isolated, and the remaining graph has more than one vertex. This bounds the largest guaranteed number of balanced deletions from above.
+\end{proof}
+
+\section{A growing greedy prefix}
+\begin{proof}[Proof of Corollary~\ref{cor:prefix}]
+Let $k=\lfloor cn/\log n\rfloor$ and $m=\lceil n/2\rceil$. Work in $\G$, where all vertices have $(1+o(1))n/\log n$ neighbors. Every greedy step switches parity since distinct positive integers have sum at least 3. Inductively, through the first $k+1$ positions the greedy entries lie in $[n-1]$. Indeed, while the current entry lies there, at most $(k+1)/2+1$ eligible opposite-parity labels have been used and at most two labels of $[2m]$ exceed $n-1$. Since $c<2$, an unused neighbor in $[n-1]$ remains. The least unrestricted choice is at most that neighbor.
+
+Choose $j\in\{k,k+1\}$ of parity opposite to $n$, so that $g_j$ and $n$ have opposite parity. If $n$ is even, delete $g_1,\dots,g_{j-1}$; there are $(j-1)/2$ deletions of each parity. If $n$ is odd, also delete $n+1$; since $j$ is even there are then $j/2$ deletions per part. In either case $d\le(k+1)/2=(c+o(1))m/\log m$. Take $0<\eps<2-c$. Theorem~\ref{th:res} gives a spanning path from $g_j$ to $n$. Prepending the deleted prefix yields a valid row beginning with the first $k$ greedy entries. If the earliest valid row differed at one of those positions, at its first difference it would have to choose a smaller unused neighbor than the greedy choice. This is impossible.
+\end{proof}
+
+\subsection*{Finite checks and formal scope}
+An exact subset computation tests all opposite-parity endpoints. For $m=3$ through 9, in increasing order, the first failing deletion counts per part are 0, 1, 1, 1, 2, 2 and 2. The supplement includes a verifier and the first counterexample it encounters at each order. The first 24 rows reconstructed from the definition match T. D. Noe's table in the OEIS. The Lean contribution \cite{lean} verifies the fixed-prefix step and the reduction to a spanning-path theorem. The analytic deletion argument above is a paper proof. Both authors contributed equally to research ideas, planning, discussion and prompting. OpenAI Codex assisted with the argument, prior-work search, computations and writing.
+
+\begin{thebibliography}{9}
+\bibitem{cfg} H.-B. Chen, H.-L. Fu and J.-Y. Guo, Hamiltonicity in prime sum graphs, \emph{Graphs Combin.} 37 (2021), 209--219, \href{https://doi.org/10.1007/s00373-020-02241-1}{doi:10.1007/s00373-020-02241-1}.
+\bibitem{lp} A. Lo and V. Patel, Hamilton cycles in sparse robustly expanding digraphs, \emph{Electron. J. Combin.} 25 (2018), P3.44.
+\bibitem{she} Y.-F. She, Hamiltonicity in graphs defined by primes and primitive elements, \href{https://arxiv.org/abs/2609.19114}{arXiv:2609.19114v1}, 2026.
+\bibitem{oeis} The OEIS Foundation, Entries \href{https://oeis.org/A051237}{A051237} and \href{https://oeis.org/A055265}{A055265}, including the conjecture of R. G. Wilson v.
+\bibitem{yun} JinhyeokYun, Paths with prescribed endpoints in a prime-sum graph, \href{https://github.com/lefttosolve2/open-math-agents/pull/145196}{Open Math Agents, contribution 145196}.
+\bibitem{desk} Katsurado, Prefix-extension criterion, \href{https://lefttosolve.com/p/oeis-a051237}{Left to Solve discussion of A051237}.
+\bibitem{lean} S. Ashtekar and S. Kapre, Research archive for A051237, \href{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/prime-pyramid}{paper, code and formal proof links}. The \href{https://github.com/lefttosolve2/open-math-agents/pull/222938}{Lean contributions} were submitted by S. Ashtekar's project account.
+\end{thebibliography}
+\end{document}
