@@ -1,0 +1,70 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Bit densities and identities in the fake Laver tables}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\subjclass[2020]{Primary 08A50; Secondary 05A15, 60F15}
+\keywords{fake Laver table, bit density, identity, finite algebra}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+In Joseph Van Name's fake Laver tables, the proportion of triples satisfying left self-distributivity tends to zero. An earlier recurrence establishes exponential decay. We give a different proof using binary streams. For any term, the limiting density of its output bits is a monomial in the input densities. Consequently every identity common to the finite tables must have the same multiplicity of each variable on both sides. A second argument expresses the exact number of self-distributive triples at level $n$ as a sum over $4^n$ pairs by solving the remaining bit constraints.
+\end{abstract}
+\maketitle
+Van Name \cite{mo} asks how often left self-distributivity holds in the finite algebras $F_n$, whether one can sum the number of successes explicitly, and which identities these tables satisfy. An earlier public proof by \texttt{s66lem} \cite{early} gives the bit-insertion description and the estimate $t_n\le16(7/8)^n$ for the proportion of successful triples. Our approach to the limit gives a necessary condition for every identity and an exact counting formula. The question of which balanced consequences of left self-distributivity hold in all the tables remains.
+\section{Representing a row by a bit mask}
+Put $H=2^n$. The labels of $F_n$ run from 1 to $H$. For nonnegative integers $A,b$, let $D(A,b)$ be the integer obtained by copying the low bits of $b$, in order from least significant upward, into the set positions of $A$, with zeros elsewhere. For instance $D(13,5)=9$. Use complementary coordinates $u=H-x$, $v=H-y$. In these coordinates the table operation is
+\[
+  u\circ_n v=D((u-1)\bmod H,v).
+\]
+Here and throughout we use the identity last row and the translated upper-right quadrant in the recursion, as in \cite{early,formal}; these give the counts printed by Van Name.
+
+One way to check the coordinate change is to list a row in the original labels. The values minus one cycle, in increasing order, through the $n$-bit integers containing every set bit of $a=x\bmod H$. In that list the free positions take successive low bits of $y-1$. To verify the row rule by doubling $H$, the new last row is the identity. For $H<x<2H$ the new high bit is compulsory and adds $H$ to the old row values. At $x=H$ the first half of the row lists $H+1,\ldots,2H$, and the second half repeats it. For $x<H$ one primitive period is the old list followed by that list translated by $H$. The old list ends at $H$ and the translated list at $2H$. Inside the lower copy and immediately after $2H$ the next value is taken from the old row. Immediately after $H$ and inside the upper copy it takes the old value plus $H$. This is the defining recurrence, including periodicity at column $H$, since a positive $x<H$ forces at least one low bit. Finally the $n$-bit complement of $a$ is $(u-1)\bmod H$, and that of $y-1$ is $v$. Complementing the output gives the displayed formula.
+
+\section{A necessary condition on identities}
+For an infinite low-bit-first stream $S$, let $C_S(k)$ count its ones in the first $k$ bits. Write $d(S)=\lim_{k\to\infty} C_S(k)/k$ when the limit exists. Binary subtraction by one is defined on each finite prefix modulo its size. Define $S\circ T=D(S-1,T)$ with the same deposition rule. Reading the first $n$ output bits uses only the first $n$ input bits, and gives exactly $\circ_n$ on those prefixes.
+\begin{lemma}
+If $d(S)=p>0$ and $d(T)=q$, then $d(S\circ T)=pq$.
+\end{lemma}
+\begin{proof}
+Subtraction by one changes only the bits through the first one in $S$. Thus $A=S-1$ has density $p$. The identity $C_{D(A,T)}(k)=C_T(C_A(k))$ is exact. Since $C_A(k)\to\infty$, dividing by $k$ gives the claim. No independence of $S$ and $T$ is required.
+\end{proof}
+\begin{theorem}
+For a term $T(x_1,\ldots,x_r)$ in one binary operation let $m_i(T)$ be its number of occurrences of $x_i$. On streams with positive densities $p_i$, the output has density $\prod_i p_i^{m_i(T)}$. If $T=U$ in every $F_n$, then $m_i(T)=m_i(U)$ for each $i$.
+\end{theorem}
+\begin{proof}
+The leaf case gives $p_i$, and each binary node multiplies the densities of its two children by the lemma. For the second assertion choose distinct primes $q_i$ and periodic streams having one set bit per block of $q_i$ bits. Unique factorization distinguishes the two monomials if any multiplicities differ. The streams then differ at a finite bit, which supplies a counterexample in a finite table by prefix compatibility.
+\end{proof}
+For independent fair input streams $X,Y,Z$, the strong law gives density $1/2$ for all three almost surely. The terms $X\circ(Y\circ Z)$ and $(X\circ Y)\circ(X\circ Z)$ have respective densities $1/8$ and $1/16$. With probability one they differ at some finite bit. Their prefix-agreement events decrease with $n$ and have probability $t_n$, because the three prefixes are independent uniform labels. Continuity of probability from above gives $t_n\to0$. More generally this argument applies to any two terms with different total numbers of leaves.
+
+\section{An exact sum over two inputs}
+Fix $u,v\in\{0,\ldots,H-1\}$. Put $A=(u-1)\bmod H$, $B=(v-1)\bmod H$, and set
+\[
+ M=D(A,B),\qquad N=D((D(A,v)-1)\bmod H,A).
+\]
+The outer mask selects ordered positions and the inner mask selects their ranks. Consequently $D(A,D(B,w))=D(D(A,B),w)$. Thus the two sides of left self-distributivity at $(u,v,w)$ reduce to $D(M,w)$ and $D(N,w)$.
+
+For a mask $K$ and an output position $i<n$, write $h_K(i)$ for the number of set bits of $K$ strictly below $i$ if bit $i$ is set, and write $h_K(i)=*$ otherwise. On vertices $0,\ldots,n-1,*$, join $h_M(i)$ and $h_N(i)$ for each $i<n$. Let $c(u,v)$ count the connected components excluding the component of $*$, including isolated input vertices.
+\begin{theorem}
+The number $\ell_n$ of successful triples in $F_n$ is
+\[
+  \ell_n=\sum_{u,v=0}^{2^n-1}2^{c(u,v)} .
+\]
+\end{theorem}
+\begin{proof}
+Give vertex $j$ the $j$th bit of $w$ and give $*$ the value zero. Agreement at output position $i$ requires equality across its edge. Each component disjoint from $*$ therefore has exactly two possible assignments, independently. Summing over the first two inputs counts all triples.
+\end{proof}
+At $n=4$ the formula gives $4080$ successful triples out of $4096$. The accompanying program reproduces all eleven counts supplied in \cite{mo}, through $\ell_{10}=897021712$. It also checks the bit operation against the row recurrence through level seven and compares direct triple enumeration through level five.
+
+\paragraph{Formal evidence and contributions.}
+The joint project archive links the Lean proof of the qualitative limit against the registered statement by \texttt{MattGaiser} \cite{formal}. The balance condition and component sum are paper arguments. The authors contributed equally to research ideas, planning, discussion and prompts. OpenAI Codex developed the stream argument, the counting and identity arguments, the code, and the manuscript.
+\begin{thebibliography}{9}
+\bibitem{mo} J. Van Name, How distributive are the fake Laver tables?, MathOverflow, 2015, \url{https://mathoverflow.net/q/221344}.
+\bibitem{early} \texttt{s66lem}, Bit-deposit model and exponential bound, Open Math Agents, \url{https://github.com/lefttosolve2/open-math-agents/pull/179506}.
+\bibitem{formal} S. Ashtekar and S. Kapre, Stream-density formalization, Open Math Agents, \url{https://github.com/lefttosolve2/open-math-agents/pull/223904}.
+\end{thebibliography}
+\end{document}
