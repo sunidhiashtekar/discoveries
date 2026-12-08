@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Golden-ratio prime generators.** Gave a construction of a least prime-generating constant for every fixed exponent above 4/3, including the golden ratio. The proposed digits of the least constant remain unverified. [Preprint and Lean checks](manuscripts/prime-generators/README.md)
+
 - **Nearly self-distributive Laver tables.** Constructed tables with fast-growing row periods where self-distributivity fails but holds on an arbitrarily large fraction of triples. The same construction preserves any classical identity on a large subalgebra. [Paper](manuscripts/laver-families/lifts.pdf) · [Finite replay](manuscripts/laver-families/check.py)
 - **Two formulas for Steenrod squares.** The symmetric factor st(s+t) converts one formula into the other in each degree. AndrewG179 had checked the argument over the field of two elements. Our note gives the calculation for arbitrary module coefficients. [Note](manuscripts/steenrod-symmetry/symmetry.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-180636.lean)
 - **Identities in fake Laver tables.** Every identity valid at all levels must use each variable equally often on both sides. An exact counting formula reproduces all eleven published counts of self-distributive triples. [Paper](manuscripts/fake-laver/densities.pdf) · [Counting program](manuscripts/fake-laver/count.py)
