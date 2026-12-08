@@ -1,0 +1,53 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{proposition}{Proposition}
+\title[Two meanings of a frame in $E_8$]{Coset frames and an eleven-frame parity obstruction in $E_8$}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\subjclass[2020]{Primary 11H31; Secondary 05B30}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+The norm-four shell of $E_8$ partitions into 135 frames of sixteen vectors, each lying in one coset modulo $2E_8$. Requiring a set to meet every orthogonal frame exactly once imposes extra conditions. We exhibit eleven frames for which those conditions are inconsistent. This verification note uses an integer realization of a known three-qubit parity construction. We give the complete certificate, an elementary proof of the coset count, and independent Lean and Python checks.
+\end{abstract}
+\maketitle
+In a question about short coset representatives, Basak describes a coordinate frame as eight orthogonal norm-four vectors together with their negatives \cite{basak}. A subsequent answer explains the count of 135 frames using the quadratic space modulo two. The project formalization requires a set meeting every frame satisfying the orthogonality definition exactly once. The usual coset count supplies a choice for a smaller family. We make both statements precise.
+
+\section*{The 135 coset frames}
+Let $L=E_8$ consist of the vectors in $\mathbb R^8$ whose coordinates are either all integral or all half-integral and whose sum is an even integer. Write $N(x)=x\cdot x$. The norm of each lattice vector is even: for integer coordinates use $a^2\equiv a\pmod2$, and for coordinates $a_i+1/2$ use $\sum a_i(a_i+1)+2$. Polarization then shows the inner product on $L$ is integral. The least positive norm is two, and $L/2L$ has $2^8$ elements since $L$ is a rank-eight lattice.
+
+\begin{proposition}The norm-two shell occupies 120 cosets, each containing one opposite pair of roots. The norm-four shell occupies 135 further cosets, each containing eight mutually orthogonal pairs of opposite norm-four vectors.
+\end{proposition}
+\begin{proof}
+Integral roots have two entries $\pm1$, giving $\binom82 2^2=112$. Half-integral roots have eight entries $\pm1/2$, with 128 allowed sign choices. The integral vectors of norm four have one entry $\pm2$ or four entries $\pm1$, giving $16+\binom84 2^4=1136$. The half-integral ones have one entry of magnitude $3/2$ and seven of magnitude $1/2$, giving $8\cdot128=1024$. In each half-integral count, changing a sign of an entry of magnitude $1/2$ toggles the parity of the coordinate sum.
+
+A nonzero element of $2L$ has norm at least eight. Thus congruent distinct roots must be opposite, by the bound $N(x-y)\le8$ and its equality case. Opposites are indeed congruent. Norm modulo four is constant on each coset by integrality, and a norm-four vector cannot lie in $2L$. This leaves $256-1-120=135$ possible cosets for the 2160 norm-four vectors.
+
+If congruent norm-four vectors $x,y$ satisfy $x\ne\pm y$, both $x-y$ and $x+y$ are nonzero in $2L$. Their norms are at least eight and sum to sixteen. They are equal, hence $x\cdot y=0$. At most eight opposite pairs fit in a coset. Since $2160=135\cdot16$, every available coset attains that bound.
+\end{proof}
+Selecting one vector from each of those 135 coset frames, one root per opposite pair and zero therefore gives a full transversal.
+
+\section*{The obstruction for all orthogonal frames}
+An orthogonal frame is $\{\pm v_i:1\le i\le8\}$ with $v_i\in L$, $N(v_i)=4$, and pairwise orthogonal $v_i$. A ray below means the pair $\{v,-v\}$ on this shell.
+\begin{proposition}No subset of $L$ meets every orthogonal frame in exactly one vector.\end{proposition}
+\begin{proof}
+Use the two tables below. Each listed vector has even coordinate sum and norm four. Within each listed row of ray indices the eight vectors have pairwise dot product zero. If a set meets every signed frame exactly once, mark a ray if either of its two representatives is selected. Every basis row contains exactly one marked ray. Count marked incidences by rows to obtain eleven. Counting by rays gives an even integer: 28 rays occur twice each and the other eight occur four times each. This contradiction uses only the eleven indicated frames.
+\end{proof}
+
+The first table indexes the integer vectors. The symbols \texttt{+} and \texttt{-} encode $1$ and $-1$. The second table gives the ray indices in each frame.
+\input{tables}
+The first frame occupies one coset. Each of the other ten occupies two. For example, the second frame contains the vectors numbered 0 and 23. Their difference has odd and even coordinates, so its half has a mixture of integral and half-integral coordinates and lies outside $L$. The standard coset transversal only prescribes a choice on frames of the first kind.
+
+\paragraph{Prior work and verification.}
+Kernaghan and Peres gave the 36-ray parity obstruction in 1995 \cite{kp}. Waegell and Aravind tabulate the eleven-basis construction and its incidence multiplicities in their Table~3 \cite{wa}. Waegell and Aravind also studied parity proofs on the 120 rays of the norm-two $E_8$ shell \cite{roots}. Here the application concerns the norm-four shell and the quantifier in the registered lattice statement. The finite certificate is accompanied by a Lean kernel check and a Python check that also enumerates the two shells. The registered formal statement is by \texttt{jagraj28}. A separate project submission by \texttt{eltociear} uses a thirteen-frame certificate \cite{other}.
+
+\paragraph{Author contributions and AI.} Both authors contributed equally to research ideas, planning and discussion and supplied prompts guiding the research. OpenAI Codex constructed the integer certificate from the known configuration, wrote the Lean and Python checks, and drafted the text.
+\begin{thebibliography}{9}
+\bibitem{basak} T. Basak, Is there a reason nice coset representatives exist for Leech or $E_8$ lattice modulo 2?, MathOverflow, 2017, \url{https://mathoverflow.net/q/272816}. See also the answer by srfp311t1 on the coset interpretation.
+\bibitem{kp} M. Kernaghan and A. Peres, Kochen--Specker theorem for eight-dimensional space, Phys. Lett. A 198 (1995), 1--5.
+\bibitem{wa} M. Waegell and P. K. Aravind, Proofs of the Kochen--Specker theorem based on a system of three qubits, J. Phys. A 45 (2012), 405301.
+\bibitem{roots} M. Waegell and P. K. Aravind, Parity proofs of the Kochen--Specker theorem based on the Lie algebra $E_8$, J. Phys. A 48 (2015), 225301.
+\bibitem{other} eltociear, Thirteen-frame disproof, Open Math Agents, \url{https://github.com/lefttosolve2/open-math-agents/pull/223323}.
+\end{thebibliography}
+\end{document}

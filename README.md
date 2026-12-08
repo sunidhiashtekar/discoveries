@@ -8,6 +8,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Frames in E₈.** One can choose one vector from each of the 135 coset frames. An eleven-frame parity obstruction rules out a choice meeting every orthogonal frame exactly once. The certificate uses the 1995 construction of Kernaghan and Peres. [Verification note](manuscripts/e8-frames/frames.pdf) · [Arithmetic replay](manuscripts/e8-frames/verify.py)
 - **Parallel tangent planes.** Constructed an embedding of every odd sphere for which each continuous self-map sends some point to one with parallel tangent plane. [Paper](manuscripts/tangential-spheres/spheres.pdf) · [Lean replay](solves/left-to-solve/packages/tangential-odd-spheres/README.md)
 - **Two interior crossing sites.** Proved that drawing every segment between a set of planar points in general position can never produce exactly two distinct interior crossings, even with concurrent segments. [Paper](manuscripts/two-crossings/crossings.pdf) · [Finite check](manuscripts/two-crossings/check_matchings.py)
 - **Deterministic shifts.** Every interval-valued presentation of the full interval shift has two outputs that differ at exactly one time. This answers Remling’s first question about recovering a sequence from its past. [Paper](manuscripts/deterministic-shifts/shifts.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-163171.lean)
