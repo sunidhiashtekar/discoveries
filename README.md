@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **A large character degree still allows highly nonabelian Sylow subgroups.** Affine groups answer Simon’s question negatively in every nilpotency class from two upward. The order-2,880 example has a complete Lean disproof. [Paper and checked example](manuscripts/affine-sylow/README.md)
+
 - **Reordering outer distance bands strictly increases the permanent.** At order 300 the natural order beats all other arrangements of the last eleven bands. The theorem holds for every order from 48 onward. [Paper and exact checks](manuscripts/toeplitz-bands/README.md)
 
 - **Odd abundant numbers have long intervals of divisor sums.** For all 1,081,191 numbers in a cofactor-bounded census, every integer between n/1791 and 1790n/1791 is a sum of distinct proper divisors. [Theorem, census and verifier](manuscripts/odd-abundant-half/README.md)

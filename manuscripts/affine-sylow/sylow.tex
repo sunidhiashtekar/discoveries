@@ -1,0 +1,71 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\UT}{UT}
+\newcommand{\F}{\mathbb F}
+\title[Affine counterexamples]{Affine counterexamples to a Sylow subgroup question}
+\author{Sunidhi Ashtekar}\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}\address[Sarvesh Kapre]{Independent researcher}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 20C15, Secondary 20D20}
+\keywords{Affine group, Sylow subgroup, character degree, mirabolic group}
+\begin{document}
+\begin{abstract}
+C. Simon asked whether a finite group whose largest irreducible complex character degree is the odd part of its order, with square exceeding half the order, must have a normal abelian Sylow $2$-subgroup. We give counterexamples whose Sylow subgroups have every nilpotency class $d\ge2$. For each such $d$ the ratio of the squared degree to the order can be arbitrarily close to one. The examples are affine groups. The representation used is the classical mirabolic representation, for which we include an elementary induction.
+\end{abstract}
+\maketitle
+\section{A question about the largest character degree}
+Let $b(G)$ be the largest irreducible complex character degree of a finite group $G$. Write $|G|_{2'}$ for the odd part of $|G|$. Simon \cite{simon} asked whether
+\[
+ b(G)=|G|_{2'},\qquad b(G)^2>|G|/2
+\]
+imply that a Sylow $2$-subgroup is normal and abelian. He gave a positive argument for metabelian $G$. Geoff Robinson's comment on the question explains why the degree condition alone is insufficient. The affine plane group over $\F_4$ already satisfies both hypotheses: its order is $2880$, its largest degree is $45$, and it has a nonabelian Sylow subgroup of order $64$. The character degrees and Sylow data for this group are tabulated in the LMFDB \cite{lmfdb}.
+
+\begin{theorem}
+For $d\ge2$ and $q=2^e$ with $e\ge2$, put $G=\AGL_d(q)$. Then
+\[
+ b(G)=|G|_{2'}=\prod_{i=1}^d(q^i-1),\qquad
+ \frac{b(G)^2}{|G|}=\prod_{i=1}^d(1-q^{-i})>1-\frac{1}{q-1}.
+\]
+A Sylow $2$-subgroup has nilpotency class $d$. In particular, for every $d\ge2$ and $\epsilon>0$ these groups give a counterexample of class $d$ with $b(G)^2>(1-\epsilon)|G|$.
+\end{theorem}
+The group embeds in $\GL_{d+1}(q)$ as the matrices with last row $(0,\ldots,0,1)$. The classical irreducible representation induced by a nondegenerate character of its upper unitriangular subgroup already supplies the required degree. See Prasad \cite[Lemma 3.2 and its proof]{prasad} for the mirabolic description. The application here concerns Simon's two simultaneous numerical hypotheses and the nilpotency class of the Sylow subgroup.
+
+\section{An elementary degree calculation}
+\begin{lemma}
+For every prime power $q$ and $d\ge0$, $G_d=\F_q^d\rtimes\GL_d(q)$ has an irreducible complex representation of degree $N_d=\prod_{i=1}^d(q^i-1)$.
+\end{lemma}
+\begin{proof}
+Take $G_0$ trivial. Write $V=\F_q^d$, $L=\GL_d(q)$. Fix a nontrivial additive character $\psi$ of $\F_q$. Each linear form $a\in V^*$ gives the character $\psi\circ a$ of the additive group of $V$. These characters are distinct since a nonzero linear form is surjective, and their number is $|V|$. The group $L$ is transitive on the nontrivial characters. Choose $a$ to be the last coordinate and write $\theta=\psi\circ a$. Its stabilizer $H$ in $L$ has bottom row $(0,\ldots,0,1)$, so $H\cong G_{d-1}$ and $[L:H]=q^d-1$.
+
+By induction $H$ has an irreducible module $W$ of dimension $N_{d-1}$. Let $(v,h)\in V\rtimes H$ act on $W$ by $\theta(v)h$. The stabilizer condition makes this a representation. Its induction to $G_d$ has degree $(q^d-1)N_{d-1}$. On restriction to $V$ it splits into $[L:H]$ distinct character spaces, permuted transitively by $L$. A nonzero invariant subspace splits into its intersections with these spaces because the character projectors are linear combinations of elements of $V$. One intersection is nonzero. Translate it into the $\theta$-space: it is then a nonzero $H$-submodule of $W$, hence the whole space. Translating back and using transitivity gives the whole induced module.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Counting successive independent columns in $\GL_d(q)$ and including translations gives $|G|=q^{d(d+1)/2}N_d$. Hence $N_d$ is its odd part and $N_d^2/|G|=\prod_{i=1}^d(1-q^{-i})$. The product is at least $1-\sum_{i=1}^d q^{-i}>1-1/(q-1)$. This exceeds $1/2$ for $q\ge4$. After subtracting $N_d^2$ from the sum of all squared irreducible degrees, the remainder is smaller than $N_d^2$. The lemma therefore gives $b(G)=N_d$.
+
+In the displayed matrix model, $U=\UT_{d+1}(q)$, the upper unitriangular subgroup, has order $q^{d(d+1)/2}$ and is Sylow. To compute its class, let $J$ be the algebra of strictly upper triangular matrices. The commutator of $1+J^a$ with $1+J^b$ lies in $1+J^{a+b}$, since the two groups commute modulo $J^{a+b}$. As $J^{d+1}=0$, the class is at most $d$. Successive commutators of $1+E_{12},1+E_{23},\ldots,1+E_{d,d+1}$ give $1+E_{1,d+1}\ne1$, by the elementary matrix multiplication rule. The class is exactly $d$. Letting $q$ grow through powers of two proves the last assertion.
+\end{proof}
+
+\section{A finite character certificate}
+For $d=2$ and $q=4$, write an element of $U$ as the affine map $(u,v)\mapsto(u+bv+x,v+y)$. Both $b$ and $y$ add under composition. Induce the linear character $(-1)^{\operatorname{Tr}_{\F_4/\F_2}(b+y)}$ from $U$ to $G$. The supplied calculation enumerates all $2880$ group elements and obtains its character on the $45$ signed cosets:
+\[
+\begin{array}{r|rrrr}
+\text{trace}&45&-3&1&0\\
+\text{multiplicity}&1&75&180&2624
+\end{array}
+\]
+Thus its squared norm is $(45^2+75\cdot9+180)/2880=1$. The archived Lean proof \cite{lean} uses this certificate to disprove the original statement. The argument for general $d,q$ above is a written proof.
+
+\paragraph{Contributions.} Both authors contributed equally to research ideas, planning and discussion and supplied prompts. OpenAI Codex assisted with the mathematics, formalization, computation and writing.
+\begin{thebibliography}{4}
+\bibitem{simon} C. Simon, Does $G$ have a normal abelian Sylow $2$-subgroup?, MathOverflow (2018), \url{https://mathoverflow.net/q/304012}.
+\bibitem{lmfdb} The LMFDB Collaboration, Abstract group 2880.c, \url{https://www.lmfdb.org/Groups/Abstract/2880.c}.
+\bibitem{prasad} D. Prasad, Notes on modular representations of $p$-adic groups, and the Langlands correspondence, \href{https://www.math.iitb.ac.in/~dprasad/dp-mod-p-2010.pdf}{author's manuscript}, Lemma 3.2.
+\bibitem{lean} S. Ashtekar and S. Kapre, Formal counterexample for MathOverflow 304012, \href{https://github.com/lefttosolve2/open-math-agents/pull/227575}{Lean proof and project submission 227575} (2026).
+\end{thebibliography}
+\end{document}
