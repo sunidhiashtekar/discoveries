@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Products of three consecutive integers.** Every finite list of fixed rational rescalings misses an entire arithmetic progression of sums. This explains a limitation of an earlier search that reached 100 million. [Paper and checks](manuscripts/three-factor-transfers/README.md)
+
 - **Sums with prescribed least common multiple.** Eight terms with LCM 8! realize every sum from 153 through 154,432. The next sum needs a different LCM, and 9! works. For large orders, the paper proves a growing interval from the minimum. [Paper and checks](manuscripts/lcm-interval/README.md)
 
 - **Prime Toeplitz permanents.** Assigning primes in increasing order gives a permanent within a fixed factor of the minimum, however large the matrix grows. The conjecture asks whether increasing order always attains the minimum. [Paper and checks](manuscripts/prime-toeplitz/README.md)
