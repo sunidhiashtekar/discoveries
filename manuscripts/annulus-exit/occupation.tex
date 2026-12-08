@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\dist}{dist}
+\title[An occupation-time gap]{An occupation-time gap for Brownian exit criteria}
+\author{Sunidhi Ashtekar}\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}\address[Sarvesh Kapre]{Independent researcher}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 60J65, Secondary 35J61, 60J45}
+\keywords{Brownian motion, occupation time, exit time, semilinear elliptic equation}
+\begin{document}
+\begin{abstract}
+For standard Brownian motion in a bounded open set in dimension $d$, we bound the expected time spent outside a compactly contained set before exit from below by the squared boundary separation divided by $4d$. As a consequence, two hypotheses in the probabilistic existence criterion of Hern\'andez-Hern\'andez and Padilla-Longoria cannot hold simultaneously. We also give the corrected maximum of the radial mean exit time in their three-dimensional annulus example and its sharp bounds at fixed shell thickness.
+\end{abstract}
+\maketitle
+\section{Time spent between a set and the boundary}
+Let $B$ be standard Brownian motion in $\mathbb R^d$ with generator $\Delta/2$. Let $D$ be bounded and open, and let $A$ be nonempty and Borel with compact closure contained in $D$. Write $\tau=\inf\{t\ge0:B_t\notin D\}$ and $\rho=\dist(A,D^c)>0$. For $x\in D$, put
+\[
+ u(x)=\mathbb E_x\tau,\qquad v(x)=\mathbb E_x\int_0^\tau {\bf1}_{A}(B_s)\,ds .
+\]
+Both are finite by comparison with the exit time of a containing ball. The inequality $v\le u$ follows pathwise. Strictness with a uniform margin follows from the geometry at the time the path first reaches the outer collar.
+\begin{theorem}\label{gap}
+For every $x\in A$,
+\[
+ u(x)-v(x)\ \ge\ \frac{\rho^2}{4d}.
+\]
+\end{theorem}
+\begin{proof}
+Run the process from $x$ until its distance to $D^c$ first equals $\rho/2$, at time $\sigma$. The distance is continuous, starts at least at $\rho$, and is zero at $\tau$, so $\sigma<\tau$ almost surely. Write $z=B_\sigma$. Since distance to $D^c$ is 1-Lipschitz, every $a\in A$ satisfies $|a-z|\ge\rho/2$. The open ball of radius $\rho/2$ centered at $z$ is therefore contained in $D\setminus A$. The entire time spent in that ball from $\sigma$ until its first subsequent exit contributes to $u-v$ in expectation. Conditional on the path up to $\sigma$, its mean duration is $(\rho/2)^2/d$ by the strong Markov property \cite[Chapter 2]{mp} and the mean ball exit time from its center. The latter formula follows by stopping $|B_t-B_0|^2-dt$ at the ball exit time truncated at $t$, and then letting $t$ increase to infinity.
+\end{proof}
+
+\section{Application to two simultaneous power bounds}
+In Theorem 3.1 of \cite{hp}, take $A=D_1$ and set $S=\sup_D u$, $I=\inf_A v$. Remark 4 there gives $I\le S$. Theorem~\ref{gap} yields $I\le S-\rho^2/(4d)$.
+\begin{corollary}
+For $p>1$, $\lambda>0$, there are no $0<m\le M$ satisfying both (3.4) and (3.5) of \cite{hp} on such a pair $(D,A)$.
+\end{corollary}
+\begin{proof}
+Those two conditions require $S\le M^{1-p}/\lambda$ and $m^{1-p}/\lambda\le I$. Since $1-p<0$, they give $S\le M^{1-p}/\lambda\le m^{1-p}/\lambda\le I<S$.
+\end{proof}
+This incompatibility already applies to the proposed partitions in Examples 1 and 2. It concerns the applicability of the sufficient conditions. Existence of positive solutions by other methods is a separate question. For a numerical measure of the discrepancy, if $I>0$ and one drops the ordering of $m,M$, the two power bounds require
+\[
+ \frac mM\ge (S/I)^{1/(p-1)}
+ \ge \left(1+\frac{\rho^2}{4dI}\right)^{1/(p-1)}.
+\]
+The ratio follows on dividing $\lambda S\le M^{1-p}$ by $\lambda I\ge m^{1-p}$.
+
+\section{Maximum in a spherical shell}
+Example 2 of \cite{hp} treats the shell $a<|x|<b$ in dimension three. Its formula (4.3) for $u$ gives, with $z=|x|$ and $S_0=a^2+ab+b^2$,
+\[
+ u(z)=\tfrac13\big[S_0-ab(a+b)/z-z^2\big].
+\]
+Indeed this profile vanishes at the two endpoints and satisfies $u''+2u'/z=-2$. Set $c=[ab(a+b)/2]^{1/3}$. As $a<c<b$, the factorization
+\[
+ 3z\big[S_0/3-c^2-u(z)\big]=(z-c)^2(z+2c)
+\]
+shows that the maximum is $U=S_0/3-c^2$ and occurs uniquely at radius $c$. Equation (4.4) of \cite{hp} gives the same maximizing radius; the coefficient of $c^2$ in (4.5) needs to be one. For example, at $a=1$, $b=2$ the maximum is $7/3-3^{2/3}$.
+
+Write $R=(a+b)/2$, $h=(b-a)/2$ and $y=c/R$. Then $y^3=1-(h/R)^2$ and $0<y<1$. Substituting into the maximum and cancelling $1-y$ gives
+\[
+ \frac{U}{(b-a)^2}=\frac1{12}+\frac{1+y}{4(1+y+y^2)} .
+\]
+The derivative of the second term is $-y(2+y)/[4(1+y+y^2)^2]$. Thus for fixed thickness the normalized maximum strictly decreases as the inner radius grows. Its sharp bounds are
+\[
+ (b-a)^2/4 < U < (b-a)^2/3 .
+\]
+The lower limit is approached when $R/h\to\infty$ and the upper when $a\downarrow0$. Correcting the value of $U$ leaves the strict occupation-time gap in force.
+
+\paragraph{Verification and contributions.}
+The accompanying Lean files check the corrected radial supremum at all radii, the algebra and order of the normalized profile, and the implication from a strict gap to inconsistent power bounds. The stochastic argument in Theorem~\ref{gap} is proved above. A separate project submission by bigdegenenergy also tests the printed annular assertion \cite{project}. Both authors contributed equally to ideas, planning and discussion, and supplied prompts for AI-assisted mathematics, formalization and writing.
+
+\begin{thebibliography}{9}
+\bibitem{hp} M. E. Hern\'andez-Hern\'andez and P. Padilla-Longoria, A probabilistic approach to the existence of solutions to semilinear elliptic equations, \href{https://arxiv.org/abs/2309.13663v1}{arXiv:2309.13663v1} (2023), Remark 4, Theorem 3.1 and Example 2.
+\bibitem{mp} P. M\"orters and Y. Peres, \emph{Brownian Motion}, Cambridge University Press, Cambridge, 2010, Chapter 2.
+\bibitem{project} Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/227905}{submission 227905} (2026).
+\end{thebibliography}
+\end{document}

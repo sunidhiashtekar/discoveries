@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **A Brownian path spends a definite time outside an inner region before exit.** The mean is at least the squared boundary separation divided by four times the dimension. This makes two hypotheses of a proposed elliptic existence test incompatible. [Paper and Lean checks](manuscripts/annulus-exit/README.md)
+
 - **A large character degree still allows highly nonabelian Sylow subgroups.** Affine groups answer Simon’s question negatively in every nilpotency class from two upward. The order-2,880 example has a complete Lean disproof. [Paper and checked example](manuscripts/affine-sylow/README.md)
 
 - **Reordering outer distance bands strictly increases the permanent.** At order 300 the natural order beats all other arrangements of the last eleven bands. The theorem holds for every order from 48 onward. [Paper and exact checks](manuscripts/toeplitz-bands/README.md)
