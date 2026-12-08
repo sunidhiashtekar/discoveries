@@ -8,6 +8,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Parallel tangent planes.** Constructed an embedding of every odd sphere for which each continuous self-map sends some point to one with parallel tangent plane. [Paper](manuscripts/tangential-spheres/spheres.pdf) · [Lean replay](solves/left-to-solve/packages/tangential-odd-spheres/README.md)
 - **Two interior crossing sites.** Proved that drawing every segment between a set of planar points in general position can never produce exactly two distinct interior crossings, even with concurrent segments. [Paper](manuscripts/two-crossings/crossings.pdf) · [Finite check](manuscripts/two-crossings/check_matchings.py)
 - **Deterministic shifts.** Every interval-valued presentation of the full interval shift has two outputs that differ at exactly one time. This answers Remling’s first question about recovering a sequence from its past. [Paper](manuscripts/deterministic-shifts/shifts.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-163171.lean)
 - **Two bases in a Hausdorff space.** Constructed a Hausdorff space with a σ-locally finite base and proved that every proposed σ-discrete base fails at a connector point. [Lean proof](solves/left-to-solve/proofs/mo-467765.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219683)
@@ -21,7 +22,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 - **A degenerate wave equation.** Verified that the prescribed quadratic coefficient admits no square-integrable pair of fields in the smooth-test formulation. The preprint gives the exact threshold of one half for this relaxed problem and credits the other cutoff proof. [Preprint](manuscripts/wave-flux/flux.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-354948.lean)
 - **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
-The December 7 [replay archive](solves/left-to-solve/README.md) includes 83 proofs of statements or subproblems, 107 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
+The December 7 [replay archive](solves/left-to-solve/README.md) includes 83 proofs of statements or subproblems, 108 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
 

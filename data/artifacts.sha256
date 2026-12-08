@@ -150,7 +150,7 @@ d37d23f24df28f1ca27b47b270d3366455a9a66a701685b567ec376b0e83909e  solves/inversi
 0bd0446c2b7087a8342fef9e4842fd74f36263b0f9f66b04484afc7bbaa31754  solves/inversion-gap-count/check.py
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  solves/left-to-solve/LICENSE
 0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc  solves/left-to-solve/NOTICE
-77eae57ca9b40abd2d167d52ac9277e2075f7b7ff7ad83920d0244cd696515e0  solves/left-to-solve/README.md
+792a76731902ef2e2cf0670f62f5cc15a96a110c96e33296e971ec83ee992d0d  solves/left-to-solve/README.md
 d3553129b33f49f787ea311ae396db1d25853726affed586b91c4d2a0c80beb3  solves/left-to-solve/inputs/01faa2f534d83c747b527383c935499f42c5e0b2/mse-3206134.lean
 207a05f1a9ddf92044467e56864fb1d29ac791dcafc7d809eaa92dd07ef49eb5  solves/left-to-solve/inputs/020d31dec058a67cdc9cb0560f6b996c6c4684e0/oeis-a162180.lean
 2f1470d8495a441e4b5d95e9af94d31a3647549ba24f7f6ad979c7fed70f2bfe  solves/left-to-solve/inputs/054b1515a54a5d41bc7adb7d0158cf5b1e9039ad/oeis-a375204.lean
@@ -366,12 +366,12 @@ aebbcba59b37a46ddefb86d7488316ea94d1af9d3e8cbc2bb0be825eb2579157  solves/left-to
 9c424d1db32db0a96eafcb9ff29fc13d36dddee0ab84375168ec21c65caabdf6  solves/left-to-solve/inputs/fabfa7c630d5ea4705e57e249b8df45dbe75b5c6/oeis-a372975.R1.lean
 d6268bf876f5b02938fd31f65c938380ddf40d93f1d4c3e021b4445c0f83b7c9  solves/left-to-solve/inputs/faed222d27ff01dbae819e3438ce98d879aa0ba9/oeis-a394957.lean
 cdcc915aa8d3c6c20ee867179d4d7a1ef4d429f1cdd4fdffbb1ee5191a7d62e0  solves/left-to-solve/inputs/feadd26d42bf93719c12d50620bfc3161818f9b1/oeis-a275344.lean
-67dddf4dc392e011fc647da206d79b3b920c5e5f5da707453353055fb12158ea  solves/left-to-solve/manifest.json
+79742ade264a0f2c4f137716ec77ec2a2da7da9f6d1d34be0bb38f4b9dbdef0b  solves/left-to-solve/manifest.json
 311887fbe2ee896024c7cdac6cfb65024e78c75b33df9a835b68a783b9e5ab5a  solves/left-to-solve/packages/tangential-odd-spheres/AllDimensions.md
 7793dc9ea58a7ef2a3517356db68f258764b36aac49c33d1bc9fbd87b0b8a7d8  solves/left-to-solve/packages/tangential-odd-spheres/CoincidenceHomotopy.lean
 b4d19dddab692205405503f688e65e191e29fec45b01ba7154191769e1b1440c  solves/left-to-solve/packages/tangential-odd-spheres/DegreeTransport.lean
 30afc430cdbc617e5da130c1702f6d4a0541e73504f11b1c0f5a510b40838f1a  solves/left-to-solve/packages/tangential-odd-spheres/FromOrientation.lean
-678462bbc4033598e7b8b49daeec4763c2a6227c905bd2d46ed5ca3f62266681  solves/left-to-solve/packages/tangential-odd-spheres/README.md
+49efaa3d94f1d7fce1643bb8c38922cd2a18aed514d3dd56697c1ef9e7fdbe90  solves/left-to-solve/packages/tangential-odd-spheres/README.md
 e8124ec97812da3228a2b0a7e84e60ee67935466d50f966372b654852de8aa1b  solves/left-to-solve/packages/tangential-odd-spheres/WithSphereDegree.lean
 014c8eb0b9d8c0fdf192b50348aea17dfc5b7726ab24c31030f1e9dcd03947a1  solves/left-to-solve/packages/tangential-odd-spheres/mo-220619.R1.H2.lean
 2976bfb3cec6fbf7404d970933fa19536df8fe2284078b13649353c026808fed  solves/left-to-solve/packages/tangential-odd-spheres/mo-220619.R1.lean
@@ -542,6 +542,7 @@ b9f2e1c8e2e660b7e1a17da1594f818569d116118d6b314da54557125b5b6010  solves/left-to
 a1d3d046275f5bc33796c825ebe0562ae4321b5fe2a51fe235b54452508bddde  solves/left-to-solve/receipts/reductions/mo-220619.R1.lean.json
 ed467635ff673b9359c7e4a22e084b7f465fe2e97b6e8149a115480226dd178c  solves/left-to-solve/receipts/reductions/mo-233319.R1.lean.json
 c20d3001bce5753a1c59ee16cf0536e6e85961880903e34929b385f4c88f6435  solves/left-to-solve/receipts/reductions/mo-263236.R3.lean.json
+c0db42eae5fe12c567507888499af50845ed0249a81db0397adad667af72b239  solves/left-to-solve/receipts/reductions/mo-263236.R4.lean.json
 b017097a0fd294d18a9a97627a214829bf63ed9ebb12b0ed4cff7b4745af019d  solves/left-to-solve/receipts/reductions/mo-266531.R2.lean.json
 358916030a0a51aef8778e00334f1e535d8c1e3378afaec7c696a7414b6e56fc  solves/left-to-solve/receipts/reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.lean.json
 0f8dd7db71fcc990d3c412914b2b24228bc2ab740f50370143dc750f4a57ddba  solves/left-to-solve/receipts/reductions/mo-268590.R2.H2.R2.lean.json
@@ -615,6 +616,7 @@ e3a3847a4276cc76d41c568890a4193b8cb86122c3fdb23516434dc225b12187  solves/left-to
 2976bfb3cec6fbf7404d970933fa19536df8fe2284078b13649353c026808fed  solves/left-to-solve/reductions/mo-220619.R1.lean
 c71fa2571dc919c95d6bc16db35a88bebf048e2a1a4fa178a7cc5c956c382a56  solves/left-to-solve/reductions/mo-233319.R1.lean
 2a3fc4f23d83bfc6b99d56aa510c98dbc6c072c28f491792bd856d98eab56cf8  solves/left-to-solve/reductions/mo-263236.R3.lean
+319c0fffd7134f3190a8d2ceb1a3fe009e5dca3876e205cb092bbdc7bb08f05f  solves/left-to-solve/reductions/mo-263236.R4.lean
 90140e0ad62c7f2288aa159b8729944393604c50494dcea77ec24fa70bdc5c32  solves/left-to-solve/reductions/mo-266531.R2.lean
 6e92361c097b55bc5732eaca3a05e8802ae8be4a80e1c22987d76c14877c3f65  solves/left-to-solve/reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean
 cef9bb710b750a78e335d12f202327fd71f3a07198474cd69ccb2e926f7a97d7  solves/left-to-solve/reductions/mo-268590.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean

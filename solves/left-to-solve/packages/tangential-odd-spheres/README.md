@@ -11,3 +11,5 @@ python3 port/replay.py --project /path/to/fc --hatcher hatcher --new-mathlib mat
 ```
 
 [Local verification record](port/verification.json) · [Checked reduction](../../reductions/mo-220619.R1.lean). The full theorem uses modular imports outside the single-file submission rules. The reduction and embedding subproblem have their own official checks.
+
+EHRobinson’s [single-file submission](https://github.com/lefttosolve2/open-math-agents/pull/225258) acknowledges the same three-block embedding from the authors’ public desk note and uses a Stokes-theorem argument for nonhomotopy.
