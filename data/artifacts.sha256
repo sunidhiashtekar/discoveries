@@ -503,6 +503,7 @@ c00e0dcd2cfcd9a2fb5507e04deb4875d2f45550ebc98b5b3f7e1889cac8545e  solves/left-to
 05dd689d81f4cb2b165c6ed6bc3b574958fded8f00e66679015ac3a961335525  solves/left-to-solve/receipts/proofs/mo-460867.R1.H1.lean.json
 d3cfd28fed55a37e4550852e75ea829ac579065682f58e3d0d62f5829f8fc940  solves/left-to-solve/receipts/proofs/mo-467765.lean.json
 8545f3ee35050b71a45ce0847e875f7c3f712cb4613a1264085e83ac79cd89da  solves/left-to-solve/receipts/proofs/mo-478556.R1.H1.lean.json
+3bd82fa27ec92589c07950c7eebd6771b318fbb90e5af4e854ee2a7d44f0af6e  solves/left-to-solve/receipts/proofs/mo-480034.lean.json
 da0e1eb7bc93d1dc7f532c32411c149a67d056d7673c0218873f69c6e57af6f1  solves/left-to-solve/receipts/proofs/mo-486998.R1.H2.lean.json
 4e84a38efc608e48b151d3b42b136b9aa613ce1fd6fd72e60e9168c739d75dd8  solves/left-to-solve/receipts/proofs/mo-506044.R1.H2.lean.json
 da80148669504258e1b6b4cb101a4c91707dbae0f8b3b61ae60fe3f1286211d7  solves/left-to-solve/receipts/proofs/mo-506044.R3.H2.lean.json
@@ -728,7 +729,7 @@ f9adfc92d4f83cfe8c41d664a8765e1efc46749ab04d8a4ca4bc58c2775ec0c6  solves/left-to
 b976f24062f671deed43c42830e96f710c642b14dee79fe93632498072c46c67  solves/left-to-solve/reductions/oeis-a395970.R3.lean
 fac5a16a0dd9ce91b7cc1b30a6aad8e984c1d699aec654eaa617c2e36f34859a  solves/left-to-solve/reductions/oeis-a396836.R1.lean
 6f062b278166d611c45bb7bffbaab55044788d2bb77ddf39c72c7c19700efb23  solves/left-to-solve/reductions/oeis-a397323.R1.lean
-b7a405785c82b8f0b859bc872660cde05706533d8726a99fab0034d6048df545  solves/left-to-solve/replay-status.md
+d1cfcdba1cb2cc45437c0cc517d8992343683536a1b9f1101df5a355667c456d  solves/left-to-solve/replay-status.md
 d59bfc13cda14f3794d954bf1523e021985793a8fed56adbbe8313e1fde4f47d  solves/left-to-solve/replay.py
 aa8989a80d106301bc302c6b800db6ee4240d58b088a90b7a669187e2702bea0  solves/left-to-solve/statements/mo-354948.lean
 41b19026b59621c2a09faddfd23ba8c218f34ee0b0e79ec243dbdec3ce2762db  solves/lucas-collatz/Excursion.lean

@@ -25,3 +25,5 @@ python3 replay.py proofs/mo-106746.R1.H2.lean --checker checker --fc fc --omit-a
 The next batch independently accepted the [deterministic-shift proof](receipts/proofs/mo-163171.lean.json), the [Steenrod symmetry proof](receipts/proofs/mo-180636.lean.json), and the [fake Laver table bound](receipts/proofs/mo-221344.lean.json). Each used the archived statement and three standard axioms.
 
 The [sparse Laver family proof](receipts/proofs/mo-221409.lean.json) also passed the independent replay.
+
+The [E₈ parity proof](receipts/proofs/mo-272816.lean.json) passed the independent replay.
