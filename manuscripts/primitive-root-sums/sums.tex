@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\title[Primitive roots with an ordinary sum]{Primitive roots with an ordinary sum and a primitive product}
+\author{Sunidhi Ashtekar}\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}\address[Sarvesh Kapre]{Independent researcher}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 11A07, Secondary 11L05, 11Y16}
+\keywords{Primitive root, character sum, Jacobi sum, least positive representative}
+\begin{document}
+\begin{abstract}
+We give a computer-assisted proof of Zhi-Wei Sun's conjecture that for every prime $p>13$ there are $0<A<B<A+B<p$ such that $A,B,A+B$ and $AB(A+B)$ are primitive roots modulo $p$. On each multiplicative orbit of an admissible modular triple, the proportion of primitive-preserving scalings for which addition has no carry tends to one half, uniformly as $p$ tends to infinity. A sieve based on the prime divisors of $p-1$ reduces the remaining comparisons to a reproducible list of $362{,}240$ prime witnesses.
+\end{abstract}
+\maketitle
+\section{Sun's question}
+Sun \cite{sun} asked whether the least sum counted in OEIS A260947 exists at every prime greater than 13. A solution to the field equation $a+b=c$ can have $[a]+[b]=[c]+p$, where $[x]$ denotes the least positive representative of a nonzero residue. The main issue is to avoid this carry while preserving four order constraints.
+\begin{theorem}\label{sunthm}
+For every prime $p>13$ there exist integers $0<A<B$ with $A+B<p$ such that $A,B,A+B,AB(A+B)$ have multiplicative order $p-1$ modulo $p$.
+\end{theorem}
+In an earlier formal reduction, i-kacba \cite{prior} proved existence of a modular triple, dealt with the small primes and removed the carry for $p\equiv1\pmod4$. The reduction left the lift to ordinary addition for $p\equiv3\pmod4$. We give a Jacobi-sum proof of the modular input, then estimate the carry on the orbit of a fixed triple. The numerical portion of the proof uses only the latter congruence class.
+
+\section{The modular input}
+Write $N=p-1$ and fix a generator $g$ of $\F_p^\times$. A modular triple consists of distinct nonzero $a,b$ such that $a,b,c=a+b$ and $abc$ generate $\F_p^\times$.
+\begin{lemma}\label{modular}
+Every prime $p\ge37$ admits a modular triple.
+\end{lemma}
+\begin{proof}
+Seek $b=ax$ with $x\ne0,-1,1$ and with $x,1+x$ squares. When $3\mid N$, also require $x(1+x)$ to be a noncube. We first count such ratios, temporarily allowing $x=1$. Extend all multiplicative characters by zero at zero, including the principal character $\varepsilon$. Let $\eta$ be the quadratic character. Expanding
+$(\varepsilon+\eta)(x)(\varepsilon+\eta)(1+x)/4$ and summing over $x$ gives a lower bound $(p-5)/4$ for the double-square count. The principal pair contributes $p-2$ and each of the other three sums has absolute value one. Here and below these sums are Jacobi sums up to a unit of absolute value one, by changing $x$ to $-x$.
+
+If $3\mid N$, take a cubic character $\chi$. On the support of the double-square indicator the noncube indicator is $(2-\chi(x(1+x))-\bar\chi(x(1+x)))/3$. For each cubic term the expansion adds four Jacobi sums with both characters nonprincipal, each of absolute value at most $\sqrt p$ by the classical Jacobi sum bounds \cite{conrad}. The simultaneous count is therefore at least $(p-5-4\sqrt p)/6$. This exceeds one for $p\ge37$, so discarding $x=1$ leaves a ratio in both cases.
+
+Put $x=g^u$ and $1+x=g^v$. To choose $a=g^k$ we must make $k,k+u,k+v,3k+u+v$ coprime to $N$. Modulo 2 both $u,v$ are even and any odd $k$ works. If $3\mid N$ then $u+v\not\equiv0\pmod3$. Thus $0,-u,-v$ do not exhaust the residues modulo three, and the fourth test is automatic there. At each larger prime divisor of $N$ at most four residues are forbidden. The Chinese remainder theorem gives a simultaneous $k$, producing the required triple.
+\end{proof}
+
+If $4\mid N$, negation preserves primitivity because $N/2$ is divisible by every prime divisor of $N$. Replacing $(a,b,c)$ by $(-a,-b,-c)$ exchanges the two possible carry values and negates the product. Exactly one of the pair thus gives ordinary addition. For primes $17,19,23,29,31$, the pairs $(3,7),(2,13),(5,10),(2,8),(3,21)$ respectively suffice, as checked by modular exponentiation.
+
+\section{Scaling and the carry}
+Fix $p\equiv3\pmod4$ and a modular triple. Scale $(a,b,c)$ by $g^k$ with $k$ uniform modulo $N$. At a prime $q\mid N$, the four discrete logarithms after scaling are affine functions of $k$, with slopes $1,1,1,3$. A constant function in this test is nonzero since $k=0$ is admissible. Denote the number of forbidden residues by $d_q\le b_q=\min(4,q-1)$. At 2 the allowed residues are exactly the even ones.
+For a set $J$ of odd prime divisors retain only their tests and the parity test. The density $D$ of the surviving exponents is positive by CRT. Among these exponents the fraction failing any specified omitted test at $q$ is exactly $d_q/q$.
+
+Define $f(0)=0$ and $f(x)=[x]/p-1/2$ elsewhere. The ordinary-sum indicator at a multiplier $t$ is
+\[
+ \tfrac12-f(ta)-f(tb)+f(tc).
+\]
+Indeed $[ta]+[tb]-[tc]$ is either zero or $p$.
+\begin{lemma}
+For any nonprincipal multiplicative character $\xi$ and $s\ne0$,
+\[
+ \left|\sum_{t\ne0}\xi(t)f(st)\right|\le \tfrac12\sqrt p(1+\log p).
+\]
+Every even character, including the principal one, gives zero.
+\end{lemma}
+\begin{proof}
+Scaling changes a character sum only by a unit. The normalized additive Fourier coefficient of $f$ at zero vanishes. At frequency $j\ne0$ its absolute value is $|\cot(\pi j/p)|/(2p)$, by differentiating the finite geometric sum and substituting a $p$th root of unity. The chord bound for sine gives at most $1/[4\min(j,p-j)]$. Summation over both halves of the frequency interval costs at most $(1+\log p)/2$. Fourier inversion and the Gauss sum bound $\sqrt p$ for each nonzero frequency \cite{conrad} give the estimate. Even characters cancel in pairs since $f(-x)=-f(x)$.
+\end{proof}
+
+The allowed-set indicator on $\mathbb Z/q$ has mean $h_q=1-d_q/q$. Parseval gives $h_q-h_q^2$ for the sum of squares of its nonconstant normalized Fourier coefficients. By Cauchy--Schwarz, its entire Fourier $\ell^1$ norm divided by $h_q$ is at most
+\[
+ R_q=1+\sqrt{(q-1)b_q/(q-b_q)}.
+\]
+The local Fourier expansions multiply by CRT. Under $t=g^k$, Fourier modes in $k$ are multiplicative characters of $t$. All odd-prime modes alone give even characters because $-1=g^{N/2}$ and each odd $q\mid N/2$. In the parity indicator $(1+(-1)^k)/2$, the nonconstant mode is odd since $N/2$ is odd. Thus only the latter half contributes to a sum against $f$, with total absolute coefficient weight at most $D\prod_{q\in J}R_q$.
+
+For the retained tests, the conditional probability of ordinary addition therefore differs from $1/2$ by at most $E\prod_{q\in J}R_q$, where $E=3\sqrt p(1+\log p)/(2N)$. Subtracting the fraction lost to the omitted tests proves existence whenever
+\begin{equation}\label{test}
+ \tfrac12-\sum_{q\ \mathrm{omitted}} b_q/q > E\prod_{q\in J}R_q .
+\end{equation}
+Every successful multiplier preserves distinctness. Order the two operands by size to obtain the pair in Theorem~\ref{sunthm}.
+
+\section{Uniformity and the finite range}
+For $q\ge97$, $R_q\le31/10<q^{1/4}$. For the odd primes below 97 the finite rational check in \texttt{cover.py} verifies $\prod\max(1,R_q^4/q)\le4096^4$, rounding each $R_q$ upwards in steps of $1/1024$. Thus $\prod R_q\le4096N^{1/4}$ even when all odd tests are kept. In particular:
+\begin{theorem}
+Among all primitive-preserving scalings of any modular triple, the fraction giving ordinary addition is exactly $1/2$ if $4\mid N$. Otherwise its distance from $1/2$ is at most $6144\sqrt p(1+\log p)/N^{3/4}$, uniformly in the initial triple.
+\end{theorem}
+For $N\ge2^{80}$ this last bound is less than $1/2$. To see this, take $2^b\le N<2^{b+1}$, so $p\le2^{b+1}$ and $\sqrt{p/N}<9/8$. It suffices that
+\[
+ 2^{b/4}>(27/8)4096[1+0.7(b+1)] .
+\]
+At $b=80$ the inequality is strict. With each step the left side grows by more than $9/8$ and the right side by less. We used $\log2<0.7$.
+
+For $4\le b<80$ we partition the possible $N$ by divisibility. The following recursion gives a finite certificate for the cases where \eqref{test} is inconclusive. All pruning comparisons are rational.
+\begin{enumerate}
+\item In a dyadic band $[L,H]=[2^b,2^{b+1}-1]$, start with 2 included. At a node the included prime product is $P$; smaller examined primes not included are excluded. Discard a node with $P>H$.
+\item Bound the unknown factors by appending the smallest unexamined primes in order, stopping before the product exceeds $H$. The actual list is at most this long, and each actual factor is at least its corresponding hypothetical factor.
+\item Try each prefix of the combined ordered list of odd factors as the kept tests. Use $3(1+0.7(b+1))(\lfloor\sqrt{L+1}\rfloor+1)/(2L)$ as an upper bound for $E$, since $\sqrt{N+1}/N$ decreases. Round each $R_q$ up as above. Both $b_q/q$ and $R_q$ decrease for $q\ge5$. When the first unexamined prime is 3, bound its slot by $4/5$ for the density loss and 5 for the norm, also valid if the actual first prime skips 3. Fewer actual slots can only help: if a prescribed prefix is too long, keep all actual slots. Whenever \eqref{test} succeeds with these bounds, prune the node.
+\item If at most 5000 multiples of $P$ remain or the next prime reaches 1009, output \emph{every} multiple of $P$ in the band. Otherwise branch on inclusion and exclusion of the next prime. Extra moduli introduced by ignoring exclusions at output are harmless.
+\end{enumerate}
+This produces 11,937 progressions. Restriction to $N\equiv2\pmod4$ and removal of repetitions leave 1,790,609 candidate integers $p=N+1$. For every submitted witness $(p,A,B)$ the independent verifier proves primality, factors $p-1$, checks $0<A<B<A+B<p$, and checks
+\[
+ x^{p-1}\equiv1\pmod p,\qquad
+ x^{(p-1)/q}\ne1\pmod p\quad(q\mid p-1\text{ prime})
+\]
+for all four values $x$. Removing these $362{,}240$ primes leaves $1{,}428{,}369$ candidates, each tested composite. The largest residual prime is $560{,}566{,}569{,}913{,}351$, witnessed by $(11,44)$. The largest witness sum is 410. This exhausts the exceptions to the analytic estimate and proves Theorem~\ref{sunthm}.
+
+\paragraph{Reproducibility and credit.}
+The \href{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/primitive-root-sums}{supplement} contains the cover, the compressed witness table, its generator, and an independent FLINT replay. The formal project includes checked reductions and partial certificates. The proof of the full assertion here combines the written argument with the finite computation.
+We credit i-kacba's earlier modular result and sign argument and perturbedmuffin's suggestion of character sums in the project discussion \cite{prior}. Both authors contributed equally to ideas, planning and discussion, and supplied prompts. OpenAI Codex assisted with the mathematics, code, formalization and writing.
+
+\begin{thebibliography}{9}
+\bibitem{conrad} K. Conrad, \emph{Gauss and Jacobi sums on finite fields and $\mathbb Z/m\mathbb Z$}, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{expository notes}, Section 2.
+\bibitem{prior} i-kacba, Reduction of A260947, \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a260947.R1.lean}{Lean source}, and contributors to the \href{https://lefttosolve.com/p/oeis-a260947}{Left to Solve project discussion}, 2026.
+\bibitem{sun} Z.-W. Sun, \href{https://oeis.org/A260947}{OEIS A260947}, least primitive root expressible as a sum of two smaller primitive roots with primitive product, 2015.
+\end{thebibliography}
+\end{document}

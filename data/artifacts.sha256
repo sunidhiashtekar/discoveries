@@ -150,7 +150,7 @@ d37d23f24df28f1ca27b47b270d3366455a9a66a701685b567ec376b0e83909e  solves/inversi
 0bd0446c2b7087a8342fef9e4842fd74f36263b0f9f66b04484afc7bbaa31754  solves/inversion-gap-count/check.py
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  solves/left-to-solve/LICENSE
 0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc  solves/left-to-solve/NOTICE
-1d05fca02e755995df7346e5f75daf58f66a5d67d9c530e166fad2c2b6a5a28c  solves/left-to-solve/README.md
+4e8d5a0d54e3fc85316d8e3ff849f22f7bbfe66d002a6dd75b0f746aeaa20d29  solves/left-to-solve/README.md
 8a3a218a682448f976fb2ca87ec737bba1790bef9bcfddbe515721d4b1697988  solves/left-to-solve/diagnostic-replays/december-7-follow-up.json
 a6897d8cf372af5dbb17c9affd8b55dbf6aed2bfd5128edd5163f586e6d6a811  solves/left-to-solve/diagnostic-replays/proofs/mo-106746.R1.H1.lean.json
 95f7d2dd0c7c2c7512968cc565a18b94e2d657849e7a1208a410fe23444aacbb  solves/left-to-solve/diagnostic-replays/proofs/mo-106746.R1.H2.lean.json
@@ -440,7 +440,7 @@ d6268bf876f5b02938fd31f65c938380ddf40d93f1d4c3e021b4445c0f83b7c9  solves/left-to
 38e6f550341be385605f0f3d33767bca9f7c6e6191fdcd7e39cf021109b93af3  solves/left-to-solve/inputs/fcf95f839021136743d5e751b3a50893c357999a/arxiv-2501.00250.lean
 cdcc915aa8d3c6c20ee867179d4d7a1ef4d429f1cdd4fdffbb1ee5191a7d62e0  solves/left-to-solve/inputs/feadd26d42bf93719c12d50620bfc3161818f9b1/oeis-a275344.lean
 cee5c22b6447d84253aa07316da30a63359b339c1ec6b9348e4188c8b0d7096f  solves/left-to-solve/inputs/fecf9c7123eb0a05cfb525212493b5c50eec3e69/mo-425858.lean
-5af37c999ccabc09357611c4c5acf8e6e8f6a1f8ef66d8c1f9b3e5af72e363a8  solves/left-to-solve/manifest.json
+54ac612fe806925717d90cf82f07acac5c6b5621bc040a4a03efc0db690519b4  solves/left-to-solve/manifest.json
 311887fbe2ee896024c7cdac6cfb65024e78c75b33df9a835b68a783b9e5ab5a  solves/left-to-solve/packages/tangential-odd-spheres/AllDimensions.md
 7793dc9ea58a7ef2a3517356db68f258764b36aac49c33d1bc9fbd87b0b8a7d8  solves/left-to-solve/packages/tangential-odd-spheres/CoincidenceHomotopy.lean
 b4d19dddab692205405503f688e65e191e29fec45b01ba7154191769e1b1440c  solves/left-to-solve/packages/tangential-odd-spheres/DegreeTransport.lean
@@ -545,6 +545,7 @@ b3bcefd2fda337506ccf0c1e11b088059f1908a0fec22941eb8c711e4ba1272f  solves/left-to
 b2d3bc0f251cd85f3d8e0cf2025463340df2e899b55a6fd8ef46ec108bcddbb1  solves/left-to-solve/proofs/oeis-a260947.R1.H1.R1.H3.lean
 6eb28c6d53667df6ed05573e3026d5d146e01a0823b89cac1f7bace3c157178d  solves/left-to-solve/proofs/oeis-a260947.R2.H1.R1.H1.R1.H1.lean
 538a58680025068aa93c407bac9fa96d075605e33644513497e9f8c5767d8ebe  solves/left-to-solve/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean
+b6e37fbd7c5507ca04fb30b085c781625304559d9427367d84209f14f4fbc29e  solves/left-to-solve/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean
 129215a7a7bab2d4a1df471003564e8aae6f5d463686495a6997424a99ce8db4  solves/left-to-solve/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H2.lean
 c3e6c8cd9040431c46104a942c303d981951036d73dc135cd93424be5ff046b4  solves/left-to-solve/proofs/oeis-a260947.R2.H1.R1.H1.R1.H3.lean
 41943a5ed2afdf1cc1e4865d10455264d5ebe54346d2c21e0a3dfc3c45212f4c  solves/left-to-solve/proofs/oeis-a260947.R2.H1.R1.H2.lean
@@ -654,6 +655,7 @@ b80b004df33f8e112ff1b44fa6a4a9fcebafe14b376c4b54bdf4295bc4b71eda  solves/left-to
 8800abf1e2f9934623e702bf279ed9191869c439cfe5c4c5c4d202dd01535404  solves/left-to-solve/receipts/proofs/oeis-a260947.R1.H1.R1.H3.lean.json
 532868a5f9e8f126cf626a31c785d2b0e95f72216bc01a890a437c4a5a78caf8  solves/left-to-solve/receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H1.lean.json
 027e26254bdf4f2ebbe10c5899a901a1b49f08c747960816bbed452502718df8  solves/left-to-solve/receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean.json
+cffa2d2399e08ae8d846aa6ed6031c3f5874dd10014d486bc69f82b9869d34b3  solves/left-to-solve/receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean.json
 bbd6378c6d1c4e29361e565cddcccf5b04cf38226327f266f78fb0a978a512e8  solves/left-to-solve/receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H2.lean.json
 a43f3446db3a4464241f69c322c69bd1c4f7a3fa12c541e331e90ad09ccd6936  solves/left-to-solve/receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H3.lean.json
 f7b4772609b3934130cd29febcb53207cca8796b5b5ffb564007de4a2cf938eb  solves/left-to-solve/receipts/proofs/oeis-a260947.R2.H1.R1.H2.lean.json

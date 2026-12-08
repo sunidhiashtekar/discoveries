@@ -284,3 +284,4 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [reductions/oeis-a396363.R1.H2.R1.H1.R1.lean](reductions/oeis-a396363.R1.H2.R1.H1.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a396363.R1.H2.R1.H1.R1.lean.json) |
 | [proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean](proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean.json) |
 | [reductions/oeis-a325808.R1.lean](reductions/oeis-a325808.R1.lean) | Reduction | [Checker receipt](receipts/reductions/oeis-a325808.R1.lean.json) |
+| [proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean](proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean) | Subproblem | [Checker receipt](receipts/proofs/oeis-a260947.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean.json) |

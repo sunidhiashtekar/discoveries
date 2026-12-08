@@ -10,6 +10,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **Four primitive roots at every prime above 13.** Two primitive roots can be chosen so their ordinary sum is below the prime and both their sum and the product of all three are primitive roots. The finite check supplies 362,240 explicit witnesses for Sun’s conjecture. [Paper and reproducible certificate](manuscripts/primitive-root-sums/README.md)
+
 - **A Brownian path spends a definite time outside an inner region before exit.** The mean is at least the squared boundary separation divided by four times the dimension. This makes two hypotheses of a proposed elliptic existence test incompatible. [Paper and Lean checks](manuscripts/annulus-exit/README.md)
 
 - **A large character degree still allows highly nonabelian Sylow subgroups.** Affine groups answer Simon’s question negatively in every nilpotency class from two upward. The order-2,880 example has a complete Lean disproof. [Paper and checked example](manuscripts/affine-sylow/README.md)
@@ -61,7 +63,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 - **A degenerate wave equation.** Verified that the prescribed quadratic coefficient admits no square-integrable pair of fields in the smooth-test formulation. The preprint gives the exact threshold of one half for this relaxed problem and credits the other cutoff proof. [Preprint](manuscripts/wave-flux/flux.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-354948.lean)
 - **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
-The December 8 [replay archive](solves/left-to-solve/README.md) includes 120 proofs of statements or subproblems, 137 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
+The December 8 [replay archive](solves/left-to-solve/README.md) includes 121 proofs of statements or subproblems, 137 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
 
