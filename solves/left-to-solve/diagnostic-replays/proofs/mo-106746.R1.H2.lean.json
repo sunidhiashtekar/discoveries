@@ -1,0 +1,7 @@
+{
+  "file": "proofs/mo-106746.R1.H2.lean",
+  "source_sha256": "3259550f180bc2579890a5dc48ce91656a9ba17117178f8bf121a0de857dd725",
+  "checked_sha256": "17bf03a55890c6cb9b9027262c49a4e769d867f7e4284faa9c07fb7a7849801d",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

@@ -15,6 +15,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("file", help="archive path such as proofs/mo-467765.lean")
 parser.add_argument("--checker", required=True, type=Path, help="open-math-agents checkout")
 parser.add_argument("--fc", required=True, type=Path, help="dedicated formal-conjectures checkout with Lake cache")
+parser.add_argument("--omit-axiom-report", action="store_true",
+                    help="omit the recorded trailing diagnostic when replaying the two Johnson genus proofs")
 args = parser.parse_args()
 entries = {row["path"]: row for row in json.loads((ROOT / "manifest.json").read_text())}
 if args.file not in entries:
@@ -26,6 +28,11 @@ for name, checkout, expected in [("checker", checker, CHECKER), ("formal-conject
     if revision != expected:
         parser.error(f"checkout the {name} revision {expected}")
 entry = entries[args.file]
+if args.omit_axiom_report:
+    audit = ROOT / "diagnostic-replays" / (args.file + ".json")
+    if not audit.is_file():
+        parser.error("no diagnostic-only replay is recorded for this file")
+    replay_record = json.loads(audit.read_text())
 
 def place(source, destination, expected):
     data = source.read_bytes()
@@ -42,6 +49,16 @@ with tempfile.TemporaryDirectory(prefix="lts-replay-") as temp:
     for name, digest in entry["inputs"].items():
         place(ROOT / "inputs" / digest / Path(name).name, stage / name, digest)
     place(ROOT / args.file, stage / args.file, entry["blob"])
+    if args.omit_axiom_report:
+        staged = stage / args.file
+        data = staged.read_bytes()
+        report = b"\n#print axioms OMA.solution\n"
+        if not data.endswith(report):
+            raise SystemExit("The recorded trailing diagnostic is absent")
+        normalized = data[:-len(report)] + b"\n"
+        if hashlib.sha256(normalized).hexdigest() != replay_record["checked_sha256"]:
+            raise SystemExit("Diagnostic-only replay digest mismatch")
+        staged.write_bytes(normalized)
     result = subprocess.run(["bash", "tools/check.sh", args.file, "verdict.json"],
                             cwd=stage, env={**os.environ, "OMA_FC": str(fc)})
     receipt = stage / "verdict.json"

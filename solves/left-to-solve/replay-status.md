@@ -10,3 +10,14 @@ The December 7 batch attempted 113 archived entries. The checker accepted 107. T
 | [proofs/mo-507228.R1.H1.R1.H1.lean](proofs/mo-507228.R1.H1.R1.H1.lean) | could not build imported module OMAReductions.R_mo_507228_R1_H1_R1 |
 | [proofs/oeis-a323830.lean](proofs/oeis-a323830.lean) | timeout: over 30 minutes |
 | [reductions/mo-507228.R1.H1.R1.lean](reductions/mo-507228.R1.H1.R1.lean) | could not build imported module OMAReductions.R_mo_507228_R1 |
+
+### Johnson genus follow-up
+
+The checker accepted both proofs after removing their final `#print axioms OMA.solution` command. That command prints an audit report after the theorem has been defined. Every theorem and proof term is identical in the two versions. The original files are preserved above. The follow-up records pin both byte sequences.
+
+```sh
+python3 replay.py proofs/mo-106746.R1.H1.lean --checker checker --fc fc --omit-axiom-report
+python3 replay.py proofs/mo-106746.R1.H2.lean --checker checker --fc fc --omit-axiom-report
+```
+
+[Genus-two proof receipt](diagnostic-replays/proofs/mo-106746.R1.H1.lean.json) · [Dart-count and Euler-bound receipt](diagnostic-replays/proofs/mo-106746.R1.H2.lean.json).
