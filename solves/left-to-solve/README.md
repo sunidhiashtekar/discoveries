@@ -46,6 +46,7 @@ For A323830 the [merged accumulator statement](https://github.com/lefttosolve2/o
 | [proofs/mo-233319.R1.H2.lean](proofs/mo-233319.R1.H2.lean) | Subproblem | [PR 219836](https://github.com/lefttosolve2/open-math-agents/pull/219836) |
 | [proofs/mo-266531.R2.H1.lean](proofs/mo-266531.R2.H1.lean) | Subproblem | [PR 219692](https://github.com/lefttosolve2/open-math-agents/pull/219692) |
 | [proofs/mo-272816.lean](proofs/mo-272816.lean) | Full statement | Local check |
+| [proofs/mo-281949.lean](proofs/mo-281949.lean) | Full statement, analytic spread under quotients | [Local checker receipt](receipts/proofs/mo-281949.lean.json). The fiber-cone map appears in [Heinzer and Kim](https://www.math.purdue.edu/~heinzer/preprints/cone19.pdf). [faddat’s earlier PR](https://github.com/lefttosolve2/open-math-agents/pull/226237) covers the same target. |
 | [proofs/mo-292129.lean](proofs/mo-292129.lean) | Full statement | [PR 220955](https://github.com/lefttosolve2/open-math-agents/pull/220955) |
 | [proofs/mo-314229.R1.H2.R1.H1.lean](proofs/mo-314229.R1.H2.R1.H1.lean) | Subproblem | [PR 224409](https://github.com/lefttosolve2/open-math-agents/pull/224409) |
 | [proofs/mo-336798.R1.H2.lean](proofs/mo-336798.R1.H2.lean) | Subproblem | [PR 222850](https://github.com/lefttosolve2/open-math-agents/pull/222850) |

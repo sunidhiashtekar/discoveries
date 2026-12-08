@@ -27,3 +27,5 @@ The next batch independently accepted the [deterministic-shift proof](receipts/p
 The [sparse Laver family proof](receipts/proofs/mo-221409.lean.json) also passed the independent replay.
 
 The [E₈ parity proof](receipts/proofs/mo-272816.lean.json) passed the independent replay.
+
+The [MO 448407 proof](proofs/mo-448407.lean) passed the [independent checker replay](diagnostic-replays/proofs/mo-448407.lean.json).
