@@ -1,0 +1,10 @@
+{
+  "file": "reductions/oeis-a352801.R1.H2.R2.lean",
+  "type": "reduction",
+  "problem": "oeis-a352801.R1.H2.R2",
+  "polarity": "proof",
+  "target": "OMA.R_oeis_a352801_R1.H2",
+  "theorem": "OMA.R_oeis_a352801_R1_H2_R2.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

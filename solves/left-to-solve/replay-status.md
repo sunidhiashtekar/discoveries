@@ -44,3 +44,7 @@ python3 replay.py reductions/mo-507228.R1.H1.R1.lean --checker checker --fc fc
 ```
 
 On December 8 the independent replay of [the odd-deficiency-six subproblem](proofs/oeis-a087485.R2.H1.lean) passed after its parent statement was built. The 54 overnight additions have individual checker receipts next to their index entries. Those receipts record the original checks.
+
+## December 11 archive update
+
+The 48 additional files were matched byte for byte to their public pull-request revisions. Each entry includes its original checker receipt and pinned local inputs. The update verifies the Git blob IDs and dependencies. It does not represent a fresh independent Lean run for each file. Two previously archived files now also link to their submitted revisions.

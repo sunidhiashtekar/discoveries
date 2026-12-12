@@ -1,0 +1,10 @@
+{
+  "file": "reductions/arxiv-2209.09843.R3.lean",
+  "type": "reduction",
+  "problem": "arxiv-2209.09843.R3",
+  "polarity": "proof",
+  "target": "type_of% @OMA.S_arxiv_2209_09843.main",
+  "theorem": "OMA.R_arxiv_2209_09843_R3.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

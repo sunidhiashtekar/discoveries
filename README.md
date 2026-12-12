@@ -4,11 +4,14 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 [Selected discoveries](https://sunidhiashtekar.com/discoveries/) · [Search all contributions](https://sunidhiashtekar.com/contributions/) · [Browse the catalog on GitHub](catalog/README.md)
 
-[Left to Solve manuscripts by Sunidhi Ashtekar and Sarvesh Kapre, and journal submissions](manuscripts/README.md)
+[Joint manuscripts with Sarvesh Kapre](manuscripts/README.md) · [Sarvesh’s research archive](https://github.com/sarveshkapre/discoveries)
 
-[December 7 report on twelve full proofs and their attribution](manuscripts/2026-12-07-proof-report.md)
+[December 11 results and attribution](manuscripts/2026-12-11-results.md) · [December 7 proof report](manuscripts/2026-12-07-proof-report.md)
 
 ## Mathematical proofs and counterexamples
+
+- **Two families of inversion sequences have the same size.** For every positive length n, both pattern-avoidance classes in Conjecture 2(1) of Callan, Jelínek and Mansour have exactly $\binom{2n-2}{n-1}$ members. Lean checks the original definitions and both counts. [Proof and replay](solves/inversion-gap-count/REPLAY.md) · [Manuscript](solves/inversion-gap-count/class-110.pdf)
+- **A missing entry in a proposed finite list.** The number 321,253,732,800 satisfies all four divisor conditions in the formal version of OEIS A328549. The number appears in related tables but is absent from the proposed list. [Question](https://oeis.org/A328549) · [Lean disproof](solves/left-to-solve/proofs/oeis-a328549.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/228690)
 
 - **Three divisor identities hold on the same infinite family.** Taking the divisor sum and counting divisors in either order gives 480. Counting distinct prime factors gives 6 in either order, and counting with multiplicity gives 12. [Two-page proof and arithmetic checks](manuscripts/divisor-commutation/README.md)
 
@@ -65,7 +68,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 - **A degenerate wave equation.** Verified that the prescribed quadratic coefficient admits no square-integrable pair of fields in the smooth-test formulation. The preprint gives the exact threshold of one half for this relaxed problem and credits the other cutoff proof. [Preprint](manuscripts/wave-flux/flux.pdf) · [Lean proof](solves/left-to-solve/proofs/mo-354948.lean)
 - **Triangle-free matrix rank.** Established the proposed inequality for matrices of order at most 27 or rank at most 8. [Submission](https://github.com/lefttosolve2/open-math-agents/pull/219692)
 
-The December 8 [replay archive](solves/left-to-solve/README.md) includes 121 proofs of statements or subproblems, 137 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
+The December 11 [replay archive](solves/left-to-solve/README.md) includes 134 proofs of statements or subproblems, 172 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
 
@@ -92,7 +95,7 @@ As of December 6, 2026, the catalog contains 141 records. The entries count pape
 | [Small Circuits](community/small-circuits/README.md) | 75 public submissions. Upstream [merged 37 proofs](community/small-circuits/results.md), including 19 exact minima. The checker accepted 31 more whose pull requests closed without merging. Six stopped at intake and one unit retired before checking. Individual records link to the upstream decisions. |
 | [Local proof and certificate collections](solves/circuits/README.md) | 46 collections with source, checksums, and a declaration index. Bounds, exact minima, and unresolved cases are described individually. |
 | [Circuit construction benchmark](solves/monotone-construction-benchmark/README.md) | On 75 reference functions, factoring increased the number of matching constructions from 13 to 20. All gate programs and the search are available for replay. |
-| [Left to Solve](community/left-to-solve/README.md) | The earlier register records the first contributions. The [December 7 archive](solves/left-to-solve/README.md) links the current proof files and the [manuscript index](manuscripts/README.md) records journal submissions. |
+| [Left to Solve](community/left-to-solve/README.md) | The earlier register records the first contributions. The [December 11 archive](solves/left-to-solve/README.md) links the current proof files and the [manuscript index](manuscripts/README.md) records journal submissions. |
 | [Class 110 of the inversion-sequence conjecture](solves/inversion-gap-count/REPLAY.md) | Lean proves the central binomial formula for both original avoidance classes at every positive length and verifies their equality at length zero. |
 | [Delacorte certificate](catalog/records/delacorte-grid-certificate.md) | A separate, locally checked certificate for a particular grid. |
 | [Biodivine](community/biodivine/README.md) | An independently replayed consistency audit of Boolean model 097. The pull request remains open. |

@@ -22,6 +22,18 @@
     }
   },
   {
+    "path": "proofs/arxiv-2209.09843.R3.H1.lean",
+    "project": "mathoverflow:339137",
+    "status": "submitted",
+    "blob": "60c7307ec8923863a86dde0ea02bf3f4941f06e6",
+    "pr": 229067,
+    "head": "5aff592a569d47b1d1cc58399e62d56a96241bbc",
+    "inputs": {
+      "reductions/arxiv-2209.09843.R3.lean": "ee1d8033fe7a8115d62ecd12cf6a06ceabaf09d1",
+      "statements/arxiv-2209.09843.lean": "c3238afb2449b9031f2819b73769d2a192aceafa"
+    }
+  },
+  {
     "path": "proofs/arxiv-2303.14266.lean",
     "project": "arxiv:2303.14266",
     "status": "local",
@@ -34,12 +46,13 @@
   {
     "path": "proofs/arxiv-2309.13663.lean",
     "project": "arxiv:2309.13663",
-    "status": "local",
+    "status": "submitted",
     "blob": "fdab4ac7229814019eadbbd7bf6db7ddc100c7b2",
-    "pr": null,
+    "pr": 231019,
     "inputs": {
       "statements/arxiv-2309.13663.lean": "9e56160cec98df14969b98e920ad92c5f393f1f6"
-    }
+    },
+    "head": "6e7af1d411870386f57dcf6c5a5f01d398df87e4"
   },
   {
     "path": "proofs/arxiv-2501.00250.lean",
@@ -251,6 +264,19 @@
     "pr": null,
     "inputs": {
       "statements/mo-249489.lean": "00328cdbdd8d091072af8354caf8576531ceb803"
+    }
+  },
+  {
+    "path": "proofs/mo-250801.R2.H2.R1.H2.lean",
+    "project": "mo:250801",
+    "status": "submitted",
+    "blob": "8fbb9a506b28fd5995dcd81fca13d4ded62d0c17",
+    "pr": 230813,
+    "head": "00827d32f52279c3ceabcaa85fc032d4b37dd7e8",
+    "inputs": {
+      "reductions/mo-250801.R2.H2.R1.lean": "5aa795502fecdec7950889a678e9a58c32a6e8ab",
+      "reductions/mo-250801.R2.lean": "043efa2627c1337cf9d24f28d00ae77280d96b71",
+      "statements/mo-250801.lean": "19d193a149bd6ed91df73ca69571ad903206060a"
     }
   },
   {
@@ -693,6 +719,19 @@
     }
   },
   {
+    "path": "proofs/oeis-a069748.R1.H1.R1.H2.lean",
+    "project": "oeis:A069748",
+    "status": "submitted",
+    "blob": "68e9c04544f78d56c2e4e7ef037031f83b9ea22b",
+    "pr": 230960,
+    "head": "5af1e7d9e366a210405b1682bee93e268b498c44",
+    "inputs": {
+      "reductions/oeis-a069748.R1.H1.R1.lean": "efd1a31ff75614105a8066d3c06edda0d497dfca",
+      "reductions/oeis-a069748.R1.lean": "331979f874520653d4118cf72f83690e462c4af2",
+      "statements/oeis-a069748.lean": "17b1e2ae9401ec8d47179fbce0170c47126aa981"
+    }
+  },
+  {
     "path": "proofs/oeis-a076361.R1.H2.lean",
     "project": "oeis:A076361",
     "status": "local",
@@ -701,6 +740,18 @@
     "inputs": {
       "reductions/oeis-a076361.R1.lean": "201739ce8900e3cd1e786948565cd2c2777c7925",
       "statements/oeis-a076361.lean": "be4466621b3368b428aba57b4231c9830f2056f9"
+    }
+  },
+  {
+    "path": "proofs/oeis-a079104.R2.H1.lean",
+    "project": "oeis:A079104",
+    "status": "submitted",
+    "blob": "a4680b036007d7c24f2eb2efc6eadf6150fa23f0",
+    "pr": 229773,
+    "head": "61bd52a9f1d01effe4a87292230cf72d2e0ee179",
+    "inputs": {
+      "reductions/oeis-a079104.R2.lean": "76d1f62b9d33e72fac82e408ea171dd41e126141",
+      "statements/oeis-a079104.lean": "9ba791c41b0e087475bf3cf5bef0587f8dfc6ee3"
     }
   },
   {
@@ -752,6 +803,18 @@
     }
   },
   {
+    "path": "proofs/oeis-a133144.R2.H1.lean",
+    "project": "oeis:A133144",
+    "status": "submitted",
+    "blob": "a5e99d446762b1c92a23007e5bf86754f57ee84d",
+    "pr": 229354,
+    "head": "71fb2c1dccb346810f45cf7ce5ad386d895eef48",
+    "inputs": {
+      "reductions/oeis-a133144.R2.lean": "14cd6bc2ba9a820804d45d9759fa9a5b6ea902a6",
+      "statements/oeis-a133144.lean": "591e59efb9883a57ff4f196e5adc17de53ba3464"
+    }
+  },
+  {
     "path": "proofs/oeis-a133154.R1.H2.R1.H1.lean",
     "pr": 221329,
     "head": "4147e09ddc6559c3b9611ae6db06750913f7275f",
@@ -762,6 +825,18 @@
       "reductions/oeis-a133154.R1.H2.R1.lean": "d6abff4b80927bc1b8dc039fa474e06c59ffca3a",
       "reductions/oeis-a133154.R1.lean": "f79a8596d1c819d5339b8f434ae0c2cdbeb28309",
       "statements/oeis-a133154.lean": "6185f9bd604ee8f80e33fe12df65e65e9cfdbe2f"
+    }
+  },
+  {
+    "path": "proofs/oeis-a175402.R2.H2.lean",
+    "project": "oeis:A175402",
+    "status": "submitted",
+    "blob": "9129a3d4cc82d15d958caa87d5d54ba370ea6dd4",
+    "pr": 230720,
+    "head": "29908d41a95f97cf11d993b16e5d286e5f57c8c0",
+    "inputs": {
+      "reductions/oeis-a175402.R2.lean": "0738ed3fd47ec42d1573996fbe301f68628d308b",
+      "statements/oeis-a175402.lean": "e524ce33dab86a30ce3a18fb8230ca03b8848d95"
     }
   },
   {
@@ -1020,6 +1095,42 @@
     "head": "a0861901bbccd612257ae8daa3179a243d2c8857"
   },
   {
+    "path": "proofs/oeis-a277338.R1.H1.lean",
+    "project": "oeis:A277338",
+    "status": "submitted",
+    "blob": "fab7e5cf60f552ee783f38e5c897271d8db0ce39",
+    "pr": 230480,
+    "head": "9bbd29333cfbeb2bb7f81e6c2418c7a388e5234c",
+    "inputs": {
+      "reductions/oeis-a277338.R1.lean": "3aaad842ae0324a01ccfe26ff04d409d841875f9",
+      "statements/oeis-a277338.lean": "743e880ef54fefc0385981717fa538d549e1d776"
+    }
+  },
+  {
+    "path": "proofs/oeis-a278937.R2.H2.lean",
+    "project": "oeis:A278937",
+    "status": "submitted",
+    "blob": "f5bc0773bb13bac2869f7769cfbba82df0914eba",
+    "pr": 231089,
+    "head": "88b1710fc0fcdc7985aedae04a044d1326fadea2",
+    "inputs": {
+      "reductions/oeis-a278937.R2.lean": "723f4a6c831456b5c2ba5fdae2c7c0df5144db26",
+      "statements/oeis-a278937.lean": "433310f1f5808c36ea842840849c25f540ab51fa"
+    }
+  },
+  {
+    "path": "proofs/oeis-a278937.R3.H2.lean",
+    "project": "oeis:A278937",
+    "status": "submitted",
+    "blob": "91621318fa952929fd824956d1b9db1c59da7244",
+    "pr": 231305,
+    "head": "cb851edbec9214ae2d92cbb2a4b6df568027ba33",
+    "inputs": {
+      "reductions/oeis-a278937.R3.lean": "f3a3462ca0f4928090b5c9cbc1aeb5fedc85afb4",
+      "statements/oeis-a278937.lean": "433310f1f5808c36ea842840849c25f540ab51fa"
+    }
+  },
+  {
     "path": "proofs/oeis-a279486.R1.H1.lean",
     "pr": 221244,
     "head": "fa87039157e42425b988206e32b9401dc3e9a795",
@@ -1056,6 +1167,18 @@
     }
   },
   {
+    "path": "proofs/oeis-a300012.R1.H1.lean",
+    "project": "oeis:A300012",
+    "status": "submitted",
+    "blob": "95fad2cb8f4f0651b7d8de906191ac1ca3c83ef1",
+    "pr": 229977,
+    "head": "fefcf0b80ab3f800eac65842aee82099c8795415",
+    "inputs": {
+      "reductions/oeis-a300012.R1.lean": "26d9ee227e52f2d2056bd078c74a6dbd8599a298",
+      "statements/oeis-a300012.lean": "b04f0dfd02207707886ab25bc0bc6056ccb75d14"
+    }
+  },
+  {
     "path": "proofs/oeis-a309791.R2.H2.lean",
     "pr": 221008,
     "head": "24c2a193df58f9bdeb17be9302db123e2a9949ff",
@@ -1087,6 +1210,17 @@
     "status": "submitted",
     "inputs": {
       "statements/oeis-a324275.lean": "0b4a1ee4170c0d5d1886d7d795e71267396a12b4"
+    }
+  },
+  {
+    "path": "proofs/oeis-a328549.lean",
+    "project": "oeis:A328549",
+    "status": "submitted",
+    "blob": "f084f136060a70a052add08ed83c334b5637d483",
+    "pr": 228690,
+    "head": "27cc41e91a650cfe9853a4f8f1dd1f75a3beb13d",
+    "inputs": {
+      "statements/oeis-a328549.lean": "36447641187303eb1b6d547cdfefe653b2145da8"
     }
   },
   {
@@ -1184,6 +1318,18 @@
     "inputs": {
       "statements/oeis-a355476.lean": "85d7040113167dbbc3a82472f9bd255b9a529d16",
       "reductions/oeis-a355476.R1.lean": "7afde208cb3cc7a361cb81b809c7e8d6c11fa3fe"
+    }
+  },
+  {
+    "path": "proofs/oeis-a358535.R1.H1.lean",
+    "project": "oeis:A358535",
+    "status": "submitted",
+    "blob": "8b43eb03e06c91dabd3f77a53536c46bdfa8f680",
+    "pr": 230604,
+    "head": "1108fe6a6811c1e1c51459adf4d85d271bb6cbe4",
+    "inputs": {
+      "reductions/oeis-a358535.R1.lean": "1da42e17b51cc3790444bb05bf38f68d2d5cd1b8",
+      "statements/oeis-a358535.lean": "a0642985974492b50acaebeafd8c010b903153fd"
     }
   },
   {
@@ -1391,6 +1537,18 @@
     }
   },
   {
+    "path": "proofs/oeis-a397826.R2.H2.lean",
+    "project": "oeis:A397826",
+    "status": "submitted",
+    "blob": "f02f02e6d5d0eb81774403bf7f596cad7ff640a9",
+    "pr": 230564,
+    "head": "79187f75fe23870eb257e709f90b1bcfabf72d0e",
+    "inputs": {
+      "reductions/oeis-a397826.R2.lean": "564931413ae5614930db0bf003c99197764af8da",
+      "statements/oeis-a397826.lean": "4ead39daa90651860713105fa98a6bd64f34ac6a"
+    }
+  },
+  {
     "path": "proofs/opg-caccetta-haggkvist-conjecture.R1.H2.R2.H1.R2.H2.lean",
     "project": "opg:caccetta-haggkvist-conjecture",
     "status": "local",
@@ -1411,6 +1569,17 @@
     "project": "formal-conjectures:PierpontPrime.infinitely_many_pierpont_primes",
     "status": "submitted",
     "inputs": {}
+  },
+  {
+    "path": "reductions/arxiv-2209.09843.R3.lean",
+    "project": "mathoverflow:339137",
+    "status": "submitted",
+    "blob": "ee1d8033fe7a8115d62ecd12cf6a06ceabaf09d1",
+    "pr": 229067,
+    "head": "5aff592a569d47b1d1cc58399e62d56a96241bbc",
+    "inputs": {
+      "statements/arxiv-2209.09843.lean": "c3238afb2449b9031f2819b73769d2a192aceafa"
+    }
   },
   {
     "path": "reductions/arxiv-2303.02832.R3.lean",
@@ -1455,6 +1624,17 @@
     "head": "78d3b98738f8c399983a1b74e2cab0e735bc9a5e"
   },
   {
+    "path": "reductions/mo-152889.R3.lean",
+    "project": "mo-152889",
+    "status": "submitted",
+    "blob": "a3621dafdf3629bc30b167a6a5fc19ebb8eb165a",
+    "pr": 230894,
+    "head": "1b31634557ea81b51fd7c04cd871951c559ff37b",
+    "inputs": {
+      "statements/mo-152889.lean": "82e8b5e712befa7e3d8730102648aa88de30e01e"
+    }
+  },
+  {
     "path": "reductions/mo-220619.R1.lean",
     "pr": 224856,
     "blob": "1d52c637ef0d4d1a8d1ee61d274339a3bf094e68",
@@ -1474,6 +1654,18 @@
     "status": "submitted",
     "inputs": {
       "statements/mo-233319.lean": "629e1eeb25b4b38626615fe91fddb384087d3188"
+    }
+  },
+  {
+    "path": "reductions/mo-250801.R2.H2.R1.lean",
+    "project": "mo:250801",
+    "status": "submitted",
+    "blob": "5aa795502fecdec7950889a678e9a58c32a6e8ab",
+    "pr": 230813,
+    "head": "00827d32f52279c3ceabcaa85fc032d4b37dd7e8",
+    "inputs": {
+      "reductions/mo-250801.R2.lean": "043efa2627c1337cf9d24f28d00ae77280d96b71",
+      "statements/mo-250801.lean": "19d193a149bd6ed91df73ca69571ad903206060a"
     }
   },
   {
@@ -1601,6 +1793,17 @@
     }
   },
   {
+    "path": "reductions/mo-323194.R2.lean",
+    "project": "mathoverflow:323194",
+    "status": "submitted",
+    "blob": "c499494262d8dcbe82de97f3459f5f50439ffb91",
+    "pr": 228903,
+    "head": "44ffe8655c10c78953100cd8422a44a9036590aa",
+    "inputs": {
+      "statements/mo-323194.lean": "beeae4e93a6c98c6ea9e37c830c121d715def950"
+    }
+  },
+  {
     "path": "reductions/mo-330240.R3.lean",
     "pr": 224422,
     "blob": "36f94f3fa43b450983381587fde423fb0c6ba006",
@@ -1641,6 +1844,17 @@
       "statements/mo-358934.lean": "0fbd29c22ca954ba1c78833a1456a30289fac297"
     },
     "head": "332ef70252c02c870a9bd2e1f1c9363354062fb4"
+  },
+  {
+    "path": "reductions/mo-369515.R2.lean",
+    "project": "mathoverflow:369515",
+    "status": "submitted",
+    "blob": "3768a7a77debf6c46b16794898362d7236b40186",
+    "pr": 229349,
+    "head": "be12fde1e4901b6b2d3981ea6212abc5d3c5c49c",
+    "inputs": {
+      "statements/mo-369515.lean": "67bc9a179084d3434ce50027933c6b3944245e6b"
+    }
   },
   {
     "path": "reductions/mo-370280.R1.H1.R1.lean",
@@ -1900,6 +2114,29 @@
     }
   },
   {
+    "path": "reductions/oeis-a023189.R1.H3.R1.lean",
+    "project": "oeis:A023189",
+    "status": "submitted",
+    "blob": "a30d399d7e288b6d7e6cb0fdc998c0709d381955",
+    "pr": 230175,
+    "head": "6c813a78379506f6599607b62c5631391679e812",
+    "inputs": {
+      "reductions/oeis-a023189.R1.lean": "e2bfbd34fbbf5c9f81166e0ae056a440b5e3bd37",
+      "statements/oeis-a023189.lean": "3943999b821aeaf78df448a6b6aadc3c12ce6075"
+    }
+  },
+  {
+    "path": "reductions/oeis-a023189.R2.lean",
+    "project": "oeis:A023189",
+    "status": "submitted",
+    "blob": "63036ab06efe6fede35e1c0876ca395afadc7a08",
+    "pr": 230162,
+    "head": "9cefa6b5ec9d441156c88b2b18b03b0f965b0c4f",
+    "inputs": {
+      "statements/oeis-a023189.lean": "3943999b821aeaf78df448a6b6aadc3c12ce6075"
+    }
+  },
+  {
     "path": "reductions/oeis-a029790.R1.H1.R1.H1.R1.lean",
     "project": "oeis:A029790",
     "status": "local",
@@ -1981,6 +2218,18 @@
     }
   },
   {
+    "path": "reductions/oeis-a069748.R1.H1.R1.lean",
+    "project": "oeis:A069748",
+    "status": "submitted",
+    "blob": "efd1a31ff75614105a8066d3c06edda0d497dfca",
+    "pr": 230960,
+    "head": "5af1e7d9e366a210405b1682bee93e268b498c44",
+    "inputs": {
+      "reductions/oeis-a069748.R1.lean": "331979f874520653d4118cf72f83690e462c4af2",
+      "statements/oeis-a069748.lean": "17b1e2ae9401ec8d47179fbce0170c47126aa981"
+    }
+  },
+  {
     "path": "reductions/oeis-a073761.R1.H2.R2.lean",
     "pr": 223198,
     "blob": "40ba1233cc8606fc83505fa4f4cd3c5817612705",
@@ -2003,6 +2252,29 @@
     }
   },
   {
+    "path": "reductions/oeis-a079104.R2.lean",
+    "project": "oeis:A079104",
+    "status": "submitted",
+    "blob": "76d1f62b9d33e72fac82e408ea171dd41e126141",
+    "pr": 229773,
+    "head": "61bd52a9f1d01effe4a87292230cf72d2e0ee179",
+    "inputs": {
+      "statements/oeis-a079104.lean": "9ba791c41b0e087475bf3cf5bef0587f8dfc6ee3"
+    }
+  },
+  {
+    "path": "reductions/oeis-a084827.R1.H2.R1.lean",
+    "project": "oeis:A084827",
+    "status": "submitted",
+    "blob": "1ba5d5d5e3c8cb019c9803a5090b9e843b9ee976",
+    "pr": 230690,
+    "head": "a6309cb43047731cb25ee2ce4a42a6a703134f8e",
+    "inputs": {
+      "reductions/oeis-a084827.R1.lean": "6279d37cc09124817d445ad7087618572bc47995",
+      "statements/oeis-a084827.lean": "048dc1a240153f5cf01e2d1a7c42c0dc63f54e15"
+    }
+  },
+  {
     "path": "reductions/oeis-a085450.R2.lean",
     "project": "oeis:A085450",
     "status": "local",
@@ -2022,6 +2294,17 @@
     "inputs": {
       "reductions/oeis-a085807.R2.lean": "ca892fe0420cecc2aca9d81c2c9afa69d05712b5",
       "statements/oeis-a085807.lean": "f34e2e9077185fd65147c0ae9cf469920699e411"
+    }
+  },
+  {
+    "path": "reductions/oeis-a085910.R1.lean",
+    "project": "oeis:A085910",
+    "status": "submitted",
+    "blob": "f20570c8c44020cbdaa7c045145346bfbf4bbc6b",
+    "pr": 230763,
+    "head": "377eebb361a09ae69e174aa9e008d413b895b0d3",
+    "inputs": {
+      "statements/oeis-a085910.lean": "444415f4c0641d36b656c5f3df528e3c9dcc858c"
     }
   },
   {
@@ -2081,6 +2364,17 @@
     }
   },
   {
+    "path": "reductions/oeis-a133144.R2.lean",
+    "project": "oeis:A133144",
+    "status": "submitted",
+    "blob": "14cd6bc2ba9a820804d45d9759fa9a5b6ea902a6",
+    "pr": 229354,
+    "head": "71fb2c1dccb346810f45cf7ce5ad386d895eef48",
+    "inputs": {
+      "statements/oeis-a133144.lean": "591e59efb9883a57ff4f196e5adc17de53ba3464"
+    }
+  },
+  {
     "path": "reductions/oeis-a133154.R1.H2.R1.lean",
     "pr": 221329,
     "head": "4147e09ddc6559c3b9611ae6db06750913f7275f",
@@ -2105,6 +2399,40 @@
     }
   },
   {
+    "path": "reductions/oeis-a135470.R1.H1.R1.lean",
+    "project": "oeis:A135470",
+    "status": "submitted",
+    "blob": "61e9ba87c32f5b6f7c4f683d086abd3f1f58973d",
+    "pr": 229624,
+    "head": "fc3e2da0826424338c97482ce9694db1a1234381",
+    "inputs": {
+      "reductions/oeis-a135470.R1.lean": "962120fb3e3672f95010c5374d6987b1f563f89f",
+      "statements/oeis-a135470.lean": "3f85b193c3db50798a3e28541a2f8a2a79ffb76b"
+    }
+  },
+  {
+    "path": "reductions/oeis-a135470.R2.lean",
+    "project": "oeis:A135470",
+    "status": "submitted",
+    "blob": "0a73cffc41fef470e7e1db7e49a994bc9aaec07f",
+    "pr": 229599,
+    "head": "53cdda0be1251850e0889ea1a72f8ee9edea3392",
+    "inputs": {
+      "statements/oeis-a135470.lean": "3f85b193c3db50798a3e28541a2f8a2a79ffb76b"
+    }
+  },
+  {
+    "path": "reductions/oeis-a136958.R2.lean",
+    "project": "oeis:A136958",
+    "status": "submitted",
+    "blob": "187937a0c9b6967e733167db95d5f06370f34d44",
+    "pr": 228504,
+    "head": "8e61d0c078e7da7c096145e23b784763a573b99a",
+    "inputs": {
+      "statements/oeis-a136958.lean": "c4f523f44c5d35ada2c642351b239e170182c594"
+    }
+  },
+  {
     "path": "reductions/oeis-a162180.R2.lean",
     "pr": 224843,
     "blob": "bd8332ce46368eca6d6c9b36c90ef559c3cd74f2",
@@ -2114,6 +2442,40 @@
       "statements/oeis-a162180.lean": "020d31dec058a67cdc9cb0560f6b996c6c4684e0"
     },
     "head": "93adbc31c9de44f3413ddf8f71bedeed25f453c0"
+  },
+  {
+    "path": "reductions/oeis-a175402.R2.lean",
+    "project": "oeis:A175402",
+    "status": "submitted",
+    "blob": "0738ed3fd47ec42d1573996fbe301f68628d308b",
+    "pr": 230720,
+    "head": "29908d41a95f97cf11d993b16e5d286e5f57c8c0",
+    "inputs": {
+      "statements/oeis-a175402.lean": "e524ce33dab86a30ce3a18fb8230ca03b8848d95"
+    }
+  },
+  {
+    "path": "reductions/oeis-a202940.R1.H2.R2.lean",
+    "project": "oeis:A202940",
+    "status": "submitted",
+    "blob": "53c79d69394efdfcb8a9267376823a8df412b73d",
+    "pr": 228807,
+    "head": "b95d3d3cc7e08167a86b29c11896c9ca39839bf7",
+    "inputs": {
+      "reductions/oeis-a202940.R1.lean": "9f7403cb7875a9dabee8b37d092b3499fdab67e1",
+      "statements/oeis-a202940.lean": "8176ca9ca7d0525c15716d8b122bd1d4d81e6653"
+    }
+  },
+  {
+    "path": "reductions/oeis-a210380.R1.lean",
+    "project": "oeis:A210380",
+    "status": "submitted",
+    "blob": "6ee3e873114a9959bf22fb80f965bef2d0e79d67",
+    "pr": 229855,
+    "head": "8f69264f1fb2f32be63ffd767a0afd76bc98cfd2",
+    "inputs": {
+      "statements/oeis-a210380.lean": "2bfedf46f2fce4d48373d532571f57e64d496031"
+    }
   },
   {
     "path": "reductions/oeis-a213537.R2.lean",
@@ -2250,6 +2612,29 @@
     }
   },
   {
+    "path": "reductions/oeis-a260929.R1.H3.R1.lean",
+    "project": "oeis:A260929",
+    "status": "submitted",
+    "blob": "15eb179061569305b351d7953d963aeef2c598af",
+    "pr": 230005,
+    "head": "e11bcd01d9132b83385ce0ea2feb63634cafa192",
+    "inputs": {
+      "reductions/oeis-a260929.R1.lean": "eaf4c34232803793af5b8a0dfc50eaffefa481a3",
+      "statements/oeis-a260929.lean": "de7702d159d38fa7cd1288b8f3538df3b4564604"
+    }
+  },
+  {
+    "path": "reductions/oeis-a260946.R2.lean",
+    "project": "oeis:A260946",
+    "status": "submitted",
+    "blob": "387e8ed99bf9eee4b3c862f4f65b0e403bcfbcfa",
+    "pr": 229337,
+    "head": "c64e5466c86c03ef13e9ea797279bada7910475a",
+    "inputs": {
+      "statements/oeis-a260946.lean": "21f468acec7b1b05a3a20807fb244a2c85522421"
+    }
+  },
+  {
     "path": "reductions/oeis-a260947.R1.H1.R1.lean",
     "project": "oeis:A260947",
     "status": "local",
@@ -2381,6 +2766,30 @@
     }
   },
   {
+    "path": "reductions/oeis-a266363.R1.H1.R1.lean",
+    "project": "oeis:A266363",
+    "status": "submitted",
+    "blob": "b095e84bc4456d5102621671fe393c7f79637f67",
+    "pr": 229148,
+    "head": "d1829d366d23357ef2a9d04e09fd0ddc0c576285",
+    "inputs": {
+      "reductions/oeis-a266363.R1.lean": "5f1338a30b9463653ea9c106510cbe5ee8c84ec3",
+      "statements/oeis-a266363.lean": "d4c1091e37ccbbfc51a75c847fe77ea5222d98b1"
+    }
+  },
+  {
+    "path": "reductions/oeis-a266363.R1.H2.R1.lean",
+    "project": "oeis:A266363",
+    "status": "submitted",
+    "blob": "9f00f706954e06f79581246e2234b5e22494f893",
+    "pr": 229674,
+    "head": "282ddf32614be62880543c5b1d81c28c355cab1e",
+    "inputs": {
+      "reductions/oeis-a266363.R1.lean": "5f1338a30b9463653ea9c106510cbe5ee8c84ec3",
+      "statements/oeis-a266363.lean": "d4c1091e37ccbbfc51a75c847fe77ea5222d98b1"
+    }
+  },
+  {
     "path": "reductions/oeis-a275344.R1.lean",
     "pr": 225648,
     "blob": "fa879a3a7ffa5b271b09a06105ddab40d5b09241",
@@ -2401,6 +2810,39 @@
       "statements/oeis-a275409.lean": "309c940c86805f75bf4163b2be816d969ea2d3db"
     },
     "head": "a204a82731eaf75b19eeb9955f39a06be3c829e4"
+  },
+  {
+    "path": "reductions/oeis-a277338.R1.lean",
+    "project": "oeis:A277338",
+    "status": "submitted",
+    "blob": "3aaad842ae0324a01ccfe26ff04d409d841875f9",
+    "pr": 230480,
+    "head": "9bbd29333cfbeb2bb7f81e6c2418c7a388e5234c",
+    "inputs": {
+      "statements/oeis-a277338.lean": "743e880ef54fefc0385981717fa538d549e1d776"
+    }
+  },
+  {
+    "path": "reductions/oeis-a278937.R2.lean",
+    "project": "oeis:A278937",
+    "status": "submitted",
+    "blob": "723f4a6c831456b5c2ba5fdae2c7c0df5144db26",
+    "pr": 231089,
+    "head": "88b1710fc0fcdc7985aedae04a044d1326fadea2",
+    "inputs": {
+      "statements/oeis-a278937.lean": "433310f1f5808c36ea842840849c25f540ab51fa"
+    }
+  },
+  {
+    "path": "reductions/oeis-a278937.R3.lean",
+    "project": "oeis:A278937",
+    "status": "submitted",
+    "blob": "f3a3462ca0f4928090b5c9cbc1aeb5fedc85afb4",
+    "pr": 231305,
+    "head": "cb851edbec9214ae2d92cbb2a4b6df568027ba33",
+    "inputs": {
+      "statements/oeis-a278937.lean": "433310f1f5808c36ea842840849c25f540ab51fa"
+    }
   },
   {
     "path": "reductions/oeis-a279486.R1.lean",
@@ -2492,13 +2934,36 @@
     }
   },
   {
+    "path": "reductions/oeis-a325638.R2.lean",
+    "project": "oeis:A325638",
+    "status": "submitted",
+    "blob": "26fb5986834dfcc7f29b6d5364617ed0cce0698c",
+    "pr": 229475,
+    "head": "9ca478899b048d817c3c092821aa7febc64d4598",
+    "inputs": {
+      "statements/oeis-a325638.lean": "cc1bd86224111302b451312a2d79f38345899858"
+    }
+  },
+  {
     "path": "reductions/oeis-a325808.R1.lean",
     "project": "oeis:A325808",
-    "status": "local",
+    "status": "submitted",
     "blob": "2cff6f5bc96989902ffa464745e0b711db6a3f9d",
-    "pr": null,
+    "pr": 228504,
     "inputs": {
       "statements/oeis-a325808.lean": "5d86c6370dd019815690517c65218cc290284119"
+    },
+    "head": "8e61d0c078e7da7c096145e23b784763a573b99a"
+  },
+  {
+    "path": "reductions/oeis-a326923.R2.lean",
+    "project": "oeis:A326923",
+    "status": "submitted",
+    "blob": "33bfcf2a0557af3657409556dd8415bf0d5c1081",
+    "pr": 229392,
+    "head": "aa694714a4d26e42a0edaed226fcfafa5fe19ca4",
+    "inputs": {
+      "statements/oeis-a326923.lean": "3bacb66672d4475152591ec836d113ab63a45e93"
     }
   },
   {
@@ -2532,6 +2997,20 @@
     "status": "submitted",
     "inputs": {
       "statements/oeis-a340462.lean": "f9e0f02c15074f0d0f34576fd1102d7670126b34"
+    }
+  },
+  {
+    "path": "reductions/oeis-a343411.R1.H2.R1.H1.R1.H1.R1.lean",
+    "project": "oeis:A343411",
+    "status": "submitted",
+    "blob": "87f5ec11a048c2e7f5e9120b1677aa6b2b6a2d39",
+    "pr": 230469,
+    "head": "ec0a94d70cc1cef4647ec6bd08af8165301b5cd0",
+    "inputs": {
+      "reductions/oeis-a343411.R1.H2.R1.H1.R1.lean": "22086c2014d386f811114174e27fbe175e95146d",
+      "reductions/oeis-a343411.R1.H2.R1.lean": "50b382474f8704dda8d5944325516b2c8c84c96d",
+      "reductions/oeis-a343411.R1.lean": "0976990df6febd83f3b25b0c43973fa130f4d99a",
+      "statements/oeis-a343411.lean": "bbed0f3197d9b8cf68c9a4783b53e9d622b488cc"
     }
   },
   {
@@ -2581,6 +3060,18 @@
     }
   },
   {
+    "path": "reductions/oeis-a352801.R1.H2.R2.lean",
+    "project": "oeis:A072567",
+    "status": "submitted",
+    "blob": "fcfd4e5c3bb859373f53024b1a4ccf98396248a1",
+    "pr": 229785,
+    "head": "c127a07c869d8bb79abd09e9c8acfbb36ae7038b",
+    "inputs": {
+      "reductions/oeis-a352801.R1.lean": "5355fb57243441a3438ff25825a97846dfe00ed0",
+      "statements/oeis-a352801.lean": "eefa1ca848c4b03f6060e42dcaa9e6d0ae900ebd"
+    }
+  },
+  {
     "path": "reductions/oeis-a353025.R1.lean",
     "pr": 219930,
     "head": "bc033b54bb615ee9a5dca1f1b4ba030aa7cde3b8",
@@ -2623,6 +3114,28 @@
     "inputs": {
       "statements/oeis-a355476.lean": "85d7040113167dbbc3a82472f9bd255b9a529d16",
       "reductions/oeis-a355476.R1.lean": "7afde208cb3cc7a361cb81b809c7e8d6c11fa3fe"
+    }
+  },
+  {
+    "path": "reductions/oeis-a356379.R2.lean",
+    "project": "oeis:A356379",
+    "status": "submitted",
+    "blob": "bde4facc720efb53353a28a92cf190027f9c2e1f",
+    "pr": 230191,
+    "head": "357752427441ac8821f902fd3f61391dc0015192",
+    "inputs": {
+      "statements/oeis-a356379.lean": "c8e51ad69c5bcd70317b7a0de34f0383f1371855"
+    }
+  },
+  {
+    "path": "reductions/oeis-a358535.R1.lean",
+    "project": "oeis:A358535",
+    "status": "submitted",
+    "blob": "1da42e17b51cc3790444bb05bf38f68d2d5cd1b8",
+    "pr": 230604,
+    "head": "1108fe6a6811c1e1c51459adf4d85d271bb6cbe4",
+    "inputs": {
+      "statements/oeis-a358535.lean": "a0642985974492b50acaebeafd8c010b903153fd"
     }
   },
   {
@@ -2772,6 +3285,20 @@
     "status": "submitted",
     "inputs": {
       "statements/oeis-a375567.lean": "d00a4191a530e2331c9c93a95f477cd87cc37cff"
+    }
+  },
+  {
+    "path": "reductions/oeis-a376338.R1.H2.R4.H1.R1.H2.R1.lean",
+    "project": "oeis:A376338",
+    "status": "submitted",
+    "blob": "3de46c5e6e665eb4df7ecbe415dee41a8a12b459",
+    "pr": 230312,
+    "head": "5db4418621801fc8be6e2263ffd3f2aca08a0a7b",
+    "inputs": {
+      "reductions/oeis-a376338.R1.H2.R4.H1.R1.lean": "b4cfa47eddba0f68c3e43de96724341866b9216b",
+      "reductions/oeis-a376338.R1.H2.R4.lean": "51d3d7b1818a7a3ec15ebec5ef4d261e2bb73fab",
+      "reductions/oeis-a376338.R1.lean": "58badb4dedc01774a2f6e29fb58b0744e061ecba",
+      "statements/oeis-a376338.lean": "2d6705ec936e374be9431e601b0337f9be073604"
     }
   },
   {
@@ -2965,6 +3492,41 @@
     "status": "submitted",
     "inputs": {
       "statements/oeis-a397323.lean": "1ac51892f80ba04da911c1317e802c2c41c50fe8"
+    }
+  },
+  {
+    "path": "reductions/oeis-a397826.R2.lean",
+    "project": "oeis:A397826",
+    "status": "submitted",
+    "blob": "564931413ae5614930db0bf003c99197764af8da",
+    "pr": 230564,
+    "head": "79187f75fe23870eb257e709f90b1bcfabf72d0e",
+    "inputs": {
+      "statements/oeis-a397826.lean": "4ead39daa90651860713105fa98a6bd64f34ac6a"
+    }
+  },
+  {
+    "path": "reductions/oeis-a398604.R1.H2.R1.lean",
+    "project": "oeis:A398604",
+    "status": "submitted",
+    "blob": "2a4fc17e9a2aead8159c84379b2f478827296b66",
+    "pr": 229041,
+    "head": "2624cac0e9e0a06e94ff3186c61261283d11fb9b",
+    "inputs": {
+      "reductions/oeis-a398604.R1.lean": "2875ee255e0bb9f1168f55fbb445954c18a7019a",
+      "statements/oeis-a398604.lean": "dd775bc2412b7366b836c88c426f5c025cd9d78a"
+    }
+  },
+  {
+    "path": "reductions/oeis-a399797.R1.H1.R2.lean",
+    "project": "oeis:A399797",
+    "status": "submitted",
+    "blob": "1b2e86c0ad8b16b747bac1c2ffd99e7cda7a9881",
+    "pr": 228595,
+    "head": "5fd60048dae13d62c2b5654e5591677069eea6f9",
+    "inputs": {
+      "reductions/oeis-a399797.R1.lean": "4f4aaae54e52a35cd85d71d3158390124a5bd1a8",
+      "statements/oeis-a399797.lean": "708165cf5c881fe4f7aa75629cb7d59ee47fb767"
     }
   },
   {

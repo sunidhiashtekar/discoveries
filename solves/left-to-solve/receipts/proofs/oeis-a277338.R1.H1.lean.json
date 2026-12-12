@@ -1,0 +1,10 @@
+{
+  "file": "proofs/oeis-a277338.R1.H1.lean",
+  "type": "step",
+  "problem": "oeis-a277338.R1.H1",
+  "polarity": "proof",
+  "target": "OMA.R_oeis_a277338_R1.H1",
+  "theorem": "OMA.solution",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

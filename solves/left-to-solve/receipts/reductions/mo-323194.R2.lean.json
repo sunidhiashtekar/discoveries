@@ -1,0 +1,10 @@
+{
+  "file": "reductions/mo-323194.R2.lean",
+  "type": "reduction",
+  "problem": "mo-323194.R2",
+  "polarity": "proof",
+  "target": "type_of% @OMA.S_mo_323194.main",
+  "theorem": "OMA.R_mo_323194_R2.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}
