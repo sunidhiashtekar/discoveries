@@ -1,0 +1,8 @@
+Six quadratic forms, coefficient masks [3, 7, 11, 12, 13, 14] differences span
+S6 generators tested 720 solvable precisely in normalizer 20
+Distinct extensions by (order, solvability) [((5, True), 1), ((10, True), 1), ((20, True), 1), ((60, False), 2), ((120, False), 2), ((360, False), 1), ((720, False), 1)]
+GL3(4) matrices 181440 subgroups by size within one Sylow 3-group [(1, 1), (3, 22), (9, 22), (27, 4), (81, 1)]
+order 27 exponent 3 normalizer 648 involutions 9 no four-group
+order 27 exponent 9 normalizer 81 involutions 0 no four-group
+order 27 exponent 9 normalizer 81 involutions 0 no four-group
+order 81 exponent 9 normalizer 162 involutions 9 no four-group
