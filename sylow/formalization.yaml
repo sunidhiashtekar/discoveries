@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "A counterexample to the normal abelian Sylow 2-subgroup question"
+  description: >-
+    A group of order 2880 has largest irreducible complex degree 45,
+    its odd part, with 45 squared exceeding half its order. It has
+    no Sylow 2-subgroup that is both normal and abelian. A concrete
+    signed permutation representation and a character sum prove the
+    degree assertion. The counterexample disproves MathOverflow 304012.
+  authors:
+    - "Sunidhi Ashtekar"
+    - "Sarvesh Kapre"
+  responsible_maintainers:
+    - "Sunidhi Ashtekar"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.GR", "math.RT"]
+  msc2020: ["20C15", "20D20"]
+sources:
+  - title: "Does G have a normal abelian Sylow 2-subgroup?"
+    authors: ["C. Simon"]
+    type: "web discussion"
+    relationship: "background"
+    location: "https://mathoverflow.net/questions/304012"
+    note: "Original question. This submission disproves the proposed implication."
+    author_endorsement: "not-contacted"
+  - title: "Formal statement of MathOverflow 304012"
+    location: "https://github.com/sunidhiashtekar/discoveries/blob/5fccd178dbe562388e1a4225f2014569bbee7d80/solves/left-to-solve/inputs/6f97c0aedf5bb4b15c5b27df067047867471957c/mo-304012.lean"
+    type: "other"
+    relationship: "adapts"
+    note: "Question encoded by @petepp2. The universal proposition is negated explicitly here."
+    author_endorsement: "not-contacted"
+  - title: "Formal counterexample to MathOverflow 304012"
+    authors: ["Sunidhi Ashtekar", "Sarvesh Kapre"]
+    type: "other"
+    relationship: "adapts"
+    location: "https://github.com/lefttosolve2/open-math-agents/pull/227575"
+    note: >-
+      Our original proof was posted by Sunidhi Ashtekar. This standalone
+      version ports it to Lean 4.36 and adds a separate existential theorem.
+      The later adaptation in PR 230247 credits that earlier proof.
+  - title: "Affine counterexamples to a Sylow subgroup question"
+    authors: ["Sunidhi Ashtekar", "Sarvesh Kapre"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://github.com/sunidhiashtekar/discoveries/blob/5fccd178dbe562388e1a4225f2014569bbee7d80/manuscripts/affine-sylow/sylow.pdf"
+    note: "Only the finite example and the resulting negative answer are formalized."
+status:
+  scope: >-
+    Gives a concrete witness and refutes the full proposed implication.
+    The discussion of arbitrary dimensions in the manuscript is outside
+    this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.2 Astra", "OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Local Lean, Mathlib, Lake, leanchecker and Python"
+  hardware: "Local Mac"
+  spend_usd: "not tracked"
+  notes: >-
+    Both authors contributed to planning, discussion and prompting.
+    Codex developed the proof and code. The original proof was produced
+    with Astra. Codex ported the proof, separated the witness from the
+    disproof and ran the local checks.
+fidelity:
+  divergences: >-
+    A character degree is the complex dimension of a simple object of
+    FDRep. The strict inequality is written with both sides doubled.
+    No extra metabelian assumption is imposed. The design uses a finite
+    model of the affine group and does not assert a separate isomorphism
+    to a named library object.
+review:
+  status: "self-assessed"
+  notes: "Local kernel replay and independent Python trace enumeration. No external peer review claimed."
+alignment:
+  namespace: "AffineSylow"
+  statements:
+    - source: "Finite example in Affine counterexamples to a Sylow subgroup question"
+      lean: "AffineSylow.witness"
+      module: "Solution"
+      status: "proved"
+    - source: "Negation of the implication in MathOverflow 304012"
+      lean: "AffineSylow.disproof"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "C. Simon for the question, @petepp2 for the statement, and the Lean and Mathlib contributors."
