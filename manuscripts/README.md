@@ -2,12 +2,14 @@
 
 Sunidhi Ashtekar and Sarvesh Kapre are the authors of these manuscripts. They contributed equally to research ideas, planning and discussion, and both supplied prompts for the AI-assisted work. Sarvesh Kapre is an independent researcher. Each manuscript credits earlier contributions.
 
-As of December 11, 2026, this index contains 39 joint preprints and verification notes. We have submitted 22 manuscripts to journals. Submission and receipt record stages of editorial handling. Each entry describes the scope of the argument and credits related work.
+As of December 12, 2026, this index contains 41 joint preprints and verification notes. We have submitted 22 manuscripts to journals. Submission and receipt record stages of editorial handling. Each entry describes the scope of the argument and credits related work.
 
 [December 11 results, verification and attribution](2026-12-11-results.md) · [December 7 report on twelve full proofs and their attribution](2026-12-07-proof-report.md)
 
 | Manuscript | Result and scope | Manuscript status |
 | --- | --- | --- |
+| [A sharp derived-length threshold for a question on large character degrees](solvable-sylow/threshold.pdf) | Proves the normal abelian Sylow conclusion at derived length at most three above the sharp 1/p threshold. At length four the ratio can approach one, even with prescribed Sylow class 1 + j(p − 1). | Public preprint. [Source](solvable-sylow/threshold.tex) · [Verification](solvable-sylow/README.md) |
+| [The first two exceptions to a quadratic bound for sums of squared totients](squared-totients/bound.pdf) | Shows by computation that 33 and 482254 are the first exceptions to the proposed quadratic bound in A248035. The exact minimum at 482254 and existence for all inputs remain open. | Public preprint. [Source](squared-totients/bound.tex) · [Verification](squared-totients/README.md) |
 | [Two bases in a Hausdorff space](hausdorff/ashtekar.pdf) | Characterizes countably colorable graphs by their connector spaces. The complete-graph example appeared in [bufoproover’s December 3 proof](https://github.com/lefttosolve2/open-math-agents/pull/188471). | Submitted to *Commentationes Mathematicae Universitatis Carolinae* on December 7. CMUC received the revised PDF crediting the earlier example. [Source](hausdorff/ashtekar.tex) · [Our Lean proof](../solves/left-to-solve/proofs/mo-467765.lean) |
 | [Universal cofibrancy in all topological spaces](cofibrancy/cofibrancy.pdf) | A large cocountable space obstructs a model structure making every space cofibrant while preserving weak homotopy equivalences. The proof applies to ordinary Top. | Public preprint. [Lean proof](../solves/left-to-solve/proofs/mo-233007.lean) |
 | [Countable networks in sequential extensions](sequential/branches.pdf) | A countable Hausdorff space embeds in a sequential space. Every sequential host of this space requires an uncountable k-network. This answers Banakh’s Question 1. | Submitted to *Commentationes Mathematicae Universitatis Carolinae*, December 7. [Lean proof](../solves/left-to-solve/proofs/mo-292129.lean) |

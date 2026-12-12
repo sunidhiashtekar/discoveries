@@ -10,6 +10,9 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
+- **The first two exceptions are 33 and 482,254.** A complete integer search disproves the proposed quadratic bound for squared totients in [OEIS A248035](https://oeis.org/A248035). We checked a witness for every smaller input and verified the exception at 33 directly. [Two-page paper](manuscripts/squared-totients/bound.pdf) · [Data and verifier](manuscripts/squared-totients/README.md)
+- **A Sylow subgroup question changes at derived length four.** Under Simon’s hypotheses, a normal abelian Sylow 2-subgroup is guaranteed through derived length three. At length four we give counterexamples of every Sylow class from two upward. [Three-page proof](manuscripts/solvable-sylow/threshold.pdf) · [Five example checks](manuscripts/solvable-sylow/README.md)
+
 - **Two families of inversion sequences have the same size.** For every positive length n, both pattern-avoidance classes in Conjecture 2(1) of Callan, Jelínek and Mansour have exactly $\binom{2n-2}{n-1}$ members. Lean checks the original definitions and both counts. [Proof and replay](solves/inversion-gap-count/REPLAY.md) · [Manuscript](solves/inversion-gap-count/class-110.pdf) · [Palomar proof verification passed](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49008910745)
 - **A missing entry in a proposed finite list.** The number 321,253,732,800 satisfies all four divisor conditions in the formal version of OEIS A328549. The number appears in related tables but is absent from the proposed list. [Question](https://oeis.org/A328549) · [Lean disproof](solves/left-to-solve/proofs/oeis-a328549.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/228690)
 

@@ -1,0 +1,138 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.55in,hcentering]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\title[A quadratic bound for squared totients]{The first two exceptions to a quadratic bound\\ for sums of squared totients}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\date{December 2026}
+\subjclass[2020]{Primary 11A25, Secondary 11Y35}
+\keywords{Euler totient, divisibility, computational number theory}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least positive $m$ for which $m+n$ divides
+$\ph(m)^2+\ph(n)^2$, whenever such an $m$ exists.
+An exhaustive integer calculation gives $n^2<a(n)\le 7657568896948$
+at $n=482254$. We supply witnesses for every smaller input and show
+that $33$ and $482254$ are the first two exceptions to the proposed
+quadratic bound in OEIS A248035. The search for a large prime factor
+reduces to a divisor enumeration indexed by its cofactor.
+\end{abstract}
+\maketitle
+
+\section{The bound and the witness}
+In 2014 Sun \cite{oeis} conjectured that $a(n)$ exists for every positive
+integer $n$, and that $a(n)\le n^2$ except at $n=33$. Here $\ph$ is
+Euler's totient function. We call a positive $m$ a witness for $n$ if
+\begin{equation}\label{test}
+ m+n\mid\ph(m)^2+\ph(n)^2 .
+\end{equation}
+
+\begin{theorem}[Computer-assisted]\label{main}
+For $1\le n\le N=482254$, the minimum $a(n)$ exists and exceeds
+$n^2$ exactly when $n=33$ or $n=N$. More precisely,
+\[
+ a(33)=1523,\qquad 232568920516=N^2<a(N)\le7657568896948 .
+\]
+\end{theorem}
+
+The upper bound has a short certificate. Put $M=7657568896948$.
+The factorizations $N=2\cdot241127$ and
+$M=2^2\cdot8563\cdot223565599$ give $\ph(N)=241126$ and
+$\ph(M)=3828337300152$. Indeed
+\[
+  \ph(M)^2+\ph(N)^2=1913944981490\,(M+N).
+\]
+The exact minimum at $N$ and the general existence question remain open.
+
+\section{Eliminating a prime factor}
+\begin{lemma}\label{reduction}
+Suppose $m=tq$ with $q$ prime and $q\nmid t$. If $m$ is a witness
+for $n$, then
+\[
+ d=n+tq\mid R_n(t):=(t\ph(n))^2+\bigl(\ph(t)(n+t)\bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+As $\ph(tq)=\ph(t)(q-1)$ and $t(q-1)\equiv-(n+t)\pmod d$,
+multiply the numerator of \eqref{test} by $t^2$ and reduce modulo $d$.
+\end{proof}
+
+We use only this direction, since $t$ need not be invertible modulo $d$.
+For example, no prime is a witness for $N$, even without a size bound.
+Indeed $R_N(1)=290711632901$ is prime by trial division. Thus
+$d=R_N(1)$, giving $q=d-N=89\cdot3266417423$, a contradiction.
+
+\section{The smaller inputs}
+The two tables in the supplement give a witness for each $1\le n<N$.
+For the first $100000$ inputs an increasing search used a totient sieve.
+Among the next $382253$ inputs the same search found $376448$ witnesses
+with $m\le10^6$. For the remaining $5805$ inputs we tried small
+cofactors $t$ in Lemma~\ref{reduction} and tested the resulting candidates.
+
+A separate program checks consecutive indices, recomputes both totients
+by trial division and tests \eqref{test} and $1\le m\le n^2$ except at
+$33$. For $n=33$ direct counting of coprime residues over $1\le m\le1523$
+gives the sole witness $1523$. This proves the assertion for $n<N$.
+
+\section{Exhaustive verification at 482254}
+Write $L=N^2$ and $C=12000$. We divide the range $1\le m\le L$
+according to the prime factors of $m$, with $1$ included in the first
+case. Every final divisibility test uses exact integer arithmetic.
+
+\smallskip
+\noindent\textit{All prime factors at most $C$.}
+Starting at $(m,h)=(1,1)$, visit the current pair and for every
+permitted prime $q$ and every $j\ge1$ with $mq^j\le L$, recurse on
+\[
+      (mq^j,\ hq^{j-1}(q-1))
+\]
+with only primes below $q$ permitted. Strict descent gives one visit
+per factorization and keeps $h=\ph(m)$. The traversal visited
+$19591896979$ values and found no witness.
+
+\smallskip
+\noindent\textit{A prime factor $C<q\le N$.}
+For every prime in this interval take all $1\le t\le\lfloor L/q\rfloor$.
+A smallest-prime-factor sieve tabulates $\ph(t)$ through
+$\lfloor L/(C+1)\rfloor=19379128$ using
+\[
+  \ph(tq)=\ph(t)\begin{cases}q&q\mid t,\\q-1&q\nmid t.\end{cases}
+\]
+In each row the program tests the second expression for $q\nmid t$
+and separately traverses the multiples of $q$ for the first.
+The search found no witness. Overlap between rows is harmless.
+The tabulated totients fit in 32 bits. Each tested numerator is at
+most $2L^2<2^{77}$ and is evaluated in unsigned 128-bit arithmetic.
+
+\smallskip
+\noindent\textit{A prime factor $q>N$.}
+Then $t=m/q<N<q$ and Lemma~\ref{reduction} applies. For each
+$1\le t\le N$ factor $R_N(t)$, verify the prime factors and their
+product, and enumerate all its divisors $d$ in
+\[
+             N+tN<d\le N+L .
+\]
+Retain $d$ only if $t\mid d-N$ and $(d-N)/t$ is prime. No divisor
+survived these tests. This completes the coverage and proves
+Theorem~\ref{main}.
+
+\smallskip
+\noindent\textit{Reproduction.}
+For $n<N$ run \texttt{python3 prefix/verify\_prefix.py} in the supplement.
+For $N$ run \texttt{python3 reproduce.py -{}-full}. The latter uses
+python-flint 0.9.0 and C++17 with unsigned 128-bit arithmetic.
+The accompanying Lean proofs cover only part of the calculation.
+
+\smallskip
+\noindent\textit{Contributions.}
+Both authors contributed equally to planning, discussion and prompting.
+OpenAI Codex developed the search, arithmetic arguments, verification
+code and manuscript.
+\begin{thebibliography}{1}
+\bibitem{oeis} Z.-W. Sun, Sequence \href{https://oeis.org/A248035}{A248035}, \emph{The On-Line Encyclopedia of Integer Sequences}, 29 September 2014.
+\end{thebibliography}
+\end{document}

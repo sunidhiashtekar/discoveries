@@ -1,0 +1,6 @@
+Above-bound witness, prime obstruction and integer ranges passed.
+All stored witnesses passed independent trial-division checks.
+complete for largest prime <= 33
+complete for largest prime > 33 prime candidates 6
+Both controls passed for each n in 33, 35, 37, 167.
+Quick checks only. Use --full for the exhaustive exclusion.

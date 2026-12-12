@@ -1,0 +1,7 @@
+After scan.txt 376448 additional witnesses
+After cofactors.txt 382253 additional witnesses
+Verified consecutive inputs 1 through 482253.
+482252 bounded witnesses. Direct enumeration gives a(33) = 1523.
+The exclusion at 482254 is checked separately.
+SHA256 of uncompressed second table a62de5f88e35d497c147f95469ee2b66cb282035d032c4fed51a8aeaa0f0395e
+Same witnesses as stored: True

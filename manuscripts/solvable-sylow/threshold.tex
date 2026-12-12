@@ -1,0 +1,182 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.06in,textheight=8.58in,hcentering]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Aff}{\operatorname{AGL}_1}
+\newcommand{\Irr}{\operatorname{Irr}}
+\title[Large character degrees and derived length]{A sharp derived-length threshold for\\ a question on large character degrees}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\date{December 2026}
+\subjclass[2020]{Primary 20C15, Secondary 20D10, 20D20}
+\keywords{Character degrees, Sylow subgroups, derived length, wreath products}
+
+\begin{document}
+\begin{abstract}
+Suppose the largest irreducible complex character degree of a finite
+group is the prime-to-$p$ part of its order. Among groups without a
+normal abelian Sylow $p$-subgroup, the supremum of the squared degree
+divided by the group order is $1/p$ in derived length at most three.
+It is one in derived length four, even with Sylow nilpotency class fixed
+at $1+j(p-1)$ for any $j\ge1$. Thus for $p=2$ the length-four
+counterexamples to Simon's question realize every Sylow nilpotency
+class at least two.
+\end{abstract}
+\maketitle
+\section{The question}
+Write $b(G)=\max_{\chi\in\Irr(G)}\chi(1)$ and let $|G|_{p'}$ be the
+largest divisor of $|G|$ coprime to $p$. Put $R(G)=b(G)^2/|G|$.
+Simon \cite{simon} asked if $b(G)=|G|_{2'}$ and $R(G)>1/2$ force a
+normal abelian Sylow $2$-subgroup. He proved the implication for
+metabelian groups. Robinson observed there that these assumptions
+exclude a quotient of order two. Our earlier affine examples
+\cite{affine} answer the unrestricted question negatively but use
+nonsolvable groups. Here we determine the transition within solvable
+groups.
+
+\begin{theorem}\label{main}
+Fix a prime $p$. Consider finite groups $G$ with $b(G)=|G|_{p'}$
+whose Sylow $p$-subgroups are not both normal and abelian.
+\begin{enumerate}
+\item If $G'''=1$, then $R(G)\le 1/p$. There are groups of derived
+length three with $R(G)$ arbitrarily close to $1/p$ from below.
+\item For each $j\ge 1$ there are groups of derived length four with
+$R(G)$ arbitrarily close to one, whose Sylow $p$-subgroups are nonnormal
+and have nilpotency class $1+j(p-1)$.
+\end{enumerate}
+\end{theorem}
+
+\section{The bound at length three}
+Let $\chi$ be irreducible of degree $d=|G|_{p'}$ with $d^2>|G|/p$.
+If $G/G'$ has order divisible by $p$, there is a linear character
+$\lambda$ of order $p$. The $p$ twists $\chi\lambda^i$, $0\le i<p$,
+are distinct. Indeed equality of two of them implies by taking
+determinants that $\lambda^{(i-k)d}=1$, hence $i=k$. This contradicts
+the sum of squared degrees. Consequently every Sylow $p$-subgroup
+of $G$ lies in $G'$.
+
+Assume $G'''=1$. Then $G''$ is abelian and normal. By It\^o's
+divisibility theorem \cite{ito}, $d$ divides $[G:G'']$, so $G''$ is
+a $p$-group. The unique Sylow $p$-subgroup of the abelian group $G'/G''$
+lifts to a normal $p$-subgroup $P$ of $G$. Since $[G:G']$ is prime to
+$p$, this is a Sylow subgroup of $G$.
+
+On restriction to $P$ the irreducible constituents of $\chi$ are
+conjugate with equal multiplicities by Clifford theory. Their common
+degree divides $d$ and is a power of $p$, hence is one. Thus $P'$
+acts trivially. If $P'\ne1$, the quotient $G/P'$ has order at most
+$|G|/p$ and an irreducible character of degree $d$, a contradiction.
+This proves the bound, without requiring $d$ to be maximal.
+
+\section{A character on a permutational wreath product}
+For a power $Q>2$ of $p$ write $A=\Aff(Q)$, acting on $\F_Q$ by
+$x\mapsto ax+b$ with $a\ne0$. This group has order $Q(Q-1)$ and
+derived subgroup the translations. Indeed the multipliers commute
+modulo translations, and a fixed scalar $a\ne1$ yields all translations
+by commutation. The action is doubly transitive, so the permutation
+module modulo constants is irreducible of degree $Q-1$. Denote it by
+$V$. The other irreducibles are the $Q-1$ linear characters from the
+multipliers, by the sum of squares.
+
+Let $H$ act on a nonempty set $\Omega$ of size $n$, and form
+$G=A^\Omega\rtimes H$ by permuting the factors. The external tensor
+product $V^{\otimes\Omega}$ is irreducible for the base and extends to
+$G$ by permuting the tensor positions. Tensor this extension with an
+inflated irreducible $H$-module $W$ of degree $e$. The result is
+irreducible. Indeed its base endomorphism algebra is
+$1\otimes\operatorname{End}(W)$, and the endomorphisms commuting also
+with $H$ are the scalars. This gives a degree $d$ with
+\[
+ d=(Q-1)^n e,\qquad
+ \frac{d^2}{|G|}=(1-Q^{-1})^n\frac{e^2}{|H|}.
+\]
+If $e=|H|_{p'}$, then $d=|G|_{p'}$.
+
+For $T\in\operatorname{Syl}_p(H)$ a Sylow subgroup of $G$ is
+$P=M\rtimes T$, with $M=(\F_Q,+)^\Omega$. If $T$ moves a point then
+$P$ is nonnormal. Modulo $M$, commuting a moving element of $T$ with
+a nonidentity scalar supported at that point gives a nonidentity
+base element, outside the image of $P$.
+
+\subsection*{Sharpness at length three}
+Take $H=C_p$ acting regularly and $e=1$. For $Q-1>p$ the degree
+$d=(Q-1)^p$ is maximal. To see this, classify the irreducibles of
+the base by their $p$ tensor factors. A nonconstant tuple has orbit
+size $p$, so induces irreducibly by the restriction formula and
+Frobenius reciprocity. Its induced degree is at most $p(Q-1)^{p-1}$,
+since some factor is linear. A constant tuple extends by permutation
+of positions. Its $p$ twists by quotient characters are inequivalent
+by Schur's lemma and exhaust its induction by dimension. Every
+irreducible of $G$ occurs over one of these tuples.
+
+The group has derived length at most three. Its derived subgroup
+contains $M$ and an element acting on some coordinate of $M$ by a
+nonidentity scalar, obtained by commuting a scalar with a generator
+of $H$. Hence the length is exactly three. The ratio
+$(1-Q^{-1})^p/p$ tends to $1/p$ from below.
+
+\section{The length-four construction}
+Fix $j\ge1$, take $q=p^f>2$ with $f\ge j$ and use $H=\Aff(q)$.
+In the additive group $T$ of $\F_q$, choose an $\F_p$-subspace $U$
+of codimension $j$. Take as $\Omega$ the orbit of $U$ under affine
+maps, as a set of subsets of $\F_q$. Every $T$-orbit consists of
+the translates of one scalar multiple of $U$, so has size $p^j$.
+In particular $P$ is nonnormal.
+
+Take $W$ to be the degree $q-1$ module for $H$ constructed above.
+Then $d=|G|_{p'}$ and
+\[
+ \frac{d^2}{|G|}=(1-Q^{-1})^{|\Omega|}(1-q^{-1}).
+\]
+First choose $q$ large, then choose $Q$ large with $q$ fixed.
+The ratio can exceed any prescribed number less than one. Whenever
+it exceeds $1/2$, no other irreducible degree can be as large.
+The group is an extension of two metabelian groups, so has derived
+length at most four. The bound already proved rules out length at
+most three.
+
+\subsection*{The Sylow class}
+Let $I$ be the augmentation ideal of $\F_p[T]$. Since both $M$ and
+$T$ are abelian, the lower central series satisfies
+$\gamma_{r+1}(P)=I^r M$ for $r\ge1$. Indeed the commutators with
+$t\in T$ act by differences $t-1$. On each orbit the action factors
+through a regular elementary abelian quotient of rank $j$. Thus the
+corresponding summand of $M$ consists of copies of the regular module
+of that quotient, one per $\F_p$-basis element of $\F_Q$. Its group
+algebra is
+\[
+ \F_p[X_1,\ldots,X_j]/(X_1^p,\ldots,X_j^p),
+\]
+where $X_i$ maps to a basis generator minus one. The map is surjective
+and both dimensions are $p^j$. The image of $I$ is the ideal generated
+by the variables, whose last nonzero power is $j(p-1)$ by the monomial
+basis. This proves the asserted class. See also Liebeck \cite{liebeck}
+for the class of regular wreath products with abelian factors.
+
+\subsection*{Example}
+For $p=2$, $q=4$, $Q=16$ and $j=2$, the orbit consists of four
+singletons. The order is $39813120000$, the degree is $151875$, and
+$R(G)=151875/262144>1/2$. The Sylow subgroup has class three.
+For $j=1$ the same fields give six affine lines, class two and
+$R(G)=34171875/67108864>1/2$. The script \texttt{verify.py} checks
+the permutation models separately. The proof needs no computation.
+
+\smallskip
+\noindent\textit{Contributions and use of AI.}
+Both authors contributed to planning, discussion and prompting on the
+underlying project. OpenAI Codex developed the derived-length argument,
+the examples and verification code, and drafted this manuscript.
+
+\begin{thebibliography}{4}
+\bibitem{affine} S. Ashtekar and S. Kapre, \emph{Affine counterexamples
+to a Sylow subgroup question}, \href{https://github.com/sunidhiashtekar/discoveries/blob/5fccd178dbe562388e1a4225f2014569bbee7d80/manuscripts/affine-sylow/sylow.pdf}{research note}, 8 December 2026.
+\bibitem{ito} N. It\^o, \href{https://doi.org/10.1017/S0027763000012162}{On the degrees of irreducible representations of a finite group},
+\emph{Nagoya Math. J.} \textbf{3} (1951), 5--6.
+\bibitem{liebeck} H. Liebeck, \href{https://doi.org/10.1017/S0305004100036719}{Concerning nilpotent wreath products}, \emph{Proc. Cambridge Philos. Soc.}
+\textbf{58} (1962), 443--451.
+\bibitem{simon} C. Simon, \href{https://mathoverflow.net/q/304012}{Does $G$ have a normal abelian Sylow $2$-subgroup?}, MathOverflow, 1 July 2018.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,43 @@
+'TotientCounterexample.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TotientCounterexample.no_prime_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TotientCounterexample.above_bound_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TotientCounterexample.no_prime_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repeated1025_1088.lean checked
+Repeated1089_1152.lean checked
+Repeated1153_1216.lean checked
+Repeated1217_1280.lean checked
+Repeated1281_1344.lean checked
+Repeated129_192.lean checked
+Repeated1345_1408.lean checked
+Repeated1409_1472.lean checked
+Repeated1473_1536.lean checked
+Repeated1537_1600.lean checked
+Repeated1601_1664.lean checked
+Repeated1665_1728.lean checked
+Repeated1729_1792.lean checked
+Repeated1793_1856.lean checked
+Repeated1857_1920.lean checked
+Repeated1921_1984.lean checked
+Repeated193_256.lean checked
+Repeated1985_2048.lean checked
+Repeated1_16.lean checked
+Repeated1_64.lean checked
+Repeated2049_2112.lean checked
+Repeated2113_2176.lean checked
+Repeated2177_2240.lean checked
+Repeated2241_2304.lean checked
+Repeated2305_2325.lean checked
+Repeated257_320.lean checked
+Repeated321_384.lean checked
+Repeated385_448.lean checked
+Repeated449_512.lean checked
+Repeated513_576.lean checked
+Repeated577_640.lean checked
+Repeated641_704.lean checked
+Repeated65_128.lean checked
+Repeated705_768.lean checked
+Repeated769_832.lean checked
+Repeated833_896.lean checked
+Repeated897_960.lean checked
+Repeated961_1024.lean checked
+'TotientCounterexample.repeated_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

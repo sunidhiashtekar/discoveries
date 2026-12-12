@@ -1,0 +1,10 @@
+p=2 Q=4 q=cyclic j=1 degree=9 ratio=9/32 norm=1 normal=False
+  derived orders [288, 48, 16, 1] Sylow lower central orders [32, 4, 1]
+p=2 Q=16 q=4 j=2 degree=151875 ratio=151875/262144 norm=1 normal=False
+  derived orders [39813120000, 884736000, 221184000, 65536, 1] Sylow lower central orders [262144, 4096, 16, 1]
+p=2 Q=16 q=4 j=1 degree=34171875 ratio=34171875/67108864 norm=1 normal=False
+  derived orders [2293235712000000, 50960793600000, 56623104000, 16777216, 1] Sylow lower central orders [67108864, 4096, 1]
+p=3 Q=27 q=cyclic j=1 degree=17576 ratio=17576/59049 norm=1 normal=False
+  derived orders [1037845224, 13305708, 19683, 1] Sylow lower central orders [59049, 729, 27, 1]
+p=3 Q=27 q=3 j=1 degree=35152 ratio=35152/59049 norm=1 normal=False
+  derived orders [2075690448, 39917124, 13305708, 19683, 1] Sylow lower central orders [59049, 729, 27, 1]
