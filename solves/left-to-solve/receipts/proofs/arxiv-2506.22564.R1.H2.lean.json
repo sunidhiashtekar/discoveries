@@ -1,0 +1,9 @@
+{
+  "file": "proofs/arxiv-2506.22564.R1.H2.lean",
+  "type": "step",
+  "problem": "arxiv-2506.22564.R1.H2",
+  "theorem": "OMA.solution",
+  "target": "OMA.R_arxiv_2506_22564_R1.H2",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

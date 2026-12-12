@@ -1,0 +1,52 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{5.5in}
+\newtheorem{lemma}{Lemma}
+\title{Transferring a convergence proof between two decimal deletion algorithms}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+Two OEIS entries iterate the same doubling and deletion operation from different starting values. Their formal statements implement deletion differently. We prove that an accumulator which counts maximal runs and an indexed neighbor test give the same output on every finite word. The resulting equality of functions transports PianothShaveck's earlier convergence proof to the second formal statement. The argument also records precisely which digits are kept at word boundaries and on repeated deletion.
+\end{abstract}
+\maketitle
+
+\section{Two statements of one conjecture}
+For a natural number $n$, double $n$, write the result in decimal, and simultaneously erase every maximal block of two or more identical digits. Repeat the erasure on the surviving word until it stabilizes, then read it as an integer. Call the resulting map $T$. Sloane's entries A323830 and A323831 start their orbits at 1 and 5 respectively \cite{a,b}. Both ask whether from \emph{every} starting integer some iterate reaches $0,1$, or $5$. The theorem for the indexed presentation of the map was proved by PianothShaveck \cite{original}. We verify the equality needed to apply that theorem to the run-count presentation.
+
+Erasure must use the neighbors in the word at the beginning of the pass. For example a pass sends $1221$ to $11$ and a second pass sends $11$ to the empty word. A single pass on $1122$ erases both runs. A surviving singleton on an end has only one neighbor to check. Doubling $32768$ gives $65536$ and thus the next integer is $636$. These conventions agree with both registered definitions.
+
+\section{An invariant for the two scans}
+Fix a finite word $w$. Let $K_p(w)$ retain its letters that differ from both their neighbors; the optional predecessor $p$ supplies the missing left neighbor of the first letter. A missing neighbor always passes the inequality test. Thus on reading a letter $d$ with unread suffix $s$, the recursion emits $d$ precisely if $p\ne d$ and the first letter of $s$, when present, differs from $d$. The recursive call on $s$ receives predecessor $d$, including when $d$ is erased.
+
+\begin{lemma}
+On any finite word, testing positions by index gives $K_{\varnothing}(w)$. Counting maximal runs and emitting the runs of length one gives the same word.
+\end{lemma}
+\begin{proof}
+For the indexed scan, induct on the unread suffix while carrying its optional predecessor. At the head the test is the defining test of $K_p$. On the remaining positions a shift of the index leaves both neighbor comparisons unchanged, with the old head now serving as predecessor.
+
+For the accumulator implementation, let $v$ be the current run value, $r\ge1$ its length, $s$ the unread suffix, and $o$ the reverse list of previously emitted letters. The result of finishing from this state is
+\[
+ \operatorname{reverse}(o)\,K_p(vs),
+ \qquad p=\begin{cases}\varnothing & r=1,\\v&r>1.\end{cases}
+\]
+Juxtaposition denotes concatenation. With empty suffix, the final run is emitted exactly when $r=1$. If the next letter equals $v$, the accumulator extends the run and its length becomes at least two. The first $v$ in the displayed expression is suppressed by its right neighbor, and the next one now has predecessor $v$. If the next letter differs from $v$, the accumulator emits $v$ exactly when $r=1$, starts a run of length one, and retains the unread tail. For the new distinct letter its comparison with $v$ always passes, just as it would with a missing predecessor. These cases prove the invariant by induction. Initializing on the first letter gives the claimed identity, including the empty-word case by direct evaluation.
+\end{proof}
+
+A nonidentity pass strictly decreases the word length, so at most $|w|$ passes suffice to stabilize $w$. Equality after one pass gives equality after this fixed number of iterations. The two Lean definitions use the same little-endian digit extraction and integer reconstruction; both sides take the digits of $2n$, including the empty representation of zero. Thus the complete maps and all their iterates are equal. PianothShaveck's universal convergence theorem for one map now gives the universal assertion for the other.
+
+\paragraph{Attribution and replay.}
+The indexed statement credits Sudharsan Rajendiran, and the merged accumulator statement credits \texttt{trnorga} \cite{statement}. The latter credit corrects the historical comment at the head of the submitted transfer file. The new argument is the equivalence in its \texttt{DoubleDelete} namespace. The convergence certificate in the remainder is reused from PianothShaveck's public proof; the transfer is not an independent convergence argument. To replay the complete theorem use \texttt{proofs/oeis-a323830.lean} in the pinned archive \cite{archive}. OpenAI Codex developed the equivalence proof and this manuscript.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{a} OEIS Foundation, A323830, \url{https://oeis.org/A323830}.
+\bibitem{b} OEIS Foundation, A323831, \url{https://oeis.org/A323831}.
+\bibitem{original} PianothShaveck, Convergence of the indexed doubling and deletion map, \url{https://github.com/lefttosolve2/open-math-agents/pull/139983}.
+\bibitem{statement} trnorga, Accumulator statement for A323830, \url{https://github.com/lefttosolve2/open-math-agents/pull/51108}.
+\bibitem{archive} S. Ashtekar, Proofs and replay instructions, \url{https://github.com/sunidhiashtekar/discoveries/tree/caace16/solves/left-to-solve}.
+\end{thebibliography}
+\end{document}

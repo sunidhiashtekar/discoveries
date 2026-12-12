@@ -1,0 +1,9 @@
+{
+  "file": "reductions/mo-460867.R1.lean",
+  "type": "reduction",
+  "problem": "mo-460867.R1",
+  "target": "type_of% @OMA.S_mo_460867.main",
+  "theorem": "OMA.R_mo_460867_R1.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

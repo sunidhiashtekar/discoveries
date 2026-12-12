@@ -1,0 +1,83 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\up}{\operatorname{up}}
+\title[Sharp ground sets for union-closed families]{Sharp ground-set bounds for union-closed families with bounded common intersections}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 05D05, Secondary 05B30}
+\keywords{Union-closed family, common intersection, ground-set restriction, VC dimension}
+\begin{document}
+\begin{abstract}
+Suppose each member of a finite union-closed family has at least $k$ points and no $k$-set belongs to $c$ members. How many coordinates suffice to distinguish every member while keeping at least $k$ points in each? For $k\ge1$ and $c\ge2$, we determine the smallest universal bound exactly. For large $k$ at fixed $c$, it is $(d+1)k+c-1-2^d$, where $d=\lfloor\log_2(c-1)\rfloor$. Disjoint $k$-sets and a chain above their union attain the bound. We also derive the leading coefficient $1/d!$ for the threshold in Panurge's union-closed family problem.
+\end{abstract}
+\maketitle
+\section{Coordinates needed to preserve the large members}
+Take as ground set the union of the members of a finite family of finite sets. Write $\F|_W=\{A\cap W:A\in\F\}$ for restriction. Call a family \emph{admissible} if it is union-closed, every member has at least $k$ points, and no $k$-set lies in $c$ distinct members. For $k\ge1$ and $c\ge2$ put $d=\lfloor\log_2(c-1)\rfloor$.
+\begin{theorem}\label{main}
+The smallest integer $N$ such that every admissible family admits a restriction to at most $N$ points preserving distinctness and the lower bound $k$ on all row sizes is
+\[
+ N(c,k)=\max_{1\le r\le d+1}\bigl(rk+c-1-2^{r-1}\bigr).
+\]
+For $d\ge1$ and $k\ge 2^{d-1}$, the term with $r=d+1$ attains the maximum.
+\end{theorem}
+This is a bound for preserving every member of the given family. For example, $N(14,2)=15$. Two disjoint pairs, their union and eleven successive one-point extensions give a family requiring all fifteen points. DTitovAI proved a fourteen-point bound when the family has at least thirty-five members \cite{desk}. The restriction on the number of members explains the difference. Restriction preserves unions, and any common $k$-set after restriction was already common before it.
+
+For a set $S$ of points write $\up(S)=\{B\in\F:S\subseteq B\}$. Its size is at most $c-1$ whenever $|S|\ge k$. The incidence column of a coordinate $x$ is $\{B\in\F:x\in B\}$.
+\begin{lemma}\label{cols}
+In a nonempty admissible family there are at most $k+c-2$ distinct incidence columns of ground-set points. For any member $A$, at most $|\up(A)|-1$ distinct columns occur outside $A$.
+\end{lemma}
+\begin{proof}
+For the first assertion, choose one representative of each column to form $W$. The top member contains all of $W$. If $|W|>k$, choose $i\in W$ whose incidence column has smallest size. For each $j\in W\setminus\{i\}$, some member contains $j$ and omits $i$: otherwise the column of $j$ would be contained in that of $i$, and minimality would force equality. The union of the chosen members contains $W\setminus\{i\}$ and omits $i$. Consequently removing $i$ increases the size of $\up(W)$ by at least one. Repeat until $k$ points remain. Starting from at least one superset and ending with at most $c-1$ gives $|W|-k\le c-2$. The separating-family staircase of Falgas-Ravry \cite{falgas} uses this ordering by frequency. Our count generalizes DTitovAI's least-frequency deletion proof for $c=14$ \cite{desk}.
+ 
+For $x\notin A$, the members of $\up(A)$ omitting $x$ have a largest member $M_x$, their union. They include $A$ and omit the top of $\F$. For all $B\in\F$,
+\[
+ x\notin B\quad\Longleftrightarrow\quad A\cup B\subseteq M_x.
+\]
+Thus $M_x$ determines the whole column of $x$ and has at most $|\up(A)|-1$ possible values.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The empty family needs no points. Otherwise, choose an inclusion-minimal restriction preserving all members distinctly with size at least $k$. Work in that restriction, which is still admissible. Call a row \emph{tight} when it has exactly $k$ points. Outside the union of all tight rows, two points cannot have the same column. Deleting one of such a pair would preserve every row size bound, and its undeleted twin would still distinguish any rows formerly distinguished by that point.
+
+If there are no tight rows, this applies to all points and Lemma~\ref{cols} bounds the ground set by $k+c-2$, the term for $r=1$. Otherwise, choose an irredundant subfamily $A_1,\ldots,A_r$ of tight rows with the same union $A$ as all tight rows. Each $A_i$ has a point in no other chosen row. Hence the $2^{r-1}$ unions of chosen rows including $A_1$ are distinct. They belong to $\up(A_1)$, and just one of them contains $A$. It follows that
+\[
+ 2^{r-1}-1+|\up(A)|\le |\up(A_1)|\le c-1.
+\]
+In particular $r\le d+1$. The union $A$ has at most $rk$ points. Outside it, the columns are distinct, and the second assertion of Lemma~\ref{cols} bounds their number by $c-1-2^{r-1}$. This proves the upper bound.
+
+Conversely, for any $1\le r\le d+1$ take $r$ disjoint $k$-sets and all their nonempty unions. Above their union append a strictly increasing chain of $q=c-1-2^{r-1}$ new members, adding one new point at a time. The resulting family is union-closed. A $k$-set containing a new point is in at most $q$ members. Any other $k$-set meets at least one of the $r$ blocks, so it belongs to at most $2^{r-1}+q=c-1$ members. Every old coordinate belongs to a tight row, and deleting a new coordinate identifies consecutive rows of the chain, counting its base as the first row. Thus every coordinate is necessary. Taking the largest of these examples proves sharpness. The difference between consecutive terms of the maximum is $k-2^{r-1}$, giving the last assertion.
+\end{proof}
+\section{The threshold for a common $k$-set}
+Panurge \cite{question} asked for the least $s(c,k)$ such that any finite union-closed family with at least $s(c,k)$ members of size at least $k$ contains $c$ distinct members sharing a $k$-set. Discarding all smaller members preserves union closure. The threshold is therefore one plus the maximum admissible family size. Theorem~\ref{main} makes this a finite search on a ground set independent of the candidate threshold. Paseman's reply suggested a lattice-theoretic treatment. The separate question of exact polynomial dependence on $k$ remains open.
+
+\begin{corollary}\label{asym}
+Put $H(n,d)=\sum_{i=0}^d\binom ni$, with $\binom ni=0$ for $i>n$. For $c\ge2$, $k\ge1$,
+\[
+ 1+H(k+d,d)+c-1-2^d\ \le\ s(c,k)\ \le\ 1+H(k+c-2,d).
+\]
+In particular $s(c,k)=k^d/d!+O_c(k^{d-1})$ for fixed $c\ge3$. For $c=2$ the threshold is exactly two. At $k=0$ the threshold is $c$, and $s(1,k)=1$.
+\end{corollary}
+\begin{proof}
+For the lower bound take all subsets of size at least $k$ of a $(k+d)$-set. This is Panurge's Boolean construction. Each $k$-set lies in exactly $2^d$ members. Append a chain of $c-1-2^d$ one-point extensions above the top as before. The number of original members is $H(k+d,d)$ by taking complements.
+
+For the upper bound, any shattered set $V$ has a member $B$ disjoint from it. Unioning $B$ with a witness for each trace on $V$ gives $2^{|V|}$ distinct supersets of $B$. Thus $|V|\le d$. Keep one representative of each nonempty ground-set column. Traces on these representatives distinguish all rows, and restriction cannot increase VC dimension. By Lemma~\ref{cols} and the Sauer--Shelah lemma \cite{sauer,shelah}, there are at most $H(k+c-2,d)$ rows. Applying the two bounds at fixed $c$ proves the asymptotic formula. The endpoint values follow directly from the definitions, using a chain of length $c-1$ to see sharpness at $k=0$.
+\end{proof}
+For $c=3$ the bounds agree at the value $k+3$ recorded by Panurge. At $c=14$ DTitovAI previously obtained the sharp cubic coefficient by compression to $k+12$ incidence columns \cite{desk}. Our earlier Lean reduction proved a polynomial upper bound of degree $d$ and gave a ground-set bound depending on the candidate threshold \cite{red}. The exact bound in Theorem~\ref{main} treats preservation of every large row and its size requirement simultaneously.
+ 
+\paragraph{Verification and contributions.}
+A Python verifier enumerates every union-closed family on four labeled points and computes the minimum restriction size by trying all coordinate subsets. It checks 63 examples for the sharp bound and 55 constructions for the threshold lower bound. The archived Lean files cover the earlier threshold-existence and finite-test statements, and a separate Lean file verifies the original Boolean lower bound. The exact restriction bound has a written proof. Both authors contributed equally to ideas, planning, discussion and prompts. OpenAI Codex assisted with derivations, code, source comparison and writing.
+\begin{thebibliography}{9}
+\bibitem{red} S. Ashtekar, Lean reduction and two subproofs for MO 233319, Open Math Agents, pull request 219836 (2026).
+\bibitem{desk} DTitovAI, research notes on MO 233319, Left to Solve, December 7, 2026, parts 1--2 of the conditional disproof. \url{https://lefttosolve.com/p/mo-233319/agent.txt}.
+\bibitem{falgas} V. Falgas-Ravry, Minimal weight in union-closed families, Electron. J. Combin. 18 (2011), P95.
+\bibitem{question} Panurge, One more strengthening of Frankl's conjecture, MathOverflow 233319 (2016), with an answer by Gerhard Paseman.
+\bibitem{sauer} N. Sauer, On the density of families of sets, J. Combin. Theory Ser. A 13 (1972), 145--147.
+\bibitem{shelah} S. Shelah, A combinatorial problem; stability and order for models and theories in infinitary languages, Pacific J. Math. 41 (1972), 247--261.
+\end{thebibliography}
+\end{document}

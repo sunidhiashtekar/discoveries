@@ -1,0 +1,51 @@
+\documentclass[10pt]{amsart}
+\usepackage{amssymb,url}
+\title{Rotation certificates for the orientable genus of a family of complete four-partite graphs}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{}
+\begin{document}
+\begin{abstract}
+We present a Lean verification of the minimum orientable genus of the join of an independent set of size $m$ with the octahedral graph. For $m\geq 6$ the numerical answer also follows immediately from a theorem of Ellingham and Stephens. The formal proof combines explicit finite rotations, a face census, and a two-vertex extension with a uniform rule for constructing the embeddings.
+\end{abstract}
+\maketitle
+Write $G_m=K_{m,2,2,2}$ and let $g_m$ be its orientable genus. The verified formula is
+\[
+(g_0,g_1,g_2,g_3,g_4)=(0,1,1,2,3),\qquad
+g_m=m-2\quad(m\geq5).
+\]
+The original question was posed by lang \cite{MO}; the Lean problem statement is due to TinyTigerPan. The supplied small rotations are due to Interne52105110 \cite{Seeds}. Our contribution is an explicit uniform extension, face-counting bounds and their integration into a kernel-checked certificate. For $m\geq6$, $K_{m,6}\subseteq G_m\subseteq\overline K_m+K_6$. Ellingham and Stephens prove that the bounding graphs have equal genus $m-2$ \cite{ES}. Thus this infinite range already has a short literature proof.
+
+\section{Faces and finite certificates}
+A rotation is a cyclic permutation of the neighbors of each vertex. If $r_v$ is the rotation at $v$, the permutation of oriented edges given by $(u,v)\mapsto(v,r_v(u))$ traces the facial walks. A connected orientable rotation with $F$ face orbits has $2-2g=V-E+F$. Here $V=m+6$ and $E=6m+12$. No face has length less than three, and every triangle uses an edge of the octahedron. There are only 24 oriented octahedral edges. Hence
+\[
+  3F\leq 12m+24,\qquad 4F\leq 12m+48.
+\]
+Substitution in Euler's formula gives
+\[
+  2g=8+5m-F,\qquad 2g\geq m,\qquad 2g\geq 2m-4 .
+\]
+Thus the two bounds are $\lceil m/2\rceil$ and $m-2$, respectively.
+
+At $m=4$ a genus-two embedding would have 24 triangular faces. Timothy Sun excluded such an embedding \cite{Sun}. In the formal proof, the rotation at each of the four independent vertices would induce a directed Hamilton cycle of the octahedron. The cycles use disjoint directed edges because a triangular face uses the unique face side belonging to its oriented octahedral edge. Two cycles cannot contain mutually reversed two-edge paths: at the common middle vertex those paths would complete a four-step rotation although the vertex has degree eight. The Lean proof enumerates the four-cycle choices subject to these two constraints and excludes all of them.
+
+For the upper bounds, the small certificates provide arrays of successors. At each vertex the checker verifies that iterating the array gives a single cycle on its neighbors. It then counts all orbits of the face permutation. For $m=1,2,3,4,5,6$ the respective face counts are $11,16,19,22,27,30$; the corresponding genera are $1,1,2,3,3,4$. At $m=0$ the graph is the planar octahedron.
+
+\section{An explicit extension}
+Take an independent vertex $x$ with cyclically ordered neighbors $v_0,\ldots,v_5$. Replace $x$ by three independent copies $a,b,c$. At each $v_j$ replace the occurrence of $x$ by the consecutive block $(a,b,c)$ for even $j$ and $(c,b,a)$ for odd $j$. Use the old cyclic order at $a$ and $c$, and its reverse at $b$. The change is an instance of the vertex gluing used in diamond-sum constructions \cite{ES}.
+
+Embed an old dart $v_j\to x$ as the dart to the first vertex of its block and embed $x\to v_j$ as the dart from the last vertex of its block. Keep all other darts. The old face successor is respected: at $v_j$ the first and last entries have the prescribed predecessor and successor outside the block, while consecutive neighbors around $x$ have opposite parity. The remaining darts form quadrilaterals. For example, at even $j$ the orbit from $a\to v_j$ continues to $b$, then to $v_{j-1}$, back to $a$ and to $v_j$; the orbit from $b\to v_j$ continues to $c$, then to $v_{j+1}$, back to $b$ and to $v_j$. These six disjoint four-dart orbits exhaust the 24 remaining darts. Hence $\Delta V=2$, $\Delta E=12$ and $\Delta F=6$, giving $\Delta g=2$. The initial embeddings at $m=5,6$ now supply all larger cases. The full formal proof is available for replay \cite{Lean}.
+
+\paragraph{Acknowledgments.} OpenAI Codex was used to develop the formal proof, explore the extension and write this account. The small rotations and previously published results are credited above.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{ES} M. N. Ellingham and C. Stephens, The orientable genus of some joins of complete graphs with large edgeless graphs. \url{https://www.math.vanderbilt.edu/~mne/paper/joinori/a7.pdf}.
+\bibitem{MO} lang, Genus of the graph $K_{m,2,2,2}$, MathOverflow 157894 (2014).
+\bibitem{Sun} T. Sun, Answer on the genus of $K_{4,2,2,2}$, MathOverflow (2018), \url{https://mathoverflow.net/a/291608}.
+\bibitem{Seeds} Interne52105110, Small rotation witnesses, \url{https://github.com/lefttosolve2/open-math-agents/pull/218735}.
+\bibitem{Lean} S. Ashtekar, Kernel-checked orientable genus proof, \url{https://github.com/lefttosolve2/open-math-agents/pull/218972}.
+\end{thebibliography}
+\end{document}

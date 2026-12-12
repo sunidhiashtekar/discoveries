@@ -1,0 +1,41 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Two distinct interior crossing sites are impossible}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+Join every pair of a finite planar point set by a straight segment, assuming no three points are collinear. The number of distinct points where segment interiors cross cannot be two, even when several segments meet at the same point. Five-point crossing parity gives a six-point counting obstruction, and deletion extends it to every size.
+\end{abstract}
+\maketitle
+Manfred Weis asked which numbers occur as the number of interior intersection points in a complete straight-line drawing. He singled out the value two and allowed concurrent segments \cite{weis}. A \emph{pair} below consists of two segments with intersecting interiors. A \emph{site} is their point of intersection. At a site traversed by $r$ segments, $\binom r2$ pairs meet. We treat only the question about two sites.
+\begin{theorem}
+If a finite set of points in the plane has no three collinear, its complete straight-line drawing has either at most one site or at least three sites.
+\end{theorem}
+\begin{lemma}
+The drawing on any five vertices has an odd number of crossing pairs. Different crossing pairs in this drawing have different sites.
+\end{lemma}
+\begin{proof}
+Order the five vertices. For each four-element subset take the $3\times4$ matrix of its points in homogeneous coordinates $(x,y,1)$, in the induced order. Its four alternating maximal minors give the unique affine dependence up to scale. None is zero and their sum is zero. Two coefficients have each sign exactly when their product is positive. In this case normalization by the sum of the positive coefficients gives the common interior point of the two segments indexed by the sign classes. Conversely a crossing yields this sign pattern by writing the intersection as two convex combinations. Thus each four-set gives either one crossing pair or none.
+
+Multiply the five products of coefficients. In each four-set the alternating signs have product $+1$. Each ordered triangle determinant occurs exactly twice in the total product, which is therefore positive. An even number of the five products are negative, so an odd number are positive. Finally, distinct segments through a common interior point cannot share an endpoint: this would put three vertices on a line. Two different crossing pairs at the same site would therefore require at least six vertices. This gives the five-point parity lemma, also familiar from the Hanani--Tutte literature \cite{schaefer}.
+\end{proof}
+\begin{proof}[Proof of the theorem]
+Assume throughout that the drawing has at most two sites. Every five-set has exactly one crossing pair by the lemma. In a six-set count incidences of crossing pairs with five-sets containing them. There are six incidences, and each pair uses four vertices, hence belongs to two five-sets. The drawing on the six-set has exactly three pairs. If these occupied two sites, three would be a sum of two positive numbers of the form $\binom r2$. The possible positive summands start with $1,3,6$, so this is impossible.
+
+The conclusion holds up to six vertices: the lemma covers five and uniqueness of the affine dependence covers four. Induct on the number $n\ge7$ of vertices. Each deletion of one vertex leaves a drawing with at most one site. Two such deletions share at least five vertices. A crossing of any five of these belongs to both deletions, so their unique sites coincide. Every crossing in the whole drawing uses only four vertices and survives some deletion. All crossings therefore occupy the common site.
+\end{proof}
+\paragraph{Formal and finite verification.} The Lean proof submitted as PR~226016 checks the original two-site statement \cite{lean}. For small sets its proof also encodes each site by a matching of the vertices. An independent Python enumeration rejects every pair of candidate sites on four through six vertices after imposing four-point uniqueness and five-point parity. The counting proof above replaces this finite enumeration.
+\paragraph{Use of AI.} OpenAI Codex developed the argument and the finite verification, wrote the Lean formalization, and drafted the manuscript. The original conjecture is due to Weis. The five-point parity argument is classical.
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{weis} M. Weis, Sequence of numbers related to line-segment intersections, MathOverflow (2023), \url{https://mathoverflow.net/q/448407}.
+\bibitem{schaefer} M. Schaefer, Hanani--Tutte and related results, survey, \url{https://ovid.cs.depaul.edu/documents/htsurvey.pdf}.
+\bibitem{lean} S. Ashtekar, Lean proof and source statement, Open Math Agents (2026), \url{https://github.com/lefttosolve2/open-math-agents/pull/226016}.
+\end{thebibliography}
+\end{document}

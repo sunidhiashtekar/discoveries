@@ -1,0 +1,18 @@
+{
+  "verified_on": "2026-12-07",
+  "lean": "4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "hatcher_commit": "27393b34e0dcabac69b9f35f8f5b5e66e10e98ec",
+  "upstream_statement_git_blob": "2d0cc542b09de4aebbfe903e9bfa8969f198460e",
+  "target": "type_of% @OMA.S_mo_220619.main",
+  "lake_build": "NativeSolution",
+  "build_exit": 0,
+  "standalone_replay_exit": 0,
+  "axiom_report": "'TangentialOddSpheres.withSphereDegree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "sha256": {
+    "NativeGeometry.lean": "529603cc3f8a5b379534c935495cbdf0191a4e58d24088a593f23d6e436a4ad2",
+    "NativeSolution.lean": "8730f6b1923894d47501a3c614a1f93f5101d7da2c4e4b0da7cb0d6c18c823cd",
+    "OMAStatements/S_mo_220619.lean": "c5d4d6d2bc85aa937db3a28152489f4165b2aa51802666d3e45bcf555b2a4d02",
+    "lake-manifest.json": "0fba1a7e67126c6a93a26a1caed92c02d291c4b58c9424823cb10c8411e826c2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "file": "proofs/mo-233007.lean",
+  "type": "proof",
+  "problem": "mo-233007",
+  "theorem": "OMA.disproof",
+  "target": "type_of% @OMA.S_mo_233007.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

@@ -1,0 +1,10 @@
+{
+  "file": "proofs/oeis-a257843.lean",
+  "type": "proof",
+  "problem": "oeis-a257843",
+  "polarity": "proof",
+  "target": "type_of% @OMA.S_oeis_a257843.main",
+  "theorem": "OMA.solution",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

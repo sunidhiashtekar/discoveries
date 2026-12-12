@@ -1,0 +1,97 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Om}{\Omega}
+\newcommand{\dlog}{\mathop{\rm dlog}}
+\title[Fixed coordinates for logarithmic volume forms]{Which coordinates can stay fixed in a logarithmic volume normal form?}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 32S25, Secondary 05C69, 68Q17}
+\keywords{Logarithmic volume form, normal crossing, holomorphic germ, vertex cover}
+\begin{document}
+\begin{abstract}
+At the intersection of the coordinate hyperplanes, consider two logarithmic volume forms with holomorphic unit coefficients. We prescribe the coordinates that must stay fixed and require each hyperplane to be preserved individually. We prove that the two germs are equivalent exactly when their coefficients agree on the common zero locus of the coordinates allowed to move. Successive one-variable integrals construct the equivalence. The least number of coordinates needed is the transversal number of the monomial supports of the coefficient difference. For explicitly listed rational polynomials the associated decision problem is NP-complete even for a constant target and squarefree quadratic perturbations.
+\end{abstract}
+\maketitle
+\section{A relative normal form}
+Let $x=(x_1,\ldots,x_n)$ be the chosen coordinates of $(\mathbb C^n,0)$, with ordered polar divisor $D=\{x_1\cdots x_n=0\}$. Write $\dlog x_i=dx_i/x_i$ and, for a holomorphic unit germ $h$, put
+\[
+ \Om_h=h(x)\,\dlog x_1\wedge\cdots\wedge\dlog x_n .
+\]
+An ordered-branch coordinate change has the form $X_i=x_i u_i(x)$ with $u_i$ holomorphic and $u_i(0)\ne0$. Such a germ is locally invertible, since its ordinary Jacobian matrix at zero is diagonal with nonzero diagonal entries. A coordinate stays fixed if $X_i=x_i$ as a germ on the whole neighborhood.
+
+For example, $h(x,y)=1+x+y$ cannot be reduced to coefficient one by changing just $y$. On the face $y=0$ the coefficient still depends on $x$. By contrast $h(x,y)=1+xy$ can be normalized with $X=x$ and $Y=y\exp(xy)$, since $\dlog X\wedge\dlog Y=(1+xy)\dlog x\wedge\dlog y$.
+
+\begin{theorem}\label{relative}
+Let $h,g$ be holomorphic units. Fix a set of indices $M\subseteq\{1,\ldots,n\}$, and put $S_M=\{x_i=0:i\in M\}$. There is an ordered-branch biholomorphism $F$ satisfying $F^*\Om_g=\Om_h$ and $X_i=x_i$ for $i\notin M$ if and only if
+\[
+                    h|_{S_M}=g|_{S_M}.
+\]
+When this holds, one may take $F$ triangular in any order that lists the fixed coordinates first and tangent to the identity at the origin.
+\end{theorem}
+
+\begin{proof}
+In the logarithmic frame, the matrix of $F$ has entries
+\[
+ L_{ij}=\delta_{ij}+x_j u_i^{-1}\partial_j u_i .
+\]
+Thus $F^*\Om_g=\Om_{(g\circ F)\det L}$. A fixed coordinate contributes a row of the identity. On $S_M$ each column indexed by $M$ is also an identity column. With fixed indices first, the matrix on $S_M$ is block triangular with identity diagonal blocks. Moreover $F$ fixes $S_M$ pointwise. Restricting the coefficient identity yields the necessity.
+
+For sufficiency, write $z$ for the fixed coordinates and enumerate the moving coordinates as $t_1,\ldots,t_m$. Relabeling the frame on source and target introduces the same sign on both sides. Normalize $h$ first to its face value $b(z)=h(z,0)$. Define
+\[
+ h_j=h(z,t_1,\ldots,t_j,0,\ldots,0),\qquad h_0=b .
+\]
+All are units on a small polydisc. For each $1\le j\le m$ set
+\begin{align*}
+ B_j(z,t_1,\ldots,t_j)
+ &=\int_0^{t_j}\left(\frac{h_j(z,t_1,\ldots,t_{j-1},s)}{h_{j-1}(z,t_1,\ldots,t_{j-1})}-1\right)\frac{ds}{s},\\
+ T_j&=t_j\exp B_j .
+\end{align*}
+The expression in parentheses vanishes at $s=0$, so the integral is a holomorphic primitive with zero constant term in $t_j$. The map $N_h:(z,t)\mapsto(z,T)$ is triangular and tangent to the identity. Its logarithmic diagonal entries on the moving coordinates are
+\[
+  1+t_j\partial_{t_j} B_j=h_j/h_{j-1}.
+\]
+Their product is $h/b$, while the fixed entries contribute one. Hence $N_h^*\Om_b=\Om_h$. The same construction gives $N_g^*\Om_b=\Om_g$, since the face values agree. The required map is $N_g^{-1}\circ N_h$. The inverse and the composition preserve the same triangular order and fix each prescribed coordinate.
+\end{proof}
+
+For polynomial $h$ the displayed primitives need no general integration algorithm. In $h_j-h_{j-1}$ divide the coefficient of each monomial by its positive $t_j$-exponent, then divide the resulting polynomial by $h_{j-1}$. This gives $B_j$ as a rational function regular at the origin.
+
+\section{The fewest coordinates that must change}
+Assume $h(0)=g(0)$ and expand $h-g=\sum_\alpha a_\alpha x^\alpha$ with like terms combined. Form a hypergraph on $\{1,\ldots,n\}$ with an edge $\{i:\alpha_i>0\}$ for each nonzero coefficient $a_\alpha$. Even a convergent series yields only finitely many distinct supports, since $n$ is finite. A transversal is a set meeting every edge.
+
+\begin{corollary}\label{support}
+The least number of coordinates that must change to carry $\Om_g$ back to $\Om_h$ is the minimum size of a transversal. Deciding whether at most $k$ coordinates suffice is NP-complete for sparse rational polynomial input, even when $g=1$ and $h-1$ is a sum of distinct squarefree quadratic monomials with coefficient one.
+\end{corollary}
+\begin{proof}
+Setting the coordinates in $M$ to zero deletes precisely the monomials whose supports intersect $M$. Surviving monomials retain distinct exponents. Theorem~\ref{relative} therefore identifies admissible sets $M$ with transversals. A proposed list of indices can be checked against all monomials in polynomial time in the bit length of the explicit input. For hardness, take a simple graph $G$ and form
+\[
+ h_G(x)=1+\sum_{\{i,j\}\in E(G)}x_i x_j .
+\]
+The admissible sets are exactly the vertex covers of $G$. The construction has polynomial size and preserves $k$. Now use the NP-completeness of vertex cover \cite{karp}.
+\end{proof}
+For a triangle the optimum is two. Indeed with $h=1+xy+xz+yz$ one can fix $x$ and take
+\[
+ Y=y\exp(xy),\qquad Z=z\exp\left(\frac{(x+y)z}{1+xy}\right).
+\]
+Keeping any two coordinates leaves their product in the restriction. This example also shows why equality of the two coefficient values at the origin alone does not settle a problem with prescribed fixed coordinates.
+
+\section{The surface crossing and prior results}
+S.D. asked whether a proposed logarithmic Darboux chart exists at every point of a normal-crossings divisor \cite{question}. In dimension two that chart allows an empty divisor or a single smooth branch. On $\mathbb C^2$ take $D=\{xy=0\}$ and $\Om_1=\dlog x\wedge\dlog y$. In the logarithmic tangent frame $x\partial_x,y\partial_y$ this form has constant alternating matrix of determinant one. It is closed. A defining coordinate for $D$ would vanish on both axes, so its differential at the origin would annihilate the two coordinate directions. A coordinate has nonzero differential. Thus this crossing excludes the proposed chart.
+
+The surface model and the role of the ordered biresidue are established. Pym's local Moser theorem and normal-crossings example describe equivalence through logarithmic cohomology \cite[Theorem 3.7 and Example 3.9]{pym}. For a surface, integrating $\Om_h$ on a product of two positively oriented coordinate circles gives $(2\pi i)^2h(0,0)$ by Cauchy's formula. With both coordinates free, Theorem~\ref{relative} recovers this classification. Kourliouros studies relative logarithmic cohomology for functions near a smooth degeneracy hypersurface \cite{kour}. The prescribed-coordinate problem here fixes functions on the entire ambient germ and retains their coefficient function on a face of the crossing.
+
+\paragraph{Verification and contributions.}
+The Left to Solve statement supplies the surface counterexample. Our checked Lean file establishes its five registered assertions, including the obstruction to a regular defining coordinate. An earlier submission by \texttt{bigdegenenergy} addressed the same formal statement \cite{prior}. The relative classification and the minimum-coordinate result are proved here in ordinary mathematics. The companion Python script checks 432 logarithmic Jacobians with exact rational arithmetic and tests the graph correspondence on all 1,024 labeled graphs on five vertices. Both authors contributed equally to ideas, planning, discussion and prompts. OpenAI Codex assisted with derivations, source comparison, verification code and writing.
+
+\begin{thebibliography}{9}
+\bibitem{prior} bigdegenenergy, Proof submission for MO 368793, Open Math Agents, pull request 226199 (2026).
+\bibitem{karp} R. M. Karp, Reducibility among combinatorial problems, in \emph{Complexity of Computer Computations}, Plenum, 1972, 85--103.
+\bibitem{kour} K. Kourliouros, Relative logarithmic cohomology and Nambu structures of maximal degree, J. Math. Pures Appl. 144 (2020), doi:10.1016/j.matpur.2020.07.005.
+\bibitem{pym} B. Pym, Elliptic singularities on log symplectic manifolds and Feigin--Odesskii Poisson brackets, Compos. Math. 153 (2017), 717--744.
+\bibitem{question} S.D., Logarithmic Darboux theorem, MathOverflow question 368793 (2020).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amsmath,amssymb,url}
+\setlength{\textwidth}{5.5in}
+\newtheorem{theorem}{Theorem}
+\title[A flux obstruction at a degenerate time slice]{A flux obstruction at a degenerate time slice of a wave equation}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 35L80; Secondary 35D30}
+\keywords{degenerate wave equation, distributional solution, energy, test function}
+\begin{document}
+\begin{abstract}
+A forcing term of nonzero mass on a time slab can rule out an energy solution. For a family of wave operators on a strip, we show that a pair of square-integrable fields satisfies the weak identity precisely when the order of vanishing at the time slice is less than one half. A Lean proof verifies the quadratic case with smooth compactly supported tests.
+\end{abstract}
+\maketitle
+
+\section{The question and the coefficient}
+A question of Ali asks whether pointwise hyperbolic signature and square-integrable coefficients suffice for existence and uniqueness of an energy solution to a forced wave equation \cite{Ali}. Classical counterexamples treat several different failures of solvability for rough or degenerate hyperbolic equations \cite{CS}. Here we analyze the explicit coefficient and forcing specified by the contributor \texttt{yizhizhangxiu} in the formal problem \cite{registered}. The two-field formulation permits an exact distinction between existence of a flux pair and existence of a gradient.
+
+On $D=(0,2)\times\mathbb R$ let $g(x)=e^{-x^2}$ and, for $\alpha>0$, set
+\[
+ a_\alpha(t,x)=g(x)\begin{cases}|t(t-1)|^\alpha,& t\ne1,\\1,&t=1.\end{cases}
+ \qquad F(t,x)=\mathbf1_{(1/4,1/2)}(t)\mathbf1_{(0,1)}(x).
+\]
+The diagonal matrix $\operatorname{diag}(-a_\alpha,a_\alpha)$ has one negative and one positive eigenvalue everywhere on $D$. The coefficient is in $L^2(D)$, since its time factor is bounded and $g\in L^2(\mathbb R)$. Its essential infimum on neighborhoods meeting $t=1$ is zero. Changing the assigned value on the time slice has no effect on any weak integral. The forcing has compact support in $D$ and integral $1/4$.
+
+\begin{theorem}
+There are fields $v,w\in L^2(D)$ satisfying
+\begin{equation}\label{identity}
+ \int_D\big[-a_\alpha v\,\partial_t\phi
+             +a_\alpha w\,\partial_x\phi+F\phi\big]=0
+ \qquad(\phi\in C_c^\infty(D))
+\end{equation}
+if and only if $0<\alpha<1/2$. In particular, for $\alpha\ge1/2$ there is no $u\in H^1(D)$ whose weak derivatives satisfy \eqref{identity}, irrespective of an initial condition.
+\end{theorem}
+\begin{proof}
+Choose $\eta\in C^\infty(\mathbb R)$ taking values in $[0,1]$, equal to zero on $(-\infty,1]$ and one on $[2,\infty)$. Fix a smooth compactly supported $\chi$ equal to one on $[-1,1]$ and bounded by one in absolute value. For $0<\delta<1/8$ put
+\[
+ h_\delta(t)=\eta(t/\delta)\eta((1-t)/\delta),
+ \qquad \phi_\delta(t,x)=h_\delta(t)\chi(\delta x).
+\]
+These tests isolate the slab $0<t<1$. In particular $\int_D F\phi_\delta=1/4$. The time derivative of $h_\delta$ has size at most $C/\delta$ and is supported in
+\[
+ E_\delta=[\delta,2\delta]\cup[1-2\delta,1-\delta].
+\]
+On $E_\delta$ the coefficient is at most $(2\delta)^\alpha g(x)$. Cauchy--Schwarz first on the two strips gives
+\[
+ \left|\int_D a_\alpha v\,\partial_t\phi_\delta\right|
+ \le C_\alpha\,\delta^{\alpha-1/2}\|g\|_2
+       \|v\|_{L^2(E_\delta\times\mathbb R)}.
+\]
+The last norm tends to zero by dominated convergence applied to $|v|^2$. Thus the right side tends to zero even at $\alpha=1/2$. Also $|a_\alpha\partial_x\phi_\delta|\le C_\alpha\delta\,g(x)$ on the finite time interval; hence the spatial pairing tends to zero by Cauchy--Schwarz. Passing to the limit in \eqref{identity} contradicts the forcing mass.
+
+For the converse write $H(t)=\int_0^t\mathbf1_{(1/4,1/2)}(s)\,ds$, and choose
+\[
+ v(t,x)=-H(t)\mathbf1_{(0,1)}(x)/a_\alpha(t,x),\qquad w=0 .
+\]
+The field vanishes near $t=0$, and $1/g$ is bounded on its spatial support. At $t=1$ the only singularity relevant to its squared norm is $|t-1|^{-2\alpha}$, integrable for $\alpha<1/2$. Since $a_\alpha v=-H(t)\mathbf1_{(0,1)}(x)$, ordinary integration by parts in time gives \eqref{identity}. This pair certifies the relaxed assertion. In particular its construction does not prove existence of a potential $u$ with $u_t=v$ and $u_x=w$.
+\end{proof}
+
+\section*{Formal scope and attribution}
+The prescribed quadratic example is $\alpha=2$. The archived Lean proof verifies positivity, the integrability hypotheses and nonexistence of the two fields for this exponent \cite{archive}. The threshold statement and subcritical construction above are mathematical arguments in this paper. The catalog originally used the analytic regularity grade for its test functions. A compactly supported real analytic function on the connected plane vanishes everywhere, making that formulation vacuous as a weak test. The proposed correction specifies infinite differentiability \cite{correction}. A separate submission by \texttt{taka12167} gives the same correction and a complete cutoff proof for the quadratic example \cite{other}. The contributors \texttt{grigiq} and \texttt{cdev9} also submitted formal refutations of the analytic-test version (PRs 221047 and 221192). We make no priority claim for the prescribed example or cutoff argument. OpenAI Codex developed this project's verification and manuscript, including the exponent calculation.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{Ali} Ali, Wave equation with non-smooth coefficients, MathOverflow (2020), \url{https://mathoverflow.net/q/354948}.
+\bibitem{CS} F. Colombini and S. Spagnolo, Some examples of hyperbolic equations without local solvability, \url{https://doi.org/10.24033/asens.1578}.
+\bibitem{registered} yizhizhangxiu, Formal problem MO 354948, \url{https://github.com/lefttosolve2/open-math-agents/blob/09a748c/statements/mo-354948.lean}.
+\bibitem{archive} S. Ashtekar, Lean proof and archived smooth-test input, \url{https://github.com/sunidhiashtekar/discoveries/tree/a335d95/solves/left-to-solve}.
+\bibitem{correction} S. Ashtekar, Fix the test-function regularity in MO 354948, \url{https://github.com/lefttosolve2/open-math-agents/pull/221014}.
+\bibitem{other} taka12167, Statement repair and full proof, \url{https://github.com/lefttosolve2/open-math-agents/pull/221133}.
+\end{thebibliography}
+\end{document}

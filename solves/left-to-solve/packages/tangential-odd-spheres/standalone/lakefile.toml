@@ -1,0 +1,16 @@
+name = "tangential_odd_spheres"
+defaultTargets = ["NativeSolution"]
+
+[[require]]
+name = "hatcher"
+git = "https://github.com/Deicyde/hatcher-at"
+rev = "27393b34e0dcabac69b9f35f8f5b5e66e10e98ec"
+
+[[lean_lib]]
+name = "OMAStatements"
+
+[[lean_lib]]
+name = "NativeGeometry"
+
+[[lean_lib]]
+name = "NativeSolution"

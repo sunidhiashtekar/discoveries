@@ -1,0 +1,61 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\title[Local maximality for complete pivoting]{Strict local maximality of the degree-61 candidate for five-by-five complete pivoting}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\subjclass[2020]{Primary 65F05; Secondary 15A23, 65G30}
+\keywords{Gaussian elimination, complete pivoting, growth factor, interval arithmetic}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+Chen, Edelman and Urschel found an algebraic matrix attaining a growth factor of approximately 4.132517 in five-by-five Gaussian elimination with complete pivoting. We certify a strict local maximum in all 24 normalized matrix entries, allowing every admissible resolution of pivot ties. The certificate uses exact polynomial arithmetic, interval derivatives, and a finite enumeration of pivot orders. The global maximum remains open.
+\end{abstract}
+\maketitle
+At each step of complete pivoting choose an entry of largest absolute value in the active matrix, permute its row and column to the pivot position, and form the Schur complement. For a nonsingular real matrix $B$ and a possible pivot order $o$, write $p_k(B,o)$ for the $k$th pivot. We take the greatest growth permitted by ties,
+\[
+ R(B)=\max_o\frac{\max_{1\le k\le5}|p_k(B,o)|}{\max_{i,j}|B_{ij}|}.
+\]
+Chen, Edelman and Urschel \cite{ceu} derived a degree-61 polynomial $P$ for a candidate optimum, isolated its root $g$ in $[4,5]$, and constructed a matrix realizing it. They establish maximality subject to the observed equality constraints. We allow perturbations that break any of these ties. We also allow the pivot order to change. For the polynomial and the algebraic representative $A$ of their candidate we use the data identified in Section~\ref{data}.
+\begin{theorem}\label{t}
+In the affine space of real $5\times5$ matrices with $B_{11}=1$, the matrix $A$ is a strict local maximizer of $R$. Its growth is $g$, where
+\[
+ 4.132517078632472854 < g < 4.132517078632472855 .
+\]
+\end{theorem}
+Normalization removes the freedom to scale all entries. In particular the theorem gives no upper bound for matrices outside a neighborhood of $A$.
+
+\section{A local chart for a fixed pivot order}
+For any fixed row and column permutations the successive Schur entries are rational functions of the initial matrix wherever its first four pivots are nonzero. Changing row signs preserves absolute pivot comparisons. For each maximizing order we change signs at the center to make all five pivots positive and keep these signs fixed in a neighborhood. Write $f$ for the resulting positive fifth pivot. For each nonpivot entry $a$ tied with a pivot $p$ at $A$, form the slack $s=p-\epsilon a$, with $\epsilon\in\{-1,1\}$ chosen to give equality there. Feasibility requires $s\ge0$. All the opposite-sign inequalities and all inequalities for strictly smaller entries persist near the center.
+
+There are 23 such slacks. Adjoin the original entry $z=B_{51}$ and write $C=(s_1,\ldots,s_{23},z)$. Use the 24 free entries of $B$ as coordinates. The accompanying certificate verifies the following facts for each of the four orders attaining $g$.
+\begin{enumerate}
+\item The Jacobian $J=DC(A)$ is invertible. With $J^T\lambda=\nabla f(A)$, we have $\lambda_i<-1/100$ for $1\le i\le23$.
+\item An exact vector $v$ satisfies $Jv=e_{24}$ and $Df(A)v=0$. Hence $\lambda_{24}=0$.
+\item The quantity
+\[
+ D^2f(A)[v,v]-\sum_{i=1}^{23}\lambda_iD^2s_i(A)[v,v]
+ \quad\text{belongs to }(-1.013,-1.012).
+\]
+\end{enumerate}
+The inverse function theorem makes $C$ a local coordinate system. The first 23 derivatives of $f\circ C^{-1}$ at the center are the first 23 entries of $\lambda$. The displayed expression is its second $z$-derivative, by differentiating $f=(f\circ C^{-1})\circ C$ twice along $v$. Thus $z\mapsto (f\circ C^{-1})(0,z)$ has a strict local maximum at $z=A_{51}$. In a small rectangular coordinate neighborhood all 23 slack derivatives stay negative. Holding $z$ fixed, increasing any slack from zero decreases $f$. Each feasible point other than the center therefore has $f<g$.
+
+\section{All pivot orders}
+Enumerate possible orders at $A$ recursively. Discard a candidate only when an interval comparison proves another active entry has strictly larger modulus. For each surviving prefix verify the pivot is separated from zero, form its Schur complement, and continue. The numbers of surviving prefixes at depths one through five are $14,30,37,40,40$. Every pivot before the fifth has modulus strictly below $g$. Only four fifth pivots can reach $g$. In each case the first three pivot rows and columns in their original ordering are $1,2,3$. Independently permuting the last two rows and the last two columns gives precisely the four cases covered by the local charts.
+
+\begin{proof}[Proof of Theorem~\ref{t}]
+Exact elimination gives an admissible order reaching $g$ at $A$, whose largest initial entry has modulus one. Each pruned prefix has a strict comparison at the center. For a sufficiently small neighborhood all these exclusions persist, since every surviving prefix has nonzero pivots and there are finitely many prefixes. All pivots certified strictly below $g$ at the center stay below it as well. For each of the remaining four final pivots apply the local chart whenever that order is admissible. Intersect the four neighborhoods. Since $B_{11}=1$, the largest initial modulus is at least one throughout. Thus $R(B)<g$ for every other matrix in the intersection.
+\end{proof}
+
+\section{Reproducing the certificate}\label{data}
+The accompanying data file \texttt{algebraic-matrix.json.gz} gives the coefficients of $P$, a 480-decimal-place bracket for $g$, and the 25 entries of $A$ as rational polynomials evaluated at $g$. The second data file supplies the tangent vector. Evaluating the Schur updates modulo $P$ gives identities at the isolated root. Each pivot inversion includes a polynomial greatest-common-divisor check. Exact zero tests and outward-rounded Arb enclosures distinguish ties from strict inequalities. In the original order there are $14,5,4,4,1$ entries tied for the pivot at the five stages, counting the pivot itself.
+
+The replay propagates first derivatives in the 24 entry directions and second derivatives along the supplied tangent using the quotient and product rules for the Schur update. It encloses the determinant of $J$ away from zero and solves the transposed interval system at 2500-bit precision. The tangent equations use polynomial arithmetic. The same verifier checks all four orders and the original coefficient list. The archive includes the program, compressed data, formal statement, and invocation \cite{replay}. Lean checks the root isolation and a separate reduction showing that any strict counterexample can be approximated by a rational matrix with unique pivots. The local maximum theorem uses the exact and interval computation described here.
+
+\paragraph{Author contributions and use of AI.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to research ideas, planning, and discussion. Both contributed prompts. OpenAI Codex developed the perturbation argument, generated the certificates and verification code, formalized the two auxiliary results, and drafted the text. We credit the candidate matrix, its polynomial and the equality-constrained calculation to Chen, Edelman and Urschel.
+\begin{thebibliography}{9}
+\bibitem{ceu} J. Chen, A. Edelman and J. Urschel, The largest 5th pivot may be the root of a 61st degree polynomial, \emph{IMA J. Numer. Anal.} (2026), \url{https://doi.org/10.1093/imanum/drag039}.
+\bibitem{replay} S. Ashtekar and S. Kapre, Complete-pivoting certificates and reproduction instructions, \url{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/pivot-growth}.
+\end{thebibliography}
+\end{document}

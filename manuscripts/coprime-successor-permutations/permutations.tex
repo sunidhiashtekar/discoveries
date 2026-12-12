@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Coprime square-successor permutations with prescribed endpoints}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11A05; Secondary 05C20, 05C45}
+\keywords{coprime permutations, residue classes, directed Hamilton cycle, formal proof}
+\begin{document}
+\begin{abstract}
+We determine which positive integers admit an ordering of the integers from zero to that integer with prescribed endpoints and coprime square-successor sums. The exceptional indices are two, five, and eleven, as conjectured by Zhi-Wei Sun. We lift a smaller ordering by matching successive residue classes and joining the resulting chains. Finite certificates and uniform prime estimates make this induction effective at every index. A Lean formalization checks the existence direction, including its finite arithmetic.
+\end{abstract}
+\maketitle
+\section{The permutation problem}
+Let $P(n)$ mean that there is a permutation $a_0,\ldots,a_n$ of $0,\ldots,n$ with $a_0=0$, $a_n=n$, for which every $a_i^2+a_{i+1}$ is coprime to both $n-1$ and $n+1$. Subscripts on $a$ are cyclic. For example $(0,1,2,3)$ works at $n=3$, where the sums are $1,3,7,9$. Sun recorded the positive-sign conjecture in entry A229130 of the OEIS \cite{Sun}.
+\begin{theorem}
+For a positive integer $n$, the property $P(n)$ holds precisely when $n\notin\{2,5,11\}$.
+\end{theorem}
+JinhyeokYun previously gave a written argument for sufficiently large $n$, with an explicit threshold, and formalized a conditional reduction \cite{Yun}. That construction supplies residue words used to generate our finite path witnesses. Here we use a lift from an actual smaller solution to obtain a uniform induction that reaches the finite witnesses. The statement formalized in \cite{statement} concerns the positive-sign edge only. The minus-sign and polynomial variants listed by Sun are separate questions.
+
+To see the necessity, consider $n=2,5,11$. Among the labels, the classes $0$ and $2$ modulo $3$ are equally large. A label congruent to $2$ must follow a multiple of $3$, since otherwise the sum is divisible by $3\mid n+1$. Hence the successor of zero is congruent to $2$ modulo $3$. It must differ from the final label $n$ and be coprime to $n-1$. After excluding $n$, the candidate sets are respectively empty, $\{2\}$ and $\{2,5,8\}$. None satisfies the conditions.
+
+\section{Lifting a smaller permutation}
+Call an index outside the three exceptions admissible if it is positive. Fix admissible $m<n$ and a squarefree divisor $M$ of $N=n^2-1$ with $n\equiv m\pmod M$ and $m<4M$. Put
+\[
+q=(n-m)/M,\qquad D=\sum_{p\mid N,\ p\nmid M}\ceil{(n+1)/(Mp)},
+\]
+where the sum is over primes. A directed edge $x\to y$ is good when $\gcd(x^2+y,N)=1$.
+\begin{lemma}
+If $q>3D+6$ and $P(m)$ holds, then $P(n)$ holds.
+\end{lemma}
+\begin{proof}
+Within a prescribed class modulo $M$, each omitted prime $p$ forbids at most one target class modulo $Mp$ for a fixed source, and at most two source classes for a fixed target. This follows from the Chinese remainder theorem and the root bound for quadratics over a field. Each of these classes occurs at most $\ceil{(n+1)/(Mp)}$ times. Thus the outgoing and incoming costs of the omitted primes are at most $D$ and $2D$.
+
+Read a path at $m$ modulo $M$. The resulting word passes every prime in $M$ on internal edges, because $m^2\equiv n^2\pmod M$ and $M\mid m^2-1$ (for $m=1$ the internal edge sum is $1$). Each residue occurs at most four times. Reserve zero and fix the last slot at $n$. Fill the other slots backwards with distinct labels of the prescribed residues. At most four already chosen labels of the required class, zero, and at most $2D$ forbidden predecessors are unavailable. Each class has at least $q$ labels. This produces a tail whose first label $t$ is nonzero and congruent to zero modulo $M$. Exactly $q$ unused labels remain per class, since increasing $m$ to $n$ added $q$ labels per class.
+
+Choose a unit $s$ modulo $M$ such that $x^2+x+s$ is nonzero modulo every prime dividing $M$ for all $x$. At an odd prime choose $1-4s$ to be a nonsquare. This ensures $s\ne0$ modulo that prime. At $2$ take $s=1$, then apply the Chinese remainder theorem. At $M=1$ use the single class. The order of classes $0,s,\ldots,(M-1)s$ now permits every consecutive class transition, including wraparound, at the primes in $M$.
+
+Between each two successive classes, omitting wraparound, choose a perfect matching on unused labels using good edges. Indeed every nonempty row set of size at most $q-D$ has at least $q-D$ neighbors. A larger set meets the neighborhood of every column since each column misses at most $2D$ rows. Hall's theorem applies. The matchings form $q$ disjoint chains covering the unused labels. For $M=1$ use singleton chains.
+
+On the $q$ chains draw an arc when the last label of one can precede the first of the other. In this test only, replace the target label zero by $t$. Distinct chains still have distinct target labels in the same residue class. Remove loops. The minimum outdegree and indegree are at least $q-D-1$ and $q-2D-1$, respectively. Their sum exceeds $q$, so for any two distinct vertices the outneighbors of the first meet the inneighbors of the second. The digraph is strongly connected, and every vertex has total degree at least $q$. Ghouila-Houri's theorem \cite{GH} supplies a directed Hamilton cycle. Start it at the chain beginning with zero. Its last arc attaches to $t$, allowing the entire tail to be appended. The closing edge from $n$ to zero is good since $n^2\equiv1\pmod{n^2-1}$.
+\end{proof}
+
+\section{Arithmetic coverage and verification}
+For each positive divisor $M$ used below choose $m$ to be the first admissible positive representative of $n$ modulo $M$. For $M>1$ the initial representative is strictly less than $M$, since $\gcd(n,M)=1$. At most three exclusions arise, so $m<4M$; for $M=1$, take $m=1$. Write $b=\lfloor\log_2 n\rfloor$, $u=n/M$, let $r$ count the omitted primes and put $S=\sum_{p\mid N,\ p\nmid M}1/p$. The inequalities $q>u-4$ and $D\le(u+1)S+r$ show that
+\begin{equation}\label{room}
+  3S(2^k+1)+3r+16<2^k,\qquad u\ge 2^k
+\end{equation}
+suffice. Indeed the first inequality implies $3S<1$ and continues to hold on replacing $2^k$ by $u$.
+
+For $23\le b\le2047$, the table gives intervals $L\le b\le H$ and parameters $k,P,Y$. Take $M$ to be the longest initial product of the increasing prime divisors of $N$ at most $C=2^{L-k}$. Thus $u\ge2^k$. Write $F$ for the primes in $(P,Y]$ and $P\#$ for the product of primes through $P$. The certificate checks
+\[
+ \prod_{p<P}p\le C,\qquad
+ 2^{2H+2}\le C(Y+1)\prod_{p\in F}p .
+\]
+In the first product the index runs over primes. The first omitted prime $Q$, if present, satisfies $MQ>C$ and $Q\ge P$. If there were more than $|F|$ further omitted primes, their product would be at least $(Y+1)\prod_{p\in F}p$ by ordering them increasingly. Multiplication by $MQ$ would exceed $N<2^{2H+2}$. Thus $r\le 1+|F|$ and $S\le 1/P+\sum_{p\in F}1/p$. Substitution into \eqref{room} with each reciprocal rounded upwards to a multiple of $2^{-40}$ verifies all eight rows.
+\[
+\begin{array}{rrrrr}
+ L&H&k&P&Y\\\hline
+23&23&8&17&41\\24&26&9&17&43\\27&30&10&17&47\\31&41&12&19&67\\
+42&68&12&29&103\\69&155&15&47&233\\156&528&15&109&761\\529&2047&13&383&2887
+\end{array}
+\]
+
+For $b\ge2048$, put $k=\lfloor b/8\rfloor$ and use the cap $2^{b-k}$. The bound $Q\#\le4^Q$ follows by induction: the new primes from $h+1$ to $2h$ divide $\binom{2h}h\le2^{2h}$, and those from $h+2$ to $2h+1$ divide $\binom{2h+1}h\le2^{2h}$. Hence $Q>(b-k)/2\ge7b/16$ whenever an omitted prime exists. Every omitted prime exceeds $2^9$. Their product after the first is less than $2^{b+k+2}$, so $r\le1+(b+k+2)/9$. It follows that $S\le r/Q<3/10$, also true when $r=0$. The weaker count $r\le2b+2$ now suffices. For $k\ge256$, induction gives $2^k>480k+650\ge60b+230$, using $b\le8k+7$. These inequalities imply \eqref{room}.
+
+For $n<2^{23}$ the finite part of the proof uses two kinds of certificates. At 171 seed indices, including $1$ and $5851$, a packed list is decoded and checked for its endpoints, range, coverage of every label, and both gcd tests on every cyclic edge. At the other admissible indices, a decision tree on divisibility of $N$ by successive primes supplies either a uniform lift for its remaining residue classes or exact arithmetic witnesses. The soundness lemma at each terminal node proves the existence of $m,M$ satisfying the lifting lemma. The declarations \texttt{seeds\_ok}, \texttt{finite\_coverage} and \texttt{above\_power23} in the accompanying Lean source expose the three coverage checks. Strong induction proves $P(n)$ throughout the admissible indices.
+
+\section*{Reproduction and contributions}
+The replay archive \cite{archive} contains the proof file \path{proofs/oeis-a229130.lean}. Its runner stages the pinned statement and checks the theorem with Lean. The formal proof supplies its own longest-cycle argument for the Hamiltonian step. JinhyeokYun supplied the earlier reduction and residue words. The contributor \texttt{mradon1337} formalized the statement. OpenAI Codex developed the lifting proof, computations, Lean formalization and manuscript for this project.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{GH} A. Ghouila-Houri, Une condition suffisante d'existence d'un circuit hamiltonien, C. R. Acad. Sci. Paris 251 (1960), 495--497.
+\bibitem{Sun} Z.-W. Sun, OEIS A229130, \url{https://oeis.org/A229130}.
+\bibitem{Yun} JinhyeokYun, Coprime successor permutations of zero through $n$, \url{https://github.com/lefttosolve2/open-math-agents/pull/144164}.
+\bibitem{statement} mradon1337, Formal statement for A229130, \url{https://github.com/lefttosolve2/open-math-agents/pull/47674}.
+\bibitem{archive} S. Ashtekar, Proof and replay instructions, \url{https://github.com/sunidhiashtekar/discoveries/tree/7bd9b02/solves/left-to-solve}.
+\end{thebibliography}
+\end{document}

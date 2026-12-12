@@ -1,0 +1,57 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title[Tangential fixed points on odd spheres]{Parallel tangent planes for every self-map of an embedded odd sphere}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\subjclass[2020]{Primary 53A07; Secondary 55M20, 57R40}
+\keywords{smooth embedding, sphere, tangent plane, coincidence, degree}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+For every positive odd integer $d$ we construct a smooth embedding of the $d$-sphere in Euclidean $3d$-space with the following property. For every continuous self-map of the sphere, some point and its image have parallel tangent planes in the embedding. The construction makes the tangent directions agree across an orientation-reversing axial reflection. A coincidence argument using degree then applies to every continuous map.
+\end{abstract}
+\maketitle
+Taghavi asked which compact manifolds admit a Euclidean embedding with this property and in particular asked about odd spheres \cite{tag}. For the standard even sphere his observation uses the identity and antipodal maps. Their degrees coincide in odd dimensions, so we use a different symmetry. Throughout, the tangent direction at a point means the linear subspace parallel to its affine tangent plane.
+
+\begin{theorem}
+For every positive odd $d$ there is a smooth embedding $E:S^d\to\R^{3d}$ such that, for every continuous $f:S^d\to S^d$, the tangent directions of $E$ at $x$ and $f(x)$ agree for some $x\in S^d$.
+\end{theorem}
+
+Write $x=(v,s)\in\R^d\times\R$ with $|v|^2+s^2=1$ and set $R(v,s)=(-v,s)$. The degree of $R$ is $(-1)^d=-1$, the determinant of its ambient orthogonal transformation. The identity has degree $1$. If sphere maps $f,g$ have no coincidence, the line segment from $f(x)$ to $-g(x)$ avoids the origin for every $x$. Normalizing gives a homotopy from $f$ to $-g$. A map avoiding coincidences with both the identity and $R$ would make their negatives homotopic. Composing with the antipodal map would then make the identity homotopic to $R$, contrary to their degrees. It remains to realize equal tangent directions at $x$ and $R(x)$ for every $x$.
+
+\section*{Construction}
+Fix $L=1/3$, $U=2/3$, a unit vector $j\in\R^d$, and $r(s)=\sqrt{1-s^2}$. Put $\theta(t)=e^{-1/t}$ for $t>0$ and $\theta(t)=0$ otherwise. Set
+\[
+ a(s)=\theta(L-s),\qquad b(s)=\theta(s-U),\qquad
+ \psi(s)=\frac{\theta(s-L)}{\theta(s-L)+\theta(U-s)} .
+\]
+The denominator is positive. The function $\psi$ is smooth, vanishes below $L$, and equals one above $U$. Choose $0<\varepsilon<r(U)/3$ with $\varepsilon\|\psi'\|_\infty<L/2$ and write $\chi=\varepsilon\psi$. Our map is
+\[
+ E(v,s)=\big(v+\chi(s)j,\ a(s)v,\ b(s)v\big).
+\]
+It is the restriction of a smooth ambient map.
+
+\paragraph{Injectivity.} For a nonpole below the collar $[L,U]$, the middle block is nonzero and the last block is zero. The first block recovers $v$ and the middle block recovers $a(s)$, a strictly decreasing function there. For a nonpole above the collar, the last block is nonzero and the middle block is zero. Subtracting $\varepsilon j$ from the first block recovers $v$ and then $s=\sqrt{1-|v|^2}$. All remaining points have both final blocks zero.
+
+For $s$ in the collar the first block traces the sphere of radius $r(s)$ about $\chi(s)j$. If $L\le s<t\le U$, the radius drops by at least $L(t-s)$ since $-r'(u)=u/r(u)\ge L$, while the center moves by less than $L(t-s)/2$. Thus the smaller ball is strictly inside the larger one. The boundaries are disjoint, and within each latitude the first block distinguishes points. Its norm is at least $r(U)-\varepsilon>2\varepsilon$ throughout the collar. At the two poles the first blocks are $0$ and $\varepsilon j$, respectively. This proves injectivity.
+
+\paragraph{Immersion.} A tangent vector $(w,t)$ satisfies $\langle v,w\rangle+st=0$. Off the collar the first derivative block is $w$. For a vector in the kernel we have $w=0$, hence $st=0$. At $s=0$ the middle derivative block is $a'(0)tv$, with $a'(0)\ne0$ and $|v|=1$. This forces $t=0$ there as well. On the closed collar the last two blocks and their derivatives vanish, including at its endpoints. The first derivative block is $w+\chi'(s)tj$. If it is zero, the tangent constraint becomes
+\[
+   (s-\chi'(s)\langle v,j\rangle)t=0 .
+\]
+Its first factor is positive. Hence the derivative is injective everywhere, and compactness makes this injective immersion an embedding.
+
+\paragraph{Tangent directions.} On the collar the image of the derivative is a $d$-plane contained in the first $\R^d$ block, so it equals that block. Off the collar, $E$ is locally a translate of $D(v,s)=(v,a(s)v,b(s)v)$ and $D\circ R=-D$. Differentiation and invertibility of $dR$ imply equality of the tangent directions at $x$ and $R(x)$. The coincidence argument now proves the theorem.
+
+\paragraph{Formalization and attribution.} The authors' project posted the three-block construction in Left to Solve desk note 1792539. Its modular Lean proof uses Jack McCarthy's sphere-degree formalization \cite{mccarthy}. The archived Lean 4.33.1 replay builds 65 support modules and checks the formal odd-sphere theorem with the standard axioms. EHRobinson's separate single-file submission credits the desk construction and proves the nonhomotopy input using Stokes' theorem \cite{robinson}. The geometric hypothesis also has a standalone checker receipt. The argument here addresses odd spheres; Taghavi's classification question for general manifolds remains open.
+
+\paragraph{Author contributions and AI.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to research ideas, planning, and discussion, and both supplied prompts. OpenAI Codex developed the construction and proof, implemented the modular formalization using the cited library, checked the sources and drafted this manuscript.
+\begin{thebibliography}{9}
+\bibitem{tag} A. Taghavi, A tangential fixed point property for manifolds embedded in Euclidean spaces, MathOverflow, \url{https://mathoverflow.net/q/220619}.
+\bibitem{mccarthy} J. McCarthy, \emph{Hatcher algebraic topology formalization}, revision \texttt{27393b34e0dc}, \url{https://github.com/Deicyde/hatcher-at}.
+\bibitem{robinson} EHRobinson and contributors, Single-file formalization of the odd-sphere theorem, Open Math Agents, \url{https://github.com/lefttosolve2/open-math-agents/pull/225258}.
+\end{thebibliography}
+\end{document}

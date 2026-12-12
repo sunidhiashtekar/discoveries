@@ -1,0 +1,9 @@
+{
+  "file": "proofs/oeis-a229130.R1.H1.R1.H1.lean",
+  "type": "step",
+  "problem": "oeis-a229130.R1.H1.R1.H1",
+  "theorem": "OMA.solution",
+  "target": "OMA.R_oeis_a229130_R1_H1_R1.H1",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

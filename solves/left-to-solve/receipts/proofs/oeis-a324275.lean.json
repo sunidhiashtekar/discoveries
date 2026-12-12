@@ -1,0 +1,9 @@
+{
+  "file": "proofs/oeis-a324275.lean",
+  "type": "proof",
+  "problem": "oeis-a324275",
+  "theorem": "OMA.solution",
+  "target": "type_of% @OMA.S_oeis_a324275.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

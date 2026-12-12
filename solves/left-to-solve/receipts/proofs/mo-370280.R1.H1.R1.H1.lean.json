@@ -1,0 +1,10 @@
+{
+  "file": "proofs/mo-370280.R1.H1.R1.H1.lean",
+  "type": "step",
+  "problem": "mo-370280.R1.H1.R1.H1",
+  "polarity": "proof",
+  "target": "OMA.R_mo_370280_R1_H1_R1.H1",
+  "theorem": "OMA.solution",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

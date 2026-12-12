@@ -1,0 +1,9 @@
+{
+  "file": "proofs/oeis-a195307.lean",
+  "type": "proof",
+  "problem": "oeis-a195307",
+  "theorem": "OMA.disproof",
+  "target": "type_of% @OMA.S_oeis_a195307.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

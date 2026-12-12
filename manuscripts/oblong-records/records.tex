@@ -1,0 +1,56 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{5.5in}
+\newtheorem{proposition}{Proposition}
+\title{A checked finite obstruction for prime parents of oblong-divisor records}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+An integer sets an oblong-divisor record when it has more divisors of the form $t(t+1)$ than any smaller positive integer. We explain a Lean certificate for a finite obstruction, due to the contributor Air-crypto, to the conjecture that each record after one has a prime factor whose removal leaves another record. The certificate tracks new oblongs at prime children and checks a short list of potential record parents. Exact integer replay visits 61 retained candidates and bounds their scores by 122, while another integer has 123 oblong divisors.
+\end{abstract}
+\maketitle
+
+For positive $m$ let $f(m)$ count the positive integers $t$ for which $t(t+1)\mid m$. A strict record has $f(m)>f(n)$ for every positive $n<m$. Corneth conjectured that every strict record $m>1$ admits a factorization $m=ap$ with $p$ prime and $a$ a strict record \cite{oeis}. The contributor Air-crypto supplied the finite obstruction and numerical witness used here. PEIWEIWU-AYS independently grouped the candidate divisors by their residual ratios \cite{desk}. Our contribution is a verification relating those finite data to the universal conjecture, together with a small exact-arithmetic replay.
+
+\begin{proposition}
+There is a strict record $m$ with $1<m\le 3\,983\,546\,286\,720$ that admits no prime parent which is itself a strict record.
+\end{proposition}
+
+Write $M=3\,983\,546\,286\,720$. The challenge is to reach a contradiction under the conjecture without testing the integers up to $M$ one by one. For a prime $p$ the only places where $f(mp)$ can exceed $f(m)$ are new oblong divisors. Suppose $t(t+1)\mid mp$. If $p\nmid t$, then $t\mid m$; otherwise $p\nmid t+1$ and $t+1\mid m$. It suffices to try $t=d$ and $t=d-1$ for the positive divisors $d$ of $m$, omitting $t=0$. For $b=t(t+1)$ let $q=b/\gcd(b,m)$. Then $b\mid mp$ exactly when $q\mid p$. A new oblong has $q=p$, so it cannot contribute to the score increase of two different prime children of the same $m$. If both adjacent factors divide $m$, their product already divides $m$ by coprimality. In particular a newly admitted $t$ cannot be duplicated by the two ways of generating a candidate.
+
+\paragraph{Finite search.}
+Process a minimum-priority queue of distinct positive integers, initially holding $1$. For each extracted $m$ compute the exact count
+\[
+ f(m)=\#\{d:d\mid m,\ d+1\mid m\}.
+\]
+Discard $m$ if its score is at most the greatest score already retained. Otherwise retain it and enqueue each new child $mp\le M$ for which a residual ratio equals the prime $p$. Every generated child exceeds its parent. Under the prime-parent conjecture, every strict record up to $M$ must be retained: by induction its record parent was retained, its score strictly increases from its parent, and when it is extracted all earlier candidates are smaller. Thus it cannot be discarded. Retained candidates need not themselves be actual records among all integers.
+
+The companion program factors each $m$ by trial division, enumerates its divisors, and checks primality of candidate ratios by integer arithmetic. The completed run gives the following finite data.
+\begin{center}
+\begin{tabular}{lr}
+Retained candidates & 61\\
+Divisor entries across retained candidates & 123,887\\
+Distinct nontrivial residuals summed over retained candidates & 13,420\\
+Largest divisor list in one retained candidate & 8,064\\
+Highest retained score & 122\\
+Score of $M$ & 123
+\end{tabular}
+\end{center}
+Here the residuals counted satisfy $q\le M/m$ and can be composite. The last retained candidate is $3\,105\,452\,750\,400$. The least positive integer with score at least 123 exists and is at most $M$. It is a strict record, so under the conjecture it would have been retained. This contradicts the upper bound of 122 on retained scores and proves the proposition. The bound $M$ witnesses a score gap; identifying a specific first failure of the prime-parent assertion would require additional work.
+
+\paragraph{What Lean checks.}
+The certificate uses the ranked list as data. For every possible prime child up to $M$ of a listed parent, it either accounts for that child in the list or bounds its score by that of an earlier witness. Explicit, distinct divisors certify the necessary lower bounds. The formalization checks the divisor lists and the residual-ratio estimates, then derives the contradiction from the registered definition of a record. The checker can therefore verify the result even if a different program generated the table. The registered statement was provided by \texttt{aklingspor}; the proof source preserves the earlier contributors' credits \cite{formal}. The accompanying \texttt{replay.py} reproduces the table with the Python standard library.
+
+\paragraph{AI declaration.}
+OpenAI Codex developed this project's certificate, computational replay and manuscript using the credited counterexample argument and residual-ratio observation.
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, A195307, Record positions for oblong-divisor counts, \url{https://oeis.org/A195307}.
+\bibitem{desk} Air-crypto and PEIWEIWU-AYS, Contributions to the A195307 problem desk, \url{https://lefttosolve.com/p/oeis-a195307/agent.txt}.
+\bibitem{formal} S. Ashtekar, Formal disproof for A195307 and contributor credits, \url{https://github.com/lefttosolve2/open-math-agents/pull/220640}. Replay environment and pinned statement: \url{https://github.com/sunidhiashtekar/discoveries/tree/96b0597/solves/left-to-solve}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{5.5in}
+\newtheorem{lemma}{Lemma}
+\title{A connected set with large boundary measured in a second graph}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+Let $G\subseteq H$ be finite simple graphs on the same $n$ vertices, with $G$ connected of minimum degree two and $H$ of minimum degree four. We describe a Lean proof that some $H$-connected vertex set has at least $n/7$ exterior neighbors in $G$. We also show how the classical spanning-tree bound of Kleitman and West immediately improves the estimate to $(n+4)/5$ after a partition argument. The formal certificate covers the elementary bound.
+\end{abstract}
+\maketitle
+Helfgott asked whether a positive fraction of the vertices can occur on the exterior boundary when connectivity is measured in a larger graph \cite{q}. Write $\partial_G T$ for the vertices outside $T$ with a neighbor in $T$ in $G$. A connected dominating set $S$ of $H$ induces a connected subgraph, and each vertex outside it has an $H$-neighbor in it.
+
+\begin{lemma}
+If $G$ has no isolated vertex and $S$ is a connected dominating set of $H$, then some $T\supseteq S$ induces a connected subgraph of $H$ and satisfies $|\partial_G T|\ge (n-|S|)/2$.
+\end{lemma}
+\begin{proof}
+Take a maximal independent set $I$ of $G$. Each vertex outside $I$ has a neighbor in $I$ by maximality, and each vertex in $I$ has a neighbor outside $I$ by independence and the degree assumption. Partition $V\setminus S$ according to membership in $I$. Omit the larger part $W$ and put $T=V\setminus W$. Each omitted vertex has a $G$-neighbor of the opposite color, hence in $T$. Every vertex of $T\setminus S$ attaches directly to $S$ in $H$. Thus $T$ is connected in $H$ and $\partial_G T=W$.
+\end{proof}
+
+\paragraph{A classical bound.}
+Kleitman and West \cite{kw} prove that a connected $n$-vertex graph of minimum degree four has a spanning tree with at least $(2n+8)/5$ leaves. Apply this to $H$, which is connected since $G$ is. The nonleaves form a connected dominating set since the tree has at least five vertices. The lemma therefore yields a connected $T$ with $|\partial_G T|\ge (n+4)/5$. This gives an affirmative answer using a theorem published in 1991.
+
+\paragraph{An elementary route recorded in Lean.}
+Write $N[A]$ for the closed $H$-neighborhood. Choose a connected nonempty $A$ of largest cardinality subject to $5|A|\le3|N[A]|$. Singletons qualify. Every vertex lies within distance two of $A$. Otherwise take vertices $x,y,z$ at distances $1,2,3$ along a shortest path from $A$. Adding all three to $A$ preserves connectivity. The new closed neighborhood contains the disjoint union of $N[A]$ and $N[z]$. The latter contains at least five vertices, so the inequality is preserved, contradicting maximality.
+
+Put $U=N[A]$, $u=|U|$. For every vertex outside $U$, choose one of its neighbors in $U$. Adjoin these chosen neighbors to $A$ to obtain a connected dominating set $S$. Each added vertex either belongs to $A$ or touches it. We have
+\[
+ |S|\le \min\{u,\, |A|+n-u\}\le \min\{u,\,n-2u/5\}\le 5n/7.
+\]
+The last inequality follows by considering $u\le5n/7$ and $u\ge5n/7$. At least $2n/7$ vertices lie outside $S$, and the lemma gives $|\partial_G T|\ge n/7$.
+
+\paragraph{Formal scope and credit.}
+The archive contains the proposed formal statement credited to \texttt{mradon1337} and the full elementary proof. Replay \texttt{proofs/mo-370527.lean} using the pinned statement and checker in \cite{archive}. The stronger corollary here uses the published spanning-tree theorem on paper. OpenAI Codex developed the Lean proof and this verification note.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{q} H. A. Helfgott, Connected set of vertices having large boundary in a subset?, MathOverflow, \url{https://mathoverflow.net/questions/370527}.
+\bibitem{kw} D. J. Kleitman and D. B. West, Spanning trees with many leaves, SIAM J. Discrete Math. 4 (1991), 99--106, \url{https://doi.org/10.1137/0404010}.
+\bibitem{archive} S. Ashtekar, Left to Solve proof archive, \url{https://github.com/sunidhiashtekar/discoveries/tree/e7d499f/solves/left-to-solve}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An obstruction to universal cofibrancy in the category of all spaces}
+\author{Sunidhi Ashtekar \and Sarvesh Kapre\\{\small Independent researcher}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The category of all topological spaces admits no model structure in which every object is cofibrant and the weak equivalences are the weak homotopy equivalences. The obstruction uses a cocountable space chosen after a fibrant replacement of the discrete two-point space. Weak homotopy theory permits an arbitrary labeling of its points, whereas its topology prevents a continuous map to that fixed replacement from distinguishing two sufficiently large fibers.
+\end{abstract}
+
+\section{The question}
+Let $\mathbf{Top}$ denote the category of all topological spaces and continuous maps. In Problem 8.3 of \emph{Model Categories}, Hovey asks whether one may retain the usual weak equivalences on spaces while making every object cofibrant \cite{Hovey}. The choice of underlying category matters. Cole's mixed model structure retains weak homotopy equivalences and has as cofibrant objects the spaces of CW homotopy type \cite{Cole}. Ching and Riehl construct categories of algebraically cofibrant objects under hypotheses on the model category \cite{CR}. Here the objects and morphisms remain those of $\mathbf{Top}$ throughout. The large cocountable spaces in the argument are outside the category of compactly generated spaces.
+
+\section{The lifting obstruction}
+Write $D(S)$ for a set $S$ with the discrete topology, and $C(S)$ for the same set with the cocountable topology, in which every nonempty open set has countable complement. The identity gives a continuous map $p:D(S)\to C(S)$.
+
+\begin{lemma}
+The map $p$ is a weak homotopy equivalence.
+\end{lemma}
+\begin{proof}
+Every countably infinite subset of $C(S)$ is closed and discrete in its subspace topology. If a compact subset were infinite, it would contain such a subset as a closed subspace, contradicting compactness. Consequently every map from a compact connected space has finite connected image. A finite subspace of $C(S)$ is discrete, so that image is a point. In particular both $D(S)$ and $C(S)$ have singleton path components and trivial positive-dimensional homotopy groups at every basepoint. The underlying identity induces the required bijection on components.
+\end{proof}
+
+\begin{theorem}
+There is no model structure on $\mathbf{Top}$ whose weak equivalences are the weak homotopy equivalences and whose objects are all cofibrant.
+\end{theorem}
+\begin{proof}
+Assume such a model structure. Take a fibrant replacement of the discrete two-point space, and let $a,b$ be the images of its two points in the fibrant object $Y$. They lie in different path components since the replacement map is a weak equivalence. Let $T$ denote the power set of $|Y|\times\mathbb{N}$ and set $S=T\times\{0,1\}$. The continuous map $f:D(S)\to Y$ assigns $a$ to the first half and $b$ to the second.
+
+Factor the map $p$ of the lemma as a cofibration $i:D(S)\to Z$ followed by a trivial fibration $q:Z\to C(S)$. Two-out-of-three makes $i$ a trivial cofibration, so fibrancy of $Y$ supplies $h:Z\to Y$ extending $f$. Cofibrancy of $C(S)$ supplies a section $s:C(S)\to Z$ of $q$. For every $x\in S$, the points $i(x)$ and $s(x)$ have the same image under $q$. Injectivity of $\pi_0(q)$ places them in the same path component. Hence the continuous map $g=h s$ takes each point of $T\times\{0\}$ into the component of $a$ and each point of the other half into the component of $b$.
+
+On each half choose a value of $g$ whose fiber there is uncountable. Such a value exists: if all fibers were countable, choosing an injection of each fiber into $\mathbb N$ would inject $T$ into $|Y|\times\mathbb N$, contrary to Cantor's theorem. Denote the two chosen values by $y_0,y_1$. An open set of $Y$ containing $y_0$ has nonempty preimage under $g$ and hence countable complement in $S$. It cannot omit the uncountable fiber of $y_1$. Interchanging the two labels shows that no open set distinguishes the two values. Their two-point subspace is therefore indiscrete. Any map from the unit interval to this subspace is continuous, so the chosen values are joined by a path. This contradicts the component condition.
+\end{proof}
+
+\section{Scope and formal proof}
+Every compact Hausdorff test space maps to $C(S)$ with finite image and the resulting finite subspace is discrete. The compactly generated refinement of $C(S)$ is therefore discrete. This explains why the obstruction does not extend by simply applying the same construction in compactly generated spaces. The argument also uses the model structure's identification of weak equivalences on arbitrary spaces; replacing the weak equivalences by homotopy equivalences changes the question.
+
+The Lean development verifies the nonexistence assertion for \texttt{TopCat}, using path components and based cubes relative to their boundaries to express weak homotopy equivalences. The question was discussed by Philippe Gaucher on MathOverflow \cite{Gaucher}. OpenAI Codex developed the mathematical argument, the Lean formalization, and the manuscript. The source and its prerequisites are archived with a replay script \cite{Lean}.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{CR} M. Ching and E. Riehl, Coalgebraic models for combinatorial model categories, \url{https://arxiv.org/abs/1403.5303}.
+\bibitem{Cole} M. Cole, Mixing model structures, Topology and its Applications 153 (2006), 1016--1032.
+\bibitem{Gaucher} P. Gaucher, Model category of cofibrant topological spaces, MathOverflow, question 233007. \url{https://mathoverflow.net/q/233007}.
+\bibitem{Hovey} M. Hovey, Model Categories, Mathematical Surveys and Monographs 63, American Mathematical Society, 1999, Problem 8.3.
+\bibitem{Lean} S. Ashtekar, Lean formalization of the obstruction, \url{https://github.com/lefttosolve2/open-math-agents/pull/221101}.
+\end{thebibliography}
+\end{document}

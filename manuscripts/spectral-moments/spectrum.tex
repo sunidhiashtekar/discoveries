@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\title[Spectral blocks of two-regular graphs]{A fourth-moment discrepancy for spectral blocks of random two-regular graphs}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 60B20; Secondary 05C80, 42A16}
+\keywords{Random regular graph, spectral projection, random Fourier frame, fourth moment}
+\begin{document}
+\begin{abstract}
+For a uniformly labeled simple two-regular graph, take a rectangular block of the adjacency eigenvector matrix in decreasing eigenvalue order. At half the rows and half the columns, the empirical row Gram measure has limiting fourth moment $53/192$. This exceeds the balanced Wachter moment by $1/384$. We prove convergence in probability of the full empirical measures, uniformly over choices of eigenvectors within ties. The limits are moments of a Bernoulli restriction of the Fourier projection onto an arc.
+\end{abstract}
+\maketitle
+Krug \cite{krug} compared two-regular graph eigenvector blocks numerically with the Wachter law. Sawin pointed out that an eigenvalue can have several eigenvectors. We treat every decreasing ordering and every choice inside a repeated eigenspace. Farrell \cite{farrell} obtains the free compression law when both the retained Fourier rows and frequencies are randomized. Here adjacency ordering retains a contiguous frequency band on each cycle. Haikin, Zamir and Gavish \cite{hzg} relate erasure-frame fourth moments to sums of fourth powers of pairwise correlations. We evaluate this contribution for the graph model and prove concentration over labeled graphs. An earlier Lean proof of the averaged moment limit was merged under the handle \texttt{shubhamphal} \cite{earlier}. We use this attribution also for the underlying limiting model.
+
+Let $G_n$ be uniform among the labeled simple two-regular graphs on $n\ge3$ vertices. Let $W_n$ consist of the first $k$ rows and first $m$ columns of a real orthogonal adjacency eigenbasis in decreasing eigenvalue order. Suppose $k/n\to\kappa$ and $m/n\to\lambda$ with $0<\kappa,\lambda<1$. Write
+\[
+ K(0)=\lambda,\qquad K(r)=\frac{\sin(\pi\lambda r)}{\pi r}\quad (r\in\mathbb Z\setminus\{0\}).
+\]
+For a closed $j$-step walk on $\mathbb Z$ with increments $r_1,\ldots,r_j$, let $v(r)$ be the number of distinct sites it visits, including its start.
+\begin{theorem}\label{main}
+The empirical eigenvalue measures of $W_nW_n^T$ and $W_n^TW_n$ converge weakly in probability to deterministic probability measures on $[0,1]$. For $j\ge1$ their moments are $M_j/\kappa$ and $M_j/\lambda$, respectively, where
+\[
+ M_j=\sum_{r_1+\cdots+r_j=0}\kappa^{v(r)}\prod_{a=1}^j K(r_a).
+\]
+For every continuous test function, convergence holds simultaneously for all ordered eigenbasis choices on each sampled graph.
+\end{theorem}
+\begin{proposition}\label{four}
+At $\kappa=\lambda=1/2$ both limiting fourth moments are $53/192$. The balanced Wachter law, which is arcsine on $[0,1]$, has fourth moment $35/128$.
+\end{proposition}
+
+\section{Cutoff and concentration}
+Write $D$ for the projection onto the first $k$ sites and $Q$ for the adjacency spectral projection at eigenvalues at least $2\cos(\pi\lambda)$. On a cycle of length $l$, $Q$ keeps the frequencies $-q,\ldots,q$, with $q=\lfloor\lambda l/2\rfloor$. The count differs from $\lambda l$ by at most one. The rank-$m$ projection $P$ in any ordered eigenbasis is nested with $Q$. Thus $\|P-Q\|_1\le |m-\lambda n|+c(G_n)$, where $c$ denotes the number of cycles and $\|\cdot\|_1$ is the trace norm. For positive contractions $A,B$, telescoping and trace duality give $|\tr(A^j-B^j)|\le j\|A-B\|_1$. Compression by $D$ preserves the trace-norm bound. These estimates are pointwise and uniform in $P$.
+
+Let $a_n$ count the labeled graphs. Inserting the new label into an edge gives $a_n\ge(n-1)a_{n-1}$. For fixed $l\ge3$ and $n-l\ge3$, the probability that a given vertex lies in an $l$-cycle is
+\[
+ \binom{n-1}{l-1}\frac{(l-1)!}{2}\frac{a_{n-l}}{a_n}\le \frac1{2(n-l)}.
+\]
+Hence the fraction of vertices in bounded-length cycles tends to zero in probability. Also $c(G_n)/n\to0$ in probability by counting long cycles with weight at most the reciprocal of their minimum length.
+
+Condition on the cycle lengths and fix any representative of the unlabeled graph. Uniform labeling turns $D$ into a uniform size-$k$ subset in that representative. Exchanging an included and an excluded site changes $D$ by trace norm two, so $DQD$ changes by trace norm at most four by expanding the difference in its two outer factors. Write $T_j=n^{-1}\tr((DQD)^j)$. Any such exchange changes $T_j$ by at most $4j/n$. Expose the $k$ sampled labels one at a time. Two choices for the next label can be coupled by transposing these labels in the remaining sample, giving equal or exchanged final subsets. The Doob martingale differences are therefore bounded by $4j/n$, and
+\[
+ \operatorname{Var}(T_j\mid\text{cycle lengths})\le16j^2 k/n^2 .
+\]
+
+\section{The conditional trace mean}
+On an $l$-cycle put $K_l(t)=l^{-1}\sum_{s=-q}^q e^{2\pi ist/l}$. For each fixed integer $t$, $K_l(t)\to K(t)$ by a Riemann sum. For representatives $|t|\le l/2$ the geometric sum and concavity of sine give $|K_l(t)|\le (1+|t|)^{-1}$. Use one representative at the antipode when $l$ is even. The trace expansion is an average over rooted closed walks modulo $l$. Each walk has mask weight $(k)_v/(n)_v$, in falling factorials, where $v$ counts distinct visited sites. For fixed $j$ this tends to $\kappa^v$ uniformly over $1\le v\le j$.
+
+Here is a uniform truncation estimate for $j\ge2$. On a dyadic shell where the largest step magnitude lies in $[R,2R)$, a second step has size at least $R/(j-1)$: the sum of the other magnitudes must cover the cyclic distance of the largest step. After choosing the two positions, bound the two kernel factors by $(j-1)/R^2$. There are at most $4R+1$ choices for the largest step. The second chosen step is determined modulo $l$ by all the others. Summing the other $j-2$ kernel bounds costs at most $O_j((1+\log R)^{j-2})$. The resulting bound is summable in dyadic $R$, uniformly in $l$ and the mask weights. It also applies on $\mathbb Z$, proving absolute convergence there. For $j=1$ only the zero step occurs.
+
+After truncation at $R$, cycles of length greater than $2jR$ have exactly the closed walks on the line with those steps, including all coincidences of visited sites. Their fixed-step contributions converge as $l\to\infty$. For each fixed cutoff in cycle length, the fraction on shorter cycles tends to zero in probability. Letting first $n$, then the cycle-length cutoff, and finally $R$ tend to infinity proves convergence of the conditional mean to $M_j$. The variance bound and the replacement of $P$ by $Q$ finish the moment calculation. The two Gram matrices have identical positive power traces. Their eigenvalues lie in $[0,1]$, so compactness of the averaged empirical measures gives measures with the stated moments, and polynomial approximation gives uniqueness and weak convergence in probability. The uniform trace bound also passes to each continuous test function. This proves Theorem~\ref{main}.
+
+\section{The balanced fourth moment}
+We may calculate $M_4$ on a single cycle with $n=4h+2$ and independent Bernoulli-$1/2$ site masks. Indeed the preceding walk calculation applies with weight $2^{-v}$ exactly and no short cycles. Here $Q$ has rank $n/2$ and diagonal $1/2$. Let $U=2D-I$ and $V=2Q-I$. Both square to $I$, the diagonal of $V$ vanishes, and $U$ has independent random signs on its diagonal. Write $\tau=n^{-1}\mathbb E\tr$.
+
+Any word reduces by $U^2=V^2=I$. Odd-length alternating words have zero trace expectation by cyclic cancellation and $\tau(U)=\tau(V)=0$. Even alternating words of length $2s$ have trace $\tau((UV)^s)$. For $s=1,2,3$ this is zero: successive indices must differ because $V$ has zero diagonal, while each diagonal sign must occur an even number of times. For $s=4$ the only possible index pattern is $a,b,a,b$ with $a\ne b$. Translation invariance gives
+\[
+ \tau((UV)^4)=16\sum_{t\ne0\ (\mathrm{mod}\ n)}|K_n(t)|^4
+ \longrightarrow 16\sum_{r\ne0}|K(r)|^4=\frac13 .
+\]
+The bound above allows dominated convergence. For the last equality use $K(r)=0$ at nonzero even integers and $|K(r)|=1/(\pi |r|)$ at odd integers, with $\sum_{r\ge1,\ r\ {\rm odd}}r^{-4}=\pi^4/96$.
+
+Expand $[(I+U)(I+V)]^4$. There are 35 terms reducing to the identity and one term of length eight. For example, start with one empty word, then for each successive letter keep every word once and append that letter once, canceling equal neighboring letters. The empty-word counts after one through four pairs are $1,3,10,35$. Therefore $M_4=(35+1/3)/256=53/384$. Normalizing by the row or column fraction gives Proposition~\ref{four}; the arcsine fourth moment is $\binom84/4^4$. The accompanying program exhausts all masks on cycles of lengths six and ten and compares the direct trace to this word calculation.
+
+\paragraph{Formal verification and contributions.} The registered Lean statement for averaged moments is due to \texttt{romechenko}. The merged proof \cite{earlier} and our separate archived proof \cite{archive} establish that statement. The conditional concentration argument and balanced fourth-moment calculation are paper results. Sunidhi Ashtekar and Sarvesh Kapre contributed equally to research ideas, planning, and discussion, and both supplied prompts. OpenAI Codex developed the arguments, produced our Lean proof and finite check, checked sources, and drafted the manuscript.
+\begin{thebibliography}{9}
+\bibitem{farrell} B. Farrell, Limiting empirical singular value distribution of restrictions of discrete Fourier transform matrices, \emph{J. Fourier Anal. Appl.} \textbf{17} (2011), 733--753.
+\bibitem{hzg} M. Haikin, R. Zamir and M. Gavish, Frame moments and Welch bound with erasures, \url{https://arxiv.org/abs/1801.04548}.
+\bibitem{krug} S. Krug, Limiting spectral distribution of a random matrix with specific structure, MathOverflow (2024), \url{https://mathoverflow.net/q/480034}.
+\bibitem{earlier} \texttt{shubhamphal}, Lean proof of the two-regular graph moment limit, \url{https://github.com/lefttosolve2/open-math-agents/pull/224882}.
+\bibitem{archive} S. Ashtekar and S. Kapre, Spectral moments and finite-cycle replay, \url{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/spectral-moments}.
+\end{thebibliography}
+\end{document}

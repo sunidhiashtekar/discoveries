@@ -1,0 +1,53 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{5.5in}
+\newtheorem{theorem}{Theorem}
+\title{The infinite starting squares of a diagonal-board pawn walk}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+A greedy self-avoiding pawn walks on the nonnegative integer quadrant. Starting from the boundary classification for OEIS A324274, we determine exactly which initial squares produce an infinite walk. Those squares form one reverse chain with four positions per period of translation by $(1,5)$. Their labels give four quadratic polynomials and imply the recurrence and generating function recorded for A324275.
+\end{abstract}
+\maketitle
+Number the board in diagonals, with the origin at the upper left. The square at column $x$ and row $y$ has label
+\[
+ L(x,y)=\tfrac12(x+y)(x+y+1)+y+1.
+\]
+An even label allows an orthogonal move of one square, an odd label a move of two. Among unvisited destinations of opposite parity the pawn chooses the least label. It stops if none is available. OEIS A324275 lists the initial labels of infinite walks in increasing order \cite{oeis}. For example, starting at 53 the walk begins $53,34,27,14,9,2$. It then visits $1,4,7$ on the top row and stays on that row forever.
+
+\begin{theorem}
+Let $h_0=0$, $h_1=2$, $h_2=3$, $h_3=5$, and put $R_{4k+r}=(k+1,5k+h_r)$ for $k\ge0$ and $0\le r<4$. A walk is infinite precisely when its initial square is some $R_m$. Its first $m+1$ positions are $R_m,R_{m-1},\ldots,R_0$.
+\end{theorem}
+\begin{proof}
+We use the descent and boundary classification of \texttt{bdolan02} for A324274 \cite{earlier}. During descent the pawn decreases the diagonal number at every step. The only infinite continuation reaches $R_0=(1,0)$ with no other top-row square in the history. Conversely, a descent reaching that square with this history follows the infinite top-row walk. In particular, histories reaching the same location by other routes cannot simply be identified.
+
+Here are the possible inverse steps on an escaping descent. Write $R_i=(x,y)$. Its label has parity $i\bmod 2$, as follows by substitution in $L$. If $i$ is even, the preceding label is odd and its retreat must decrease a coordinate by two. The vertical predecessor is $(x,y+2)$. A horizontal predecessor is possible only when $y<2$. On this list that forces $i=0$ and puts $(3,0)$ into the history, contrary to the boundary condition. If $i$ is odd, the preceding even square retreats by one. For an even label the retreat goes up when the initial diagonal is even and left otherwise, whenever the corresponding move exists. Both candidate predecessors have diagonal $x+y+1$, so exactly one direction is eligible. It gives $(x,y+1)$ if $x+y$ is odd and $(x+1,y)$ otherwise.
+
+For $i\bmod4=0,1,2,3$ in order, these inverse steps add $(0,2),(0,1),(0,2),(1,0)$. Thus each predecessor is $R_{i+1}$. Working backwards from $R_0$ exhausts all infinite starts. In the other direction each listed step really is the descending move: it goes to a smaller diagonal than all previously visited squares, has the required parity, and agrees with the retreat rule above. The only top-row position in the resulting prefix is $R_0$. The boundary classification gives the infinite continuation.
+\end{proof}
+
+\paragraph{Exact ranks and formulas.}
+The diagonal number strictly increases along the reverse chain. Hence $a(4k+r+1)=L(R_{4k+r})$ in the one-based OEIS sequence. After subtracting $18k^2$, the four polynomials have respective values
+\[
+ 14k+2,\quad 26k+9,\quad 32k+14,\quad 44k+27.
+\]
+In particular $a(1),\ldots,a(8)$ are $2,9,14,27,34,53,64,89$. Let $F(z)=\sum_{n\ge1}a(n)z^n$. Sum each polynomial in $k$ using $t=z^4$ and the identities for $\sum t^k$, $\sum kt^k$, $\sum k^2t^k$; simplification gives
+\[
+ F(z)=\frac{z(2+7z+3z^2+6z^3-z^5+z^6)}{(1-z)^3(1+z)^2(1+z^2)}.
+\]
+This is Colin Barker's conjectured generating function. Multiplying by its denominator recovers the seventh-order recurrence. The Lean proof also checks Barker's complex closed form by substituting each residue class.
+
+\paragraph{Replay and credit.}
+The Lean archive adapts the A324274 proof by transposing board coordinates and converting a visited list into its set. Membership, legal moves, the least destination and termination are preserved. The A324275 statement is credited to \texttt{julianibarz}. Our extension supplies the inverse classification and the exact ranks for that statement \cite{proof}. The companion Python program simulates moves directly. Among starts $1$ to $2000$, exactly 1959 terminated (at most 188 visited squares); the other 41 matched both the predicted reverse chain and the top-row path through move 5000. The universal result uses the proof above and its Lean implementation. OpenAI Codex developed the extension and this manuscript.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, A324274 and A324275, \url{https://oeis.org/A324275}.
+\bibitem{earlier} bdolan02, A324274 descent and boundary proof, \url{https://github.com/lefttosolve2/open-math-agents/pull/169358}.
+\bibitem{proof} S. Ashtekar, A324275 Lean proof and attribution, \url{https://github.com/lefttosolve2/open-math-agents/pull/220524}.
+\end{thebibliography}
+\end{document}

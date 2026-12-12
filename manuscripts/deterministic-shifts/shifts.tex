@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[One-coordinate discrepancies in cubical shifts]{One-coordinate discrepancies in presentations of full cubical shifts}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 37B10; Secondary 54H20, 55M20}
+\keywords{Full shift, deterministic presentation, residually finite group, Borsuk--Ulam theorem}
+\begin{document}
+\begin{abstract}
+In every continuous equivariant embedding of a full cubical shift into itself, deleting one prescribed scalar observation destroys injectivity if the acting group is countable and residually finite. For the full interval shift this answers Christian Remling's question about reconstruction from the strict past. The proof applies Borsuk--Ulam on finite quotient groups and takes a limit of inputs that stay separated. For the integer shift, adding one scalar to the alphabet allows recovery even after erasing a whole site.
+\end{abstract}
+\maketitle
+Christian Remling asked whether the full interval shift has a presentation inside the interval shift in which the strict past determines the present \cite{remling}. For the two-symbol shift his example gives such a presentation: embed the Cantor space of sequences into the interval and observe that embedding at each time. For the interval alphabet we show that even observing every time except the present can lose information. More generally, fix a single scalar observation at a single group element. We construct two distinct image points that agree at every other scalar observation.
+
+Write $I=[0,1]$, let $d\ge1$, and equip $X=(I^d)^G$ with its product topology. The action of a discrete group $G$ is $(t x)(g)=x(t^{-1}g)$. Write $x(g)_j$ for scalar component $j$ at site $g$. A presentation of $X$ in $X$ is a continuous equivariant injection $F:X\to X$. Compactness makes it a homeomorphism onto its image.
+\begin{theorem}\label{t}
+Suppose $G$ is countable and residually finite. For each presentation $F$, each $h\in G$ and each $1\le j\le d$, there are $u,v\in F(X)$ with $u(h)_j\ne v(h)_j$ and $u(g)_k=v(g)_k$ for every $(g,k)\ne(h,j)$.
+\end{theorem}
+Meyerovitch computes the dynamical dimension of the full cubical shift over a countable group \cite[Theorem 8.1]{meyer}. Shi identifies the dynamical dimension for more general compact metrizable alphabets \cite{shi}. Those results concern the number of observation channels needed over the whole orbit. Theorem~\ref{t} concerns the loss of a single observation within a fixed presentation.
+
+\section{A finite quotient argument}
+Write $e$ for the identity. Residual finiteness means that each $g\ne e$ has nonidentity image in some finite quotient. Enumerate the nonidentity elements and intersect successive kernels to obtain a descending sequence of finite-index normal subgroups $N_n$ with trivial intersection. For a finite group take $N_n=\{e\}$ throughout.
+
+Fix $j$ and a quotient $Q=G/N_n$ with identity $1_Q$. Lifting a word $a\in(I^d)^Q$ to $G$ gives a configuration fixed by $N_n$. Equivariance makes its image fixed by $N_n$ as well, so $F$ induces a continuous map $F_Q:(I^d)^Q\to(I^d)^Q$. Observe all output scalars except $(1_Q,j)$. On the boundary of the input cube this is a continuous map into $\mathbb R^{D-1}$, where $D=d|Q|$. Radial projection from the center identifies the boundary with $S^{D-1}$ and carries the involution $a\mapsto1-a$ to the antipodal map. By Borsuk--Ulam \cite{matousek}, some pair of opposite boundary words has identical observations. For $D=1$ the observation list is empty and the same assertion is immediate.
+
+At some input site and component the two words have values zero and one. Lift the words, interchange them if necessary, and translate both by the inverse of a representative of that site. The translated inputs $x_n,y_n$ have values zero and one at $(e,i_n)$ for some $i_n$. Their outputs agree in every component other than $j$. Within component $j$ their discrepancies lie in a single coset of $N_n$.
+
+\begin{proof}[Proof of Theorem~\ref{t}]
+Pass to a subsequence with constant $i_n$. Countability and compactness give a further subsequence along which $(x_n,y_n)$ converges to $(x,y)$. The values at $(e,i_n)$ keep $x$ and $y$ distinct, hence $F(x)\ne F(y)$. Only component $j$ can differ. If the limits differed there at two sites $a,b$, continuity would preserve both inequalities in every sufficiently late pair. Thus $a$ and $b$ would lie in the same coset of $N_n$, forcing $a^{-1}b\in N_n$ along the subsequence. The subgroups decrease to $\{e\}$, so $a=b$. Translating both outputs moves their unique differing site to $h$.
+\end{proof}
+
+\section{The integer shift and one redundant scalar}
+For $G=\mathbb Z$, $d=1$, and $h=0$, the two image sequences from the theorem agree on the entire strict past. Thus the full interval shift is conjugate to no deterministic interval-valued shift in Remling's sense. His second question, about systems all of whose presentations are deterministic, is separate.
+
+\begin{proposition}
+For the integer shift there is a continuous equivariant embedding from the full $d$-cube shift to the full $(d+1)$-cube shift whose image permits recovery of any erased site from the remaining sites.
+\end{proposition}
+\begin{proof}
+At time $n$ output the $d$ primary components of $x(n)$ and one additional scalar
+\[
+ c(n)=\frac1d\sum_{k=1}^d x(n+k)_k.
+\]
+The primary components give injectivity, and the finite formula is continuous and equivariant. Erase the output at $m$. For each $k$, the surviving scalar $c(m-k)$ contains $x(m)_k/d$. Every other summand in it is a primary component at a surviving site $m-k+\ell$ with $\ell\ne k$. Subtraction recovers $x(m)_k$. The primary components at $m+1,\dots,m+d$ give the erased scalar $c(m)$ itself.
+\end{proof}
+
+\paragraph{Formal verification.} The registered Lean target formalizes Remling's first question. The statement was contributed by \texttt{sullibar} \cite{statement}. Our checked proof for the interval and integer case adapts Google DeepMind's cubical Borsuk--Ulam formalization \cite{paperlib,proof}. The group theorem and the reconstruction formula have the paper proofs above.
+\paragraph{Use of AI and author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to research ideas, planning, and discussion. Both supplied prompts. OpenAI Codex developed the arguments, produced the interval-case Lean proof, checked sources, and drafted the text.
+
+\begin{thebibliography}{9}
+\bibitem{matousek} J. Matou\v{s}ek, \emph{Using the Borsuk--Ulam Theorem}, Springer, 2003.
+\bibitem{meyer} T. Meyerovitch, A new notion of dimension for dynamical systems and shift embeddability, \emph{Geom. Funct. Anal.} \textbf{36} (2026), 947--980.
+\bibitem{remling} C. Remling, Deterministic shifts, MathOverflow (2014), \url{https://mathoverflow.net/q/163171}.
+\bibitem{shi} R. Shi, Dynamical dimension and shift embeddability without the marker property, \url{https://arxiv.org/abs/2607.27880}.
+\bibitem{statement} \texttt{sullibar}, Lean statement for Remling's question, \url{https://github.com/lefttosolve2/open-math-agents/pull/163311}.
+\bibitem{paperlib} Google DeepMind, PaperLib, \emph{CubicalOddZero.lean}, revision \texttt{e40841e338ca}, \url{https://github.com/google-deepmind/formal-papers}.
+\bibitem{proof} S. Ashtekar and S. Kapre, Interval-shift proof and replay materials, \url{https://github.com/lefttosolve2/open-math-agents/pull/225515}.
+\end{thebibliography}
+\end{document}

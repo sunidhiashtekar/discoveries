@@ -1,0 +1,88 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\title[Obstructions to fixed transfers]{Local obstructions to fixed transfers between three consecutive factors}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11D72, Secondary 11T24, 11G20}
+\keywords{Consecutive products, cubic resolvent, finite fields, character sums}
+\begin{document}
+\begin{abstract}
+Zhi-Wei Sun asked whether every sufficiently large integer is a sum of three positive integers whose product is a product of three consecutive integers. A natural construction multiplies the consecutive factors by fixed positive rationals of product one. We prove that every finite collection of these constructions misses an arithmetic progression. For primes $p\ge5$, the number of common forbidden residues supplied by the associated cubic is $p/3+O(\sqrt p)$, and is exactly $(p+1)/3$ when $p\equiv2\pmod3$. We also prove that an earlier sufficient test characterizes precisely the representations that retain a consecutive factor.
+\end{abstract}
+\maketitle
+\section{Finite lists of transfers}
+Write $xyz=(t-1)t(t+1)$ for positive integers $x,y,z$ and $t\ge2$. Sun's question \cite{sun} asks whether the possible sums $n=x+y+z$ contain a half-line. In earlier work diptobiswas \cite{dip} used fixed rational multipliers of product one on $t-1,t,t+1$. The author reported a collection of $32{,}324$ modulus--residue pairs covering $15$ through $10^8$, and exhibited a progression missed by that particular collection. We give a uniform obstruction applying to every finite collection.
+
+Write a transfer in the normalized form
+\[
+ d(x,y,z)=(A(t-1),Bt,C(t+1)),\quad
+ ABC=d^3,\quad \gcd(A,B,C,d)=1.
+\]
+All four parameters are positive integers. The transfer represents $n$ only when its three entries are integers. It then satisfies $dn=Ht+C-A$, where $H=A+B+C$. Different permutations of the multipliers are allowed.
+\begin{theorem}\label{main}
+For every prime $p$ there exists a class modulo $p$ missed by all transfers with $p\mid H$. Hence every finite list of transfers misses a full arithmetic progression of positive integers.
+\end{theorem}
+\begin{proof}
+For odd $p\mid H$, suppose $p\mid d$. The sum identity gives $A=C$ modulo $p$, hence $B=-2A$ there. The product identity now forces $A,B,C$ all to vanish modulo $p$, contrary to normalization. Thus $d$ is invertible. Reduce $A/d,B/d,C/d$ to $a,b,c\in\F_p$. We have $a+b+c=0$, $abc=1$ and $c-a=n$. With $w=a+c$ this gives
+\[
+                     f_n(w)=w^3-n^2w+4=0.
+\]
+At $p=3$ take $n=1$, since $w^3=w$ in $\F_3$. At every larger prime Theorem~\ref{count} below supplies a class with no root.
+
+If $2\mid H$ then $d$ is even, since odd $d$ requires three odd numerators. Precisely two numerators are odd by normalization. Their positions among $t-1,t,t+1$ must both be divisible by the full power of $2$ in $d$, so they are the endpoints, $t$ is odd, and $v_2(d)=1$. The middle numerator is divisible by $8$ since $ABC=d^3$. After division by $d$, exactly one endpoint summand is odd and the middle one is even. Thus $n=0$ modulo $2$ is missed.
+
+For each transfer in a finite list choose a prime dividing its $H\ge3$. Use one common missed residue at each distinct chosen prime. The Chinese remainder theorem gives the assertion.
+\end{proof}
+\begin{theorem}\label{count}
+For a prime $p\ge5$ let $m_p$ count the $n\in\F_p$ for which $f_n$ has no root in $\F_p$. Then
+\[
+     |3m_p-p-2|\le7\sqrt p,\qquad
+     m_p=(p+1)/3\quad\text{if }p\equiv2\pmod3.
+\]
+In particular $m_p>0$ for every $p\ge5$.
+\end{theorem}
+\begin{proof}
+Write $N$ for the number of affine pairs $(w,n)$ with $f_n(w)=0$ and $J=\sum_n\chi(n^6-108)$ for the quadratic character sum, with $\chi(0)=0$. The discriminant of $f_n$ is $4(n^6-108)$. For a separable cubic, the discriminant is a square exactly when Frobenius acts evenly on its roots. Thus the nonsquare cases have one root, and the nonzero square cases have either zero or three roots. At discriminant zero there are two distinct rational roots, since a triple root would force the constant term to vanish. Counting roots in these three cases gives
+\[
+                              3m_p=2p+J-N.
+\]
+The invertible linear change $a=(w-n)/2$, $c=(w+n)/2$ identifies the affine pairs with $ac(a+c)=-1$. Its projective closure $AC(A+C)+Z^3=0$ is smooth: a singular point must have $Z=0$, and at each of the three points there at least one of the other partial derivatives is nonzero. It has a rational point at infinity and genus one. Hasse's bound gives $|N-(p-2)|\le2\sqrt p$. The polynomial $n^6-108$ is squarefree for $p\ge5$, so the Weil bound for quadratic character sums gives $|J|\le5\sqrt p$ \cite{weil}. This proves the stated estimate.
+
+When $p\equiv2\pmod3$, cubing permutes the field. Writing $s=a/c$, each $s\ne0,-1$ gives exactly one $c$ through $c^3s(s+1)=-1$. Thus $N=p-2$. Also $J=\sum_z\chi(z^2-108)=-1$: the equation $(z-y)(z+y)=108$ has $p-1$ solutions, and their number is $p+J$. This proves the exact value. For $p\ge47$, $p+2>7\sqrt p$. Below $47$, the primes $p\equiv1\pmod3$ are $7,13,19,31,37,43$; residues $0,0,0,2,0,9$ respectively give rootless cubics by direct substitution over the field.
+\end{proof}
+
+\begin{corollary}
+No finite list of rational polynomial parametrizations on progressions with linear unbounded total and eventually positive integral summands covers a half-line, when the consecutive-product starting point is also a rational polynomial in the parameter.
+\end{corollary}
+\begin{proof}
+Every summand is bounded above by the linear total, so each polynomial has degree at most one. Their product has degree at most three. A constant $t$ permits only finitely many positive triples, so $t$ is linear and the product has degree three. The three summands are all linear. Unique factorization over $\mathbb Q$ identifies them, up to positive rational multiples and permutation, with the three distinct linear factors $t-1,t,t+1$. The multiples have product one. Theorem~\ref{main} applies.
+\end{proof}
+
+\section{When a summand can be retained}
+Let $F(m)=m^2+m+1$. The construction in \cite{dip} gives a representation retaining one of $t-1,t,t+1$ for $n\ge11$ whenever at least one of
+\[
+ F(n-2),\quad F(n+1),\quad
+ \begin{cases} n^2+3,&n\text{ even},\\(n^2+3)/4,&n\text{ odd}\end{cases}
+\]
+is composite. We show that this condition is necessary as well.
+
+If the other two summands satisfy $xy=A(A+d)$ for positive $A,d$, split $A=hu$ with $h\mid x$ and $u\mid y$ by taking $h=\gcd(A,x)$. Write $x=hv$ and $y=uj$. Then $vj=hu+d$. For $m=A+x+y$ direct expansion gives
+\[
+ m^2+dm+d^2=(u^2+uv+v^2)(h^2+hj+j^2).
+\]
+Both factors are at least three. If the largest or the smallest consecutive term is retained, $d=1$ and $m=n-2$ or $m=n+1$, respectively. Retaining the middle gives $d=2$, $m=n-1$, and $m^2+2m+4=n^2+3$. For odd $n$ in the middle case, $A$ odd would make $x,y$ odd and the sum $n=A+1+x+y$ even. Thus $A$ is even, and $x,y$ have the same parity and even product. Halve $A,x,y$ and use the identity with gap one, giving the composite $F((n-1)/2)=(n^2+3)/4$. This proves the converse. The earlier example $77=3+34+40$ with product $15\cdot16\cdot17$ has three prime tests \cite{dip}. The converse explains why every representation of $77$ must change all three factors.
+
+\paragraph{Verification and contributions.}
+The companion program checks the residue counts at every prime from $5$ through $2000$ and reproduces the example at $77$. Lean checks the norm identity's compositeness consequence, the odd middle case and the necessary shared-factor criterion. The finite-list obstruction and residue bounds have written proofs. Both authors contributed equally to research planning, ideas, discussion and prompting. OpenAI Codex assisted with mathematical arguments, checking, source comparison and writing.
+\begin{thebibliography}{9}
+\bibitem{dip} diptobiswas, Three summands whose product is a product of three consecutive integers, Open Math Agents, PR 138871 and accompanying research note (2026).
+\bibitem{sun} Z.-W. Sun, Integers of the form $x_1+\dots+x_k$ with a consecutive-product least common multiple, MathOverflow 507228 (2026), final question.
+\bibitem{weil} R. Lidl and H. Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997, Chapter 5. See also J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapter V.
+\end{thebibliography}
+\end{document}

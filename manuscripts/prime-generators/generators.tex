@@ -1,0 +1,80 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Prime generators in dyadic bands]{Prime-representing constants from reachable primes in dyadic bands}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11A41, Secondary 11N05}
+\keywords{Prime-representing constant, Mills' theorem, primes in short intervals}
+\begin{document}
+\begin{abstract}
+For every fixed real $c>4/3$, we give a construction of arbitrarily large $A$ for which $\lfloor A^{c^n}\rfloor$ is prime for every positive integer $n$. The set of these constants has a least element. The argument uses Matom\"aki's bound for disjoint prime-poor intervals. We retain all reachable primes in one dyadic band at each generation and select an infinite branch only after constructing the successive bands. The golden-ratio case gives the existence assertion associated with OEIS A382260 and A382261.
+\end{abstract}
+\maketitle
+\section{The construction}
+Let $G_c$ consist of the real $A>1$ such that $\lfloor A^{c^n}\rfloor$ is prime for every $n\ge1$. Mills proved $G_3\ne\varnothing$ \cite{mills}. Matom\"aki obtained continuum many constants at $c=2$ \cite{mato}. Islam obtained an exponent of approximately $1.946$ \cite{islam}. J\"arviniemi proved nonemptiness for every fixed $c\ge20/11$ \cite[Theorem 1.3]{jar}. These results have different conclusions about the size of the set. Here we establish the following existence statement.
+\begin{theorem}\label{main}
+For each real $c>4/3$, the set $G_c$ is unbounded and has a minimum.
+\end{theorem}
+The analytic input is Lemma 10 of \cite{mato}. For fixed $0<\gamma<1$ and $\varepsilon>0$, put $\delta=5/4-2\gamma+\varepsilon$. For sufficiently large $Y$, take a collection of pairwise disjoint intervals $[m,m+m^\gamma]\subset[Y,2Y]$ with integer left endpoints. At most $O(Y^\delta)$ of them satisfy
+\[
+ \pi(m+m^\gamma)-\pi(m)\le a m^\gamma/\log m
+\]
+for a fixed $a>0$. All implied constants below may depend on the chosen exponents. Matom\"aki also discusses using this estimate in a construction that continues from a single parent with many immediate prime children \cite[pp.~312--313]{mato}. We instead compare the exceptional count with the number of reachable parents in an entire band. This changes the inequality needed to continue the construction.
+\begin{lemma}\label{band}
+Fix $1<c\le 2$. Suppose $0<b,\gamma<1$ and $\varepsilon>0$ satisfy
+\begin{equation}\label{margins}
+ c\gamma<c-1,\qquad c\delta<b,\qquad cb<b+c\gamma.
+\end{equation}
+For sufficiently large $X$, let $S$ contain at least $X^b$ primes in $[X,2X]$. Then for some $X'\in\{X^c,2X^c,4X^c\}$ the interval $[X',2X']$ contains at least $(X')^b$ distinct primes $q$ each having a parent $p\in S$ with
+\begin{equation}\label{child}
+ p^c\le q,\qquad q+1<(p+1)^c.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $m=\lceil p^c\rceil$ as the left endpoint associated with $p$. Since $m\le p^c+1$ and $c\gamma<c-1$, we have $m+m^\gamma+1-p^c=o(p^{c-1})$. The mean value theorem gives $(p+1)^c-p^c\ge c p^{c-1}$. For all large $p$, every prime in $(m,m+m^\gamma]$ therefore obeys \eqref{child}. The intervals are pairwise disjoint, since the interval for $p$ ends strictly below $(p+1)^c$.
+ 
+Put $Y=X^c$. All intervals belong to $[Y,8Y]$ for large $X$, as $(2X+1)^c<8X^c$. At most two intervals cross an interior dyadic boundary. On each of the three bands apply the quoted estimate. For the parameters in \eqref{margins}, $\gamma<(c-1)/c\le1/2$, so $\delta>0$. Thus $O(1+X^{c\delta})=o(X^b)$ parents are lost to exceptions and seams. Each of the remaining parents supplies $\gg X^{c\gamma}/\log X$ distinct prime children. Different parents contribute disjoint sets. Some band contains at least a third of their combined total, hence $\gg X^{b+c\gamma}/\log X$ reachable primes. By the last strict inequality of \eqref{margins} this exceeds $(4X^c)^b$ for all sufficiently large $X$. The threshold is independent of $S$.
+\end{proof}
+\section{Choice of exponents and passage to a branch}
+For $4/3<c\le2$ write $s=3c/4-1$, so $0<s\le1/2$. Take
+\[
+ b=1-s/2,\qquad \gamma=\frac{c-1}{c}(1-s/16),
+ \qquad \varepsilon=\frac{s}{16c}.
+\]
+Then $b,\gamma\in(0,1)$, $\varepsilon>0$, and $c\gamma<c-1$. The other margins follow from
+\begin{align*}
+ c\delta &=1-s+s(c-1)/8+s/16\le 1-13s/16<b,\\
+ b+c\gamma-cb &=7s(c-1)/16>0.
+\end{align*}
+At $c=4/3$ this choice loses its strict margins. We leave that endpoint open here.
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $4/3<c\le2$. The prime number theorem gives more than $X^b$ primes in $[X,2X]$ for all sufficiently large $X$. Use them as roots. Iterate Lemma~\ref{band}, keeping every reachable child produced in the selected band at each stage. The next scale is at least $X^c$, so a single initial threshold suffices throughout. Each level is finite and nonempty. Since there are finitely many roots, one root has descendants at arbitrarily large depths. Inductively one of its finitely many children has the same property. This gives an infinite branch $p_1,p_2,\ldots$ obeying \eqref{child}.
+ 
+The closed intervals
+\[
+ [p_n^{1/c^n},(p_n+1)^{1/c^n}]\qquad(n\ge1)
+\]
+are nested by \eqref{child}. Their intersection contains an $A$, and the right endpoint at level $n+1$ lies strictly below that at level $n$. Hence $p_n\le A^{c^n}<p_n+1$ for every $n$. Since $A\ge X^{1/c}$ and the starting scale was arbitrary, $G_c$ is unbounded.
+ 
+For $c>2$ let $k$ be the least positive integer with $d=c^{1/k}\le2$. Then $k\ge2$ and $c>2^{k-1}$, so $d>2^{(k-1)/k}\ge\sqrt2>4/3$. Retaining the terms indexed by $kn$ shows $G_d\subseteq G_c$, proving unboundedness for these $c$ as well.
+ 
+Finally, put $A_*=\inf G_c\ge 2^{1/c}>1$. For each fixed $n$ the map $t\mapsto\lfloor t^{c^n}\rfloor$ is constant on some interval $[A_*,A_*+\eta_n)$. This follows from monotonicity and continuity of the power function and its strict separation at $A_*$ from the next larger integer. That interval meets $G_c$, so the floor at $A_*$ is prime. Doing this for each $n$ proves $A_*\in G_c$.
+\end{proof}
+\section{The golden-ratio case}
+For $c=(1+\sqrt5)/2$ the theorem supplies a least prime-representing constant. This establishes existence for the definition underlying OEIS A382260 and A382261 \cite{oeis}. Determining the first prime on the least infinite branch, or identifying digits listed for the proposed constant, would require additional information. The selection of a root in a large band gives no such identification.
+ 
+\paragraph{Formal checks and contributions.}
+A Lean file accompanying this paper checks the real inequalities \eqref{margins}. A separate golden-ratio development derives the formal existence statement from a precise instance of Matom\"aki's estimate. That estimate is an explicit premise of the Lean development and a cited theorem in the paper. The project reduction credits the contributor \texttt{ryouiki} for the formal leastness argument. Both authors contributed equally to the ideas, planning, discussion and prompts. Codex assisted with the derivation, Lean code and writing.
+\begin{thebibliography}{9}
+\bibitem{islam} A. Islam, Multiplicative properties of integers in short intervals, Ph.D. thesis, Royal Holloway, University of London, 2015.
+\bibitem{jar} O. J\"arviniemi, On large differences between consecutive primes, \texttt{arXiv:2212.10965}, Theorem 1.3.
+\bibitem{mato} K. Matom\"aki, Prime-representing functions, Acta Math. Hungar. 128 (2010), 307--314. doi:10.1007/s10474-010-9191-x.
+\bibitem{mills} W. H. Mills, A prime-representing function, Bull. Amer. Math. Soc. 53 (1947), 604.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, entries A382260 and A382261.
+\end{thebibliography}
+\end{document}

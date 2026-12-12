@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\usepackage[hmargin=1.25in,vmargin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Sparse changes to Laver tables]{Sparse changes to Laver tables with fast row periods and high identity densities}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\subjclass[2020]{Primary 08A50; Secondary 03C13}
+\keywords{Laver table, left self-distributivity, finite algebra, row period}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+We construct compatible finite operations that satisfy left self-distributivity on an arbitrarily large proportion of their triples and fail it at every sufficiently high level. In the same family, the periods of any prescribed finite collection of rows grow at least geometrically. A large subalgebra agrees exactly with the classical Laver operation. This gives a common density bound for all consequences of left self-distributivity involving at most a prescribed number of variables, answering a further question of Van Name.
+\end{abstract}
+\maketitle
+Write $[N]=\{1,\ldots,N\}$ and $[a]_N=1+((a-1)\bmod N)$. Van Name \cite{mo} asks for binary operations $*_n$ on $[2^n]$ with five properties. The last row is the identity, column one sends $x$ to $x+1$ cyclically, the last column is constant $2^n$, reduction $x\mapsto[x]_{2^n}$ from level $n+1$ is a homomorphism, and each row repeats a strictly increasing word of power-of-two length dividing $2^n$. Such a word is a full period and its length is the least period. For an identity in $r$ variables its density at a level is the fraction of all ordered $r$-tuples on which the two terms agree. Left self-distributivity is the law $x*(y*z)=(x*y)*(x*z)$.
+
+\begin{theorem}
+Given a finite set $V$ of positive row labels, a real $\delta<1$ and a positive integer $R$, there are a level $k$ and a single family as above such that:
+\begin{enumerate}
+\item At every level $k+d$, the period of each row $v\in V$ is at least $2^d$.
+\item At every level, each identity in at most $R$ variables which holds in every classical Laver table has density strictly greater than $\delta$.
+\item Left self-distributivity fails at level $k+1$ and at every later level. Its density is strictly greater than $\delta$ at every level.
+\end{enumerate}
+\end{theorem}
+All equational consequences of left self-distributivity qualify in the second assertion. The same primitive recursive choice $d\mapsto k+d$ works for every prescribed row. The first period-growth assertion for a single label was previously treated by \texttt{bufoproover} \cite{bufo}. The Lean submission \cite{our} proves both parts of the registered statement. The simultaneous assertion and the bound for arbitrary terms below are paper extensions.
+
+\section*{Lifting individual rows}
+The classical Laver operation on $[N]$, for $N$ a power of two, is denoted by $T_N$. Its last row is the identity, it is left self-distributive, and its rows and projections have the properties above \cite{dl}. For $x<N$ all entries of row $x$ exceed $x$, since its first entry is $x+1$ and its period word is increasing.
+
+Put $S=V\cup\{1\}$, $b=\max S$ and $r_0=\max(R,3)$. Choose $H=2^k>\max(2,b)$ so large that $1-r_0b/H>\delta$. Through level $k$ use the classical tables. At a doubling from size $N\ge H$ to $2N$ change only rows whose labels reduce modulo $H$ to a member of $S$. For a selected row $x$ at size $N$, let its increasing period word be $w=(a_1,\ldots,a_p)$, with $a_p=N$. Since $[N]_H=H\notin S$, we have $x<N$, so $a_1=x+1$. Write $w+N$ for entrywise translation.
+\begin{itemize}
+\item At label $x+N$ use the word $w+N$.
+\item At label $x$ use the concatenation $(w,w+N)$.
+\item In a second version, change just the first doubling of label $1$: replace $(w,w+H)$ by $(a_1,\ldots,a_{p-1},2H)$. Here $p\ge2$ since $a_1=2<H$.
+\end{itemize}
+At all other labels use the classical word of size $2N$. The two versions continue by the same rule, applied to their own rows.
+
+Each new word is strictly increasing, begins at the required successor, ends at $2N$, and has a power-of-two length dividing $2N$. Reading the words periodically gives the boundary columns. Reduction modulo $N$ recovers the parent's word periodically in each of the three cases, including the exceptional final entry. Reading a column before or after projection agrees because its period downstairs divides $N$. For the unmodified rows, their parents are also unmodified (or at the classical base), so the classical projection law applies. This proves the family axioms. From size $H$ onward a fixed label $v\in V$ always takes the lower lift. Its initial period doubles at every step except possibly the first step for row 1. In that case its period before the first step was already at least two. In either version the period at $k+d$ is therefore at least $2^d$.
+
+\section*{Where all terms agree}
+At size $N\ge H$ put $G_N=\{a\in[N]:[a]_H>b\}$. This set has relative size $1-b/H$.
+\begin{lemma}
+$G_N$ is closed under the classical operation. On $G_N$ the new and classical products agree.
+\end{lemma}
+\begin{proof}
+For $x,y\in G_N$ put $a=[x]_H$ and $c=[y]_H$. The classical product projects to $T_H(a,c)$. For $a<H$ this exceeds $a>b$, and for $a=H$ it equals $c>b$. Thus the product is again in $G_N$. The row of $x$ was left classical since $a>b$.
+\end{proof}
+Induction on terms now shows equality of their evaluations in the two operations whenever all inputs lie in $G_N$. Every classical identity in $r\le r_0$ variables consequently has density at least $(1-b/H)^r\ge 1-r_0b/H>\delta$. Below the base level these densities are one. This argument depends on the number of variables, even for terms that use those variables many times.
+
+\section*{A defect visible at the first doubling}
+Let $u=a_{p-1}$ in the classical base word of row 1. At size $2H$ evaluate left self-distributivity on $(1,p-1,1)$. The left side is the entry of row 1 in column $p$, hence $H$ for the concatenated word and $2H$ for the alternative. The right side is the entry of row $u$ in column 2 in both versions. Indeed the penultimate entry $u$ is unchanged and the first entry of row 1 is 2. Since $2\le u<H$, its row at this first doubling is identical in both versions, even if $u\in S$. The two left sides are different, so choose a version for which the identity fails. Homomorphic projection sends every lift of this triple to the same failure. For all $n\ge k+1$ at least the fraction $(2H)^{-3}$ of triples fails. This completes the proof.
+
+For example, take $H=8$, $V=\{1,3\}$. The alternative first lift at size 16 gives values 16 and 8 on the two sides at $(1,3,1)$. Direct enumeration finds 96 failing triples out of 4096, so the success fraction is $125/128$. At sizes 16, 32 and 64 the periods of the two selected rows are respectively $(4,4)$, $(8,8)$ and $(16,16)$.
+
+\paragraph{Reproduction and contributions.}
+The accompanying Python program builds the classical rows from $x*(y+1)=(x*y)*(x+1)$ and checks the projected products, the subalgebra and the counts in this example. The Lean proof credits Michael Siebert (\texttt{xor2k}) for the classical table lemmas \cite{our}. Both authors contributed equally to research ideas, planning, discussion and prompts.
+
+\paragraph{AI Declaration.} OpenAI Codex developed the row modifications, the proofs, the Lean and Python code, and all sections of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{mo} J. Van Name, By replacing the Laver tables with nearly distributive fake Laver tables, can one produce algebras where the period of 1 grows fast?, MathOverflow (2015), \url{https://mathoverflow.net/q/221409}.
+\bibitem{dl} P. Dehornoy and V. Lebed, Two- and three-cocycles for Laver tables, \url{https://dehornoy.lmno.cnrs.fr/Papers/Dik.pdf}.
+\bibitem{bufo} \texttt{bufoproover}, Earlier proof of the period-growth assertion, \url{https://github.com/lefttosolve2/open-math-agents/pull/188600}.
+\bibitem{our} S. Ashtekar and S. Kapre, Formal proof of the registered Laver-family statement, \url{https://github.com/lefttosolve2/open-math-agents/pull/224086}.
+\end{thebibliography}
+\end{document}

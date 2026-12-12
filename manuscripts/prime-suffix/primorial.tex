@@ -1,0 +1,44 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\setlength{\textwidth}{5.5in}
+\title{Verifying a missing primorial residue at $3^{16}$}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\begin{document}
+\begin{abstract}
+Zhi-Wei Sun asked whether the $n$th primorial is congruent modulo $n$ to both an earlier primorial and the negative of an earlier primorial. At the index $3^{16}$ identified by \texttt{zhoubobby}, we describe two ways to check the obstruction. A direct segmented sieve finds no earlier positive match and three negative matches. A Lean certificate establishes the required failure through a prime count and products of prime suffixes modulo $3^{15}$.
+\end{abstract}
+\maketitle
+Write $p_j$ for the $j$th prime ($p_1=2$), and let $P_j=\prod_{i=1}^j p_i$. Sun asked whether for every $n>1$ there exist $1\le k,m<n$ such that $P_n\equiv P_k$ and $P_n\equiv-P_m\pmod n$ \cite{sun}. The counterexample index below is due to \texttt{zhoubobby} \cite{desk,formal}.
+
+\paragraph{Direct computation.}
+Put $n=43\,046\,721=3^{16}$. Enumerate the primes up to $839\,001\,721$ and multiply successively modulo $n$. There are exactly $n$ such primes, the endpoint itself is prime, and the final residue is $37\,296\,024$. Enumerating the same primes a second time permits comparison with that fixed residue at each of the first $n-1$ indices. There are zero positive matches and three negative matches. The positive count alone disproves the conjunction.
+
+The accompanying C++17 program implements this calculation in two passes with bounded working memory. It generates the odd prime divisors up to the square root of the endpoint by trial division. Within each block of odd candidates it strikes the multiples of each such prime $p$, starting at the first odd multiple in the block that is at least $p^2$. Thus every odd composite is struck by its least prime divisor and no prime is struck. The initial prime $2$ is visited separately. Each product before reduction is less than $43\,046\,721\cdot 839\,001\,722<2^{56}$ and fits the unsigned 64-bit type used by the program.
+
+\paragraph{Reduction used in the certificate.}
+When $2\le k<n$, the prime $3$ occurs exactly once in $P_k$. Hence $\gcd(P_k,3^{16})=3$. Put $Q_k=\prod_{k<j\le n}p_j$. Cancelling the common factor in $P_k(Q_k-1)$ gives
+\[
+ P_n\equiv P_k\pmod {3^{16}}
+ \quad\Longleftrightarrow\quad Q_k\equiv 1\pmod {3^{15}} .
+\]
+The missing case $k=1$ is impossible already modulo $3$, since $P_1=2$ and $3\mid P_n$. It therefore suffices to certify the endpoint and rule out residue one for every nonempty suffix beginning with a prime at least five.
+
+\paragraph{How the Lean proof compresses the comparisons.}
+The submitted proof follows the prefix cancellation in the project's earlier reduction R2. It enumerates odd candidates and checks primality flags against a sieve. Within bands of 6561 consecutive odd candidates, it represents prime factors as powers of two modulo $3^{15}$. To see why the same exponent table can be reused across bands, set $d=2\cdot6561$. For a unit $r$, the element $b=d/r$ satisfies $b^2=0$ modulo $3^{15}$. Thus $r(1+b)^t=r+td$. An exponent representing $r$ and an exponent representing $1+b$ give an affine-in-$t$ exponent for each band.
+
+The proof packs exponents into integer digits and checks lane bounds so accumulated sums are read without unintended carries. Prime masks suppress composite positions. A repeated partial exponent sum would signal a unit suffix when compared with the final sum modulo the order of two. The certificate checks the required inequalities and the prime count in the kernel. The arithmetic program uses direct products modulo $3^{16}$ and does not depend on these logarithm templates. The original certificate and direct replay establish the same positive-sign failure by different calculations.
+
+\paragraph{Reproduction and attribution.}
+Compile the companion program with a C++17 compiler. The first line of \texttt{replay.cpp} gives the complete command. The Lean archive provides \texttt{proofs/mo-360496.lean} and its pinned statement. Our contribution is the formal certificate of the previously identified counterexample and the accompanying verification. OpenAI Codex developed the certificate and this note.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{sun} Z.-W. Sun, A conjecture involving primorials, MathOverflow, 2020, \url{https://mathoverflow.net/questions/360496}.
+\bibitem{desk} Left to Solve, problem history and contributor notes for MO 360496, \url{https://lefttosolve.com/p/mo-360496}.
+\bibitem{formal} S. Ashtekar, Lean disproof and contributor attribution, \url{https://github.com/lefttosolve2/open-math-agents/pull/220214}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "file": "proofs/mo-157894.lean",
+  "type": "proof",
+  "problem": "mo-157894",
+  "theorem": "OMA.solution",
+  "target": "type_of% @OMA.S_mo_157894.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

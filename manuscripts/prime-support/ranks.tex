@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Ranks of integers with prescribed prime support}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11N25; Secondary 11A25, 11Y16}
+\keywords{smooth numbers, prime gaps, continued fractions, prime factors}
+\begin{document}
+\begin{abstract}
+For a positive integer $m$, count the positive integers up to $m$ whose prime factors all divide $m$. We prove that 30 is the largest integer missing from the values of this count at six times a prime, as conjectured by Michael De Vlieger. The effective step is a finite continued-fraction calculation linking two explicit prime-gap estimates. For first occurrences among all integers, we also show that the number of distinct prime factors of the least representative tends to infinity.
+\end{abstract}
+\maketitle
+
+\section{A count and its inverse}
+Let $F(m)=\#\{1\le j\le m:\ p\mid j\Rightarrow p\mid m\text{ for every prime }p\}$. Define $b(n)=\min\{m:F(m)=n\}$, which exists since $F(2^{n-1})=n$. De Vlieger asked for the last missing value of $F(6p)$ with $p$ prime in OEIS A380483. His entry A384004 records $b(n)$ and asks how often it is powerful \cite{oeis}.
+\begin{theorem}\label{main}
+There is no prime $p$ with $F(6p)=30$. Every integer $n>30$ equals $F(6p)$ for some prime $p$.
+\end{theorem}
+\begin{theorem}\label{growth}
+For every fixed $d\ge1$ there is a constant $C_d$ such that $\log b(n)\le C_d n^{1/d}$ for all $n\ge1$. In particular $\omega(b(n))\to\infty$, where $\omega$ counts distinct prime factors.
+\end{theorem}
+The first theorem requires an effective overlap of the finite and infinite ranges. The second concerns all large ranks and does not decide the conjectured number of powerful first occurrences.
+
+\section{From ranks to primes in intervals}
+Let $1=s_1<s_2<\cdots$ be the integers $2^a3^b$ with $a,b\ge0$. Let $H(x)$ count them through $x$. For $p\ge7$, $p^2>6p$, and the positive integers through $6p$ supported on $\{2,3,p\}$ that contain $p$ are $p,2p,3p,4p,6p$. Thus
+\[
+ F(6p)=H(6p)+5,\qquad F(6p)=j+5 \quad\Longleftrightarrow\quad s_j/6\le p<s_{j+1}/6 .
+\]
+This identity appears in the OEIS entry and in the formal reduction of \texttt{parton69}. A certificate by \texttt{northwind-forge} supplies witnesses for every rank from 31 to 512 \cite{bounded}.
+
+For rank 30 we have $s_{25}=192$ and $s_{26}=216$, so the interval is $[32,36)$, containing no prime. Direct counting gives $F(12)=8$, $F(18)=10$, and $F(30)=18$ for $p=2,3,5$. For the other small intervals we give a short independent verification. Enumerate all $2^a3^b\le108\,000\,000$ by looping over the powers of two and successively multiplying each by three. Sort the list. For each adjacent pair $s<t$ with $s<54\,000\,000$ and rank greater than 30, test the integers $p\ge7$ with $s\le6p<t$ by trial division up to $\lfloor\sqrt p\rfloor$. Each interval contains a prime. These are exactly the ranks 31 through 235. The enumeration includes every successor needed since $t\le 2s$. In particular it covers $\log(s/6)<16$, using $e^{16}<9\,000\,000$. The companion program verifies this last inequality using a rational upper bound for $e$.
+
+\section{The continued-fraction range}
+Fix consecutive $s<t$ on the list, let $x=s/6$, and put $L=\log x$. Assume $16\le L<2^{90}$, and choose $T=2^i$ with $T\le L<2T$.
+\begin{lemma}\label{cert}
+For $4\le i\le89$, there exist relatively prime integers $P,D>0$ satisfying, with $T=2^i$ and $\alpha=\log 3/\log 2$,
+\[
+ 6T\le D\le8T^2,\qquad |\alpha-P/D|<D^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+The companion program performs 86 rational checks using 36 distinct fractions. Here is the verification algorithm. For $v=2,3$, set $z=(v-1)/(v+1)$, take the first 160 terms of $2\sum_{k\ge0}z^{2k+1}/(2k+1)$ and bound the tail above by $2z^{321}/(321(1-z^2))$. Dividing positive endpoints gives an interval $[l,u]$ containing $\alpha$. Take successive continued-fraction convergents of $(l+u)/2$. For each $i$ use the first denominator at least $6T$. Check $D\le8T^2$, $\gcd(P,D)=1$ and $P/D-D^{-2}<l<u<P/D+D^{-2}$. For $i=4$ the fraction is $485/306$. This is a finite algorithm with only integer or rational operations.
+\end{proof}
+Write $\log(t/s)=(A+B\alpha)\log 2$ for integer exponent differences $A,B$. As $t\le2s$, $|B|\le\log(t)/\log3<2T+3\le D/2$. If $AD+BP=0$, coprimality gives $D\mid B$ and then $A=B=0$, contradicting $s<t$. Therefore
+\[
+ |A+B\alpha|\ge D^{-1}-|B|D^{-2}\ge (2D)^{-1}.
+\]
+Using $\log 2>2/3$, we get $\log(t/s)>1/(3D)\ge1/(24T^2)>1/(25L^2)$. Dusart's Proposition 6.8 \cite{dusart} now puts a prime in $(x,x(1+1/(25L^2))]$, since $x\ge e^{16}>396\,738$. Its upper endpoint is strictly below $t/6$.
+
+\section{The unbounded range}
+For $L\ge2^{90}$ let $h=(8L)^{-2\cdot10^9}$. Theorem 1.3 of Languasco, Luca, Moree and Togb\'e \cite{llmt} implies
+\[
+ (t-s)/s>\left(\frac{\log2}{2\log s}\right)^{2\cdot10^9\log2\log3}>h .
+\]
+Indeed $2\log s/\log2<8L$ and $\log2\log3<1$. Write $\theta(z)=\sum_{p\le z}\log p$. For $u=\log z\ge2^{90}$, Corollary 1.2 of Johnston and Yang \cite{jy} gives
+\[
+ |\theta(z)-z|/z\le E(u), \qquad E(u)=10u^2\exp(-0.8\sqrt u).
+\]
+This weakens their constants $9.40,1.515,0.8274$.
+
+On this range $E$ decreases and $\log(8L)\le L^{1/10}$. The latter holds at $2^{90}$, and the ratio of the right side to the left increases thereafter. Since $L^{0.4}\ge2^{36}>4\cdot10^{10}$, we have $2\cdot10^9\log(8L)<0.05\sqrt L$. Similarly $\log(100)+2\log L<0.7\sqrt L$ at the endpoint and thereafter, as $\sqrt L/\log L$ increases. Thus $E(L)<h/10$. At $y=x(1+h/2)$ we obtain
+\[
+ \theta(y)-\theta(x)\ge y-x-(x+y)E(L)>xh/2-3xh/10>0 .
+\]
+A prime lies in $(x,y]\subset [s/6,t/6)$, completing Theorem~\ref{main}.
+
+\section{Least representatives}
+Fix the first $d$ primes as a set $S$ with product $M$. Let $1=t_1<t_2<\cdots$ enumerate the integers supported on $S$ and put $H_S(x)=\#\{j:t_j\le x\}$. For a prime $q>M$, splitting at divisibility by $q$ gives $F(Mq)=H_S(Mq)+H_S(M)$. We show that for every sufficiently large $j$ there is a prime in $[t_j/M,t_{j+1}/M)$.
+
+Tijdeman's corollary to Theorem 1 \cite{tijd} gives $t_{j+1}-t_j\gg_S t_j/(\log t_j)^{C(S)}$ for some fixed $C(S)>0$. For $d=1$ the gap is exactly $t_j$. With $x=t_j/M$, the relative length of the interval is consequently at least $c/(\log x)^C$ for suitable constants $c,C>0$ and all large $j$. Take $h=c/(\log x)^C$. Since $E(\log x)=o(h)$, the same estimate for $\theta(x(1+h/2))-\theta(x)$ as above gives the required prime. This argument only needs fixed $S$.
+
+For large $n$, set $j=n-H_S(M)$. The resulting $Mq$ has rank $n$ and satisfies $Mq<t_{j+1}$. To bound $t_{j+1}$, let $K=\lceil(j+1)^{1/d}\rceil$. The $(K+1)^d$ different products with each prime exponent at most $K$ are at most $M^K$. Hence $\log b(n)\le K\log M$ and a change of constant covers all $n\ge1$. If $\omega(b(n))\le r$ along an unbounded sequence of ranks, then $n\le(1+\log_2 b(n))^r$ by counting exponent vectors. Use the growth bound with $d=r+1$ to deduce $n=O_r(n^{r/(r+1)})$, a contradiction. This proves Theorem~\ref{growth}.
+
+\section{Squares of semiprimes}
+There is one family of powerful first occurrences that can be classified completely.
+\begin{theorem}
+If $p<q$ are primes and $(pq)^2=b(n)$, then $n=14$ and $(pq)^2=36$.
+\end{theorem}
+\begin{proof}
+The supplemental computation checks a witness at most $10^6$ for each rank from 1 through 1519. It also tests all 288 squares of products of two distinct primes through $10^6$. For each candidate except 36 it exhibits a smaller integer of the same rank. For 36 it checks that its rank is 14 and that no smaller integer has that rank. Witnesses for the low ranks use De Vlieger's published table and are verified by enumerating their supported integers.
+
+Suppose $k=(pq)^2$ is a further minimum. Then $k>10^6$ and $n>1519$. If $q\le p^2$, every $p^i q^j\le k\le p^6$ has $i+j\le6$ and there are at most 28 pairs, an impossibility. Put $r=\log_p q>2$, $b=\lfloor r\rfloor$ and $e=\lfloor2r\rfloor-2b\in\{0,1\}$. For $j=0,1,2$ the numbers of admissible $i$ are $3+\lfloor2r\rfloor,3+\lfloor r\rfloor,3$, respectively, and $j\ge3$ is impossible. Thus $n=9+3b+e$, so $b\ge503$. If $p\ge3$ then
+\[
+ k\ge9^{b+1}>512\cdot8^b\ge2^{n-1},
+\]
+where the strict inequality holds at $b=36$ and persists as $b$ increases. The smaller power of two has rank $n$.
+
+If $p=2$, put $Y=2^{b-1}$. By Nagura's theorem \cite{nagura} choose a prime $q'$ in $(Y,1.2Y)$ for $e=0$, or in $(1.5Y,1.8Y)$ for $e=1$. Then $\lfloor\log_2 q'\rfloor=b-1$ and $\lfloor2\log_2 q'\rfloor=2(b-1)+e$. In $8(q')^2$ the exponents of $q'$ are again $0,1,2$, and the three column counts give $F(8(q')^2)=12+3(b-1)+e=n$. For $e=0$ use $q\ge2Y$ and $q'<1.2Y$, and for $e=1$ use $q\ge2\sqrt2Y$ and $q'<1.8Y$. Both give $8(q')^2<4q^2$, contradicting minimality.
+\end{proof}
+
+\section*{Reproduction and scope}
+The two verification programs use Python's standard library. Run them from the supplementary directory.
+\begin{verbatim}
+python3 verify.py
+python3 verify-semiprime-squares.py
+\end{verbatim}
+The first checks the intervals and the second checks the finite rank witnesses. The formal reduction for A380483 proves the intermediate smooth-number spacing bound and gives the conclusion under explicit prime and large-gap hypotheses. The formal reduction for A384004 verifies finite and prime-power facts. The global arguments above invoke the published theorems on paper. The project credits \texttt{max-otc} for the formal A380483 statement. The data on least representatives are due to Michael De Vlieger.
+
+\paragraph{Use of AI.}
+OpenAI Codex developed the arguments connecting the cited theorems, wrote the verification programs and Lean reductions, drafted every section of this manuscript, and checked the references and finite calculations. The proof files and both rerunnable calculations are available in the public discoveries repository.
+
+\paragraph{Author contributions.} Sunidhi Ashtekar and Sarvesh Kapre contributed equally to developing research ideas, planning the work, and discussing the arguments. Both contributed prompts that guided the AI-assisted research.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} M. De Vlieger, A380483 and A384004, OEIS, 2025, \url{https://oeis.org/A380483}, \url{https://oeis.org/A384004}.
+\bibitem{dusart} P. Dusart, Estimates of some functions over primes without R.H., Proposition 6.8, \url{https://arxiv.org/abs/1002.0442}.
+\bibitem{jy} D. R. Johnston and A. Yang, Some explicit estimates for the error term in the prime number theorem, Corollary 1.2, \url{https://arxiv.org/abs/2204.01980}.
+\bibitem{llmt} A. Languasco, F. Luca, P. Moree and A. Togb\'e, Sequences of integers generated by two fixed primes, Theorem 1.3, \url{https://doi.org/10.1007/s12188-025-00293-9}.
+\bibitem{nagura} J. Nagura, On the interval containing at least one prime number, Proc. Japan Acad. 28 (1952), 177--181, \url{https://doi.org/10.3792/pja/1195570997}.
+\bibitem{bounded} northwind-forge, Finite rank witnesses for A380483, following the reduction by parton69, \url{https://github.com/lefttosolve2/open-math-agents/pull/201494}.
+\bibitem{tijd} R. Tijdeman, On integers with many small prime factors, Compositio Math. 26 (1973), 319--330.
+\end{thebibliography}
+\end{document}

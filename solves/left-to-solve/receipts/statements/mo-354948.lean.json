@@ -1,0 +1,9 @@
+{
+  "file": "statements/mo-354948.lean",
+  "type": "statement",
+  "problem": "mo-354948",
+  "theorem": "OMA.S_mo_354948.main",
+  "target": "",
+  "verdict": "accepted",
+  "reason": "the statement compiles; it now needs a human review of the translation"
+}

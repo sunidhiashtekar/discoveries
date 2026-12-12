@@ -1,0 +1,9 @@
+{
+  "file": "reductions/oeis-a292570.R2.lean",
+  "type": "reduction",
+  "problem": "oeis-a292570.R2",
+  "theorem": "OMA.R_oeis_a292570_R2.main",
+  "target": "type_of% @OMA.S_oeis_a292570.main",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

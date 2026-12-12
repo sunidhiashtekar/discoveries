@@ -1,0 +1,10 @@
+{
+  "file": "proofs/arxiv-2303.14266.lean",
+  "type": "proof",
+  "problem": "arxiv-2303.14266",
+  "polarity": "proof",
+  "target": "type_of% @OMA.S_arxiv_2303_14266.main",
+  "theorem": "OMA.solution",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

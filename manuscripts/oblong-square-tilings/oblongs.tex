@@ -1,0 +1,131 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs,url}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Squares tiled by distinct oblongs]{How many distinct oblongs make a square?}
+\author{Sunidhi Ashtekar}
+\address[Sunidhi Ashtekar]{Independent researcher}
+\author{Sarvesh Kapre}
+\address[Sarvesh Kapre]{Independent researcher}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 05B45, Secondary 52C20, 05C50}
+\keywords{Rectangle tiling, dissection, oblong, guillotine cut}
+\begin{document}
+\begin{abstract}
+An oblong has dimensions $k\times(k+1)$ for a positive integer $k$. Seven different oblongs suffice to tile a square, and six never suffice. With seven pieces the only possible square sides are 16 and 22. With eight pieces there are 22 possible sets of sizes. If the square must be dissected by successive full cuts, the minimum rises to nine and the only sides at the minimum are 30 and 50. For two squares sharing no label the minima are fifteen pieces with unrestricted cuts and twenty-one with successive full cuts. Our computer-assisted proofs enumerate horizontal levels or slicing trees using exact rational arithmetic, without bounding the side of the square.
+\end{abstract}
+\maketitle
+
+Bernardo Recam\'an Santos asked whether the first $N$ oblongs can be partitioned into the tiles of two or more squares \cite{recaman}. His example of a single square uses labels $2,3,4,5,6,7,9$. Its side is 16. Friedman's earlier collection \cite{friedman} already displays perfect packings at sides 16 and 22, among many others. We ask what can be said about all boards with a given \emph{number of pieces}, even when their labels can be arbitrarily large.
+
+We consider axis-parallel tilings, allow quarter-turns and use each label at most once across all boards. A \emph{slicing} tiling is obtained by recursively dividing a rectangle in two by a horizontal or vertical line that runs from one side to the other. The examples in Figure~\ref{fig} illustrate the distinction. The first two squares admit no full cut. The last two can each be produced by eight successive cuts.
+
+\begin{figure}[ht]
+\centering
+\input{boards.tex}
+\caption{A representative tiling for each minimum-size inventory. Labels give the shorter tile sides. Boards are drawn at different scales.}\label{fig}
+\end{figure}
+
+\begin{theorem}\label{main}
+A square tiled by distinct oblongs needs at least seven pieces. The only inventories at this minimum are
+\[
+ \begin{array}{ll}
+ 16\text{-square}:&2,3,4,5,6,7,9,\\
+ 22\text{-square}:&3,5,6,7,8,9,13.
+ \end{array}
+\]
+Each admits four layouts up to rotation and reflection. With eight pieces there are exactly 22 inventories and 62 layouts up to the same symmetries. For slicing tilings the minimum is nine. At that order exactly two inventories occur:
+\[
+ \begin{array}{ll}
+ 30\text{-square}:&3,4,5,6,7,10,11,12,18,\\
+ 50\text{-square}:&5,6,9,10,12,18,19,20,30.
+ \end{array}
+\]
+\end{theorem}
+
+\section{Enumerating all horizontal levels}
+Horizontal lines through the tile edges have heights $0=Y_0<\cdots<Y_m=H$. These are integers: a generic vertical line through the interior of any horizontal edge reaches it from the bottom through a stack of whole tile heights. The square side $H$ is likewise integral. Record each tile by an edge $i\to j$ from its lower to its upper level, with $i<j$. Its height is $Y_j-Y_i$ and its width is
+\[
+                     Y_j-Y_i+s_e,\qquad s_e\in\{-1,1\}.
+\]
+At most two tiles can have the same endpoints, and parallel tiles must have opposite signs. Every interior level has an incoming and an outgoing edge: on either side of that level total width is $H$, the tiles that pass through cancel, and at least one starts or ends. The bottom has an outgoing edge, and the top an incoming one. In particular $m\le n$ for $n$ tiles.
+
+For an interior level $i$, equality of the incoming and outgoing widths gives
+\[
+  \deg(i)Y_i-\sum_{j\sim i}Y_j
+       = \sum_{e\text{ out of }i}s_e-\sum_{e\text{ into }i}s_e ,
+\]
+with multiplicities. With $Y_0=0$ and $Y_m=H$, this system has a unique solution affine in $H$. Indeed the interior matrix is a grounded graph Laplacian. Its quadratic form on functions vanishing at the two end levels is the sum of squared differences along the edges. Every vertex is connected to the bottom by repeatedly taking an incoming edge, so the form is positive definite. This is the electrical-network calculation for rectangle dissections, here with an additive unit correction on each edge; compare Brooks, Smith, Stone and Tutte \cite{bsst} and Jandhyala's oblong deformations \cite{vj}.
+
+At the bottom the sum of the widths must equal $H$. This gives one affine equation in $H$. A nonconstant equation gives a single candidate. An inconsistent equation gives none. For an identity, clear the common denominator $D$ of the affine levels. Integrality is periodic modulo $D$. Increasing levels and positive labels give linear inequalities on $H$, and equalities between two labels exclude individual values or the whole family. This treats all possible side lengths.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Pieces &1&2&3&4&5&6&7&8\\
+\midrule
+Ordered level graphs &1&2&4&12&42&173&817&4349\\
+Surviving inventories &0&0&0&0&0&0&2&22\\
+Geometric layouts up to symmetry &0&0&0&0&0&0&8&62\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each $m\le n$ the program enumerates the sorted list of destinations at vertex $i$ in increasing order of $i$. It permits one or two edges to each later level and enforces the preceding incoming and outgoing requirements. Signs on parallel edges are taken in increasing order. The resulting exact rational systems give the first two rows of the enumeration. To check geometric realizability, another program chooses the lowest row of minimum horizontal extent already filled and enumerates the unused tiles that can fill its first empty cell. Each such tile must start at that cell: the row is occupied immediately to its left, and the row below either is outside the board or is filled farther to the right. A placement leaves every row filled from the left up to its new extent. Recursion reaches every layout. Sorting its coordinates under the eight symmetries gives the last row. Every surviving inventory at orders seven and eight has a layout. At order eight the distinct sides are
+\[
+18,20,24,26,28,30,32,34,36,40,42,48,50,58,64,72 .
+\]
+
+\section{What changes when every cut is full?}
+For each slicing tree and choice of tile orientations record
+\[
+            W=cH+d,\qquad k_i=a_iH+b_i\quad(1\le i\le n).
+\]
+A single tile has $W=H+1$ and $k=H$, or is its transpose. Placing two rectangles side by side adds their width functions and takes the union of their label functions. Transposition replaces $H$ in every label function by $(H-d)/c$ and replaces the width function by $(H-d)/c$. All width slopes are positive. These operations also generate horizontal cuts by transposing a vertical cut.
+
+Drop a profile if two label functions coincide identically. Sort the remaining label functions and retain one copy of each identical profile. These simplifications preserve every realizable inventory: future joins only substitute affine functions, add widths or concatenate the labels. Conversely an integer $H>0$ giving $W=H$ and distinct positive integer labels produces a square tiling by the actual tree that generated the profile. Solving the affine equation uses the same integrality and collision checks as above.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+n&1&2&3&4&5&6&7&8&9&10&11\\
+\hline
+\text{profiles}&2&2&4&10&28&86&276&904&3056&10492&36644
+\end{array}
+\]
+Through order eight no profile gives a square. The two inventories of order nine give the last two boards in Figure~\ref{fig}. This completes the computational proof of Theorem~\ref{main}.
+
+\section{Two boards and a prescribed prefix}
+\begin{theorem}
+Two squares together need at least fifteen pairwise distinct oblongs. If both tilings are slicing the least total is twenty-one. More generally, $r\ge2$ square boards using distinct labels require at least $9r-3$ pieces.
+\end{theorem}
+\begin{proof}
+The two possible seven-piece inventories intersect. The 16-square inventory is disjoint from the eight labels
+\[
+                 8,14,18,19,22,31,33,39
+\]
+of the 72-square. This gives fifteen pieces. Among the 24 inventories with seven or eight tiles there are eight disjoint pairs and no three pairwise disjoint inventories, by direct intersection of the listed sets in the supplement. Thus at most two boards save any pieces relative to nine per board, and at most one can save two.
+
+For slicing boards a total of at most twenty would require orders $(9,9)$, $(9,10)$, $(9,11)$ or $(10,10)$. Comparing the inventories from the preceding enumeration eliminates all four cases. The following disjoint inventories give slicing squares of sides 40 and 170:
+\[
+\begin{array}{l}
+2,3,6,7,8,9,14,15,16,24,\\
+12,13,20,21,26,39,42,63,64,65,105 .
+\end{array}
+\]
+The supplemental verifier reconstructs the two cut trees by partitioning the labels at each cut and checks all coordinates.
+\end{proof}
+
+These witnesses use selected labels. Recam\'an's question requires every label from $1$ to $N$. For that question, 7MianK's public evidence includes a 96-square and six complete bands of width 194 at $N=51$ \cite{data}. We checked the original coordinates and reconstructed the six complementary rectangular inventories. Exhaustive column searches excluded each of those inventories. Their heights, in archive order, are $114,114,114,113,112,108$. At height 112 even the one-dimensional projection is impossible. The five other searches also use necessary row subset-sum conditions. Full enumeration logs and rerun commands accompany the paper. The method builds on cumulative and subset-sum packing techniques \cite{hk}. Other band inventories, cuts, and values of $N$ are still possible.
+
+\paragraph{Verification and contributions.}
+The supplement includes the exact rational enumeration, independent geometric reconstruction, and earlier Lean-checked reductions from coordinate packing to bounded paths in precedence graphs. The order classifications above are computer-assisted proofs in Python. The \href{https://github.com/sunidhiashtekar/discoveries/tree/main/manuscripts/oblong-square-tilings}{public supplement in the authors\textquoteright{} discoveries archive} supplies the programs and coordinate lists. Both authors contributed equally to research ideas, planning, discussion and prompting. OpenAI Codex assisted with the mathematical arguments, literature search, enumeration, figures and writing.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bsst} R. L. Brooks, C. A. B. Smith, A. H. Stone and W. T. Tutte, The dissection of rectangles into squares, Duke Math. J. 7 (1940), 312--340.
+\bibitem{friedman} E. Friedman, Math Magic, Problem of the Month (May 2012), section ``Almost Squares in Squares'', \url{https://erich-friedman.github.io/mathmagic/0512.html}.
+\bibitem{hk} E. Huang and R. E. Korf, Optimal rectangle packing: an absolute placement approach, J. Artif. Intell. Res. 46 (2013), 47--87.
+\bibitem{vj} V. Jandhyala, Tiling almost-squares with smaller distinct almost-squares, preprint (2026), \url{https://vamshij.com/research/almost-square-tilings/}.
+\bibitem{data} 7MianK, MathOverflow 314229 computational evidence (December 2026), GitHub Gist f5ac5effb588aab5651e6bc2a795cbfb, revision 2114b190.
+\bibitem{recaman} B. Recam\'an Santos, Tiling squares with oblongs, MathOverflow 314229 (2018), \url{https://mathoverflow.net/questions/314229}.
+\end{thebibliography}
+\end{document}

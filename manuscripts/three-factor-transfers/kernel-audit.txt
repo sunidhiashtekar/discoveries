@@ -1,0 +1,3 @@
+'ConsecutiveProduct.composite_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveProduct.middle_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveProduct.shared_forces_composite' depends on axioms: [propext, Classical.choice, Quot.sound]

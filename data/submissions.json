@@ -1,5 +1,75 @@
 [
   {
+    "slug": "multipartite-graph-genus",
+    "title": "Exact genus of the multipartite graph K(m,2,2,2)",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/218972",
+    "number": 218972
+  },
+  {
+    "slug": "hausdorff-basis-counterexample",
+    "title": "A Hausdorff space with no σ-discrete basis",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/219683",
+    "number": 219683
+  },
+  {
+    "slug": "triangle-free-matrix-rank",
+    "title": "Rank bounds for triangle-free matrices",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/219692",
+    "number": 219692
+  },
+  {
+    "slug": "prime-power-modulus-squares",
+    "title": "A prime-power modulus bound for squares",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/218548",
+    "number": 218548
+  },
+  {
+    "slug": "johnson-graph-clique-gluing",
+    "title": "A genus bound for Johnson graphs",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/219675",
+    "number": 219675
+  },
+  {
+    "slug": "prime-label-exchange",
+    "title": "Prime-label exchange in OEIS A395970",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/219673",
+    "number": 219673
+  },
+  {
+    "slug": "coprime-centers",
+    "title": "Coprimality restrictions in OEIS A088983",
+    "status": "Open PR",
+    "date": "2026-12-06",
+    "projectName": "Left to Solve",
+    "project": "left-to-solve",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/219671",
+    "number": 219671
+  },
+  {
     "slug": "integer-line-neighbors",
     "title": "Second neighbors on the integer line",
     "status": "Merged reduction",
