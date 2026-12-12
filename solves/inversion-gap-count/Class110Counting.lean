@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.BigOperators.Ring.List
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.BigOperators.Ring.List
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 namespace Class110
 

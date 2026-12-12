@@ -1,6 +1,10 @@
-import Class110Counting
-import Class110FormalRecurrence
-import Class110Kernel
+module
+
+public import Class110Counting
+public import Class110FormalRecurrence
+public import Class110Kernel
+
+@[expose] public section
 
 namespace Class110
 

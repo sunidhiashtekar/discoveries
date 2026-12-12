@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Class110Solution",
+  "theorem_names": [
+    "Class110.class110",
+    "Class110.left_count",
+    "Class110.right_count"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

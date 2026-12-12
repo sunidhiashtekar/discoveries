@@ -93,7 +93,7 @@ As of December 6, 2026, the catalog contains 141 records. The entries count pape
 | [Local proof and certificate collections](solves/circuits/README.md) | 46 collections with source, checksums, and a declaration index. Bounds, exact minima, and unresolved cases are described individually. |
 | [Circuit construction benchmark](solves/monotone-construction-benchmark/README.md) | On 75 reference functions, factoring increased the number of matching constructions from 13 to 20. All gate programs and the search are available for replay. |
 | [Left to Solve](community/left-to-solve/README.md) | The earlier register records the first contributions. The [December 7 archive](solves/left-to-solve/README.md) links the current proof files and the [manuscript index](manuscripts/README.md) records journal submissions. |
-| [Gap-tree path counts](solves/inversion-gap-count/REPLAY.md) | A Lean theorem counts paths of every length in an abstract tree. A separate computation enumerates the original pattern-avoiding sequences through length 14. |
+| [Class 110 of the inversion-sequence conjecture](solves/inversion-gap-count/REPLAY.md) | Lean proves the central binomial formula for both original avoidance classes at every positive length and verifies their equality at length zero. |
 | [Delacorte certificate](catalog/records/delacorte-grid-certificate.md) | A separate, locally checked certificate for a particular grid. |
 | [Biodivine](community/biodivine/README.md) | An independently replayed consistency audit of Boolean model 097. The pull request remains open. |
 | [Published papers](data/papers.json) | Four coauthored IEEE conference papers, with author lists, evaluation details, and DOI links. |
