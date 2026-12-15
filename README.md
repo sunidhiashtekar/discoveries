@@ -10,10 +10,10 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 ## Mathematical proofs and counterexamples
 
-- **The first two exceptions to the squared-totient bound are 33 and 482,254.** At 482,254 the least witness is 249,278,581,071. Whether every positive input has a witness remains open. [OEIS A248035](https://oeis.org/A248035) · [Three-page paper](manuscripts/squared-totients/minimum/minimum.pdf) · [Data and verifier](manuscripts/squared-totients/minimum/README.md) · [Earlier version](manuscripts/squared-totients/bound.pdf)
+- **The first two exceptions to the squared-totient bound are 33 and 482,254.** At 482,254 the least witness is 249,278,581,071. Whether every positive input has a witness remains open. The revised paper is awaiting Hexagon moderation. [OEIS A248035](https://oeis.org/A248035) · [Three-page paper](manuscripts/squared-totients/minimum/minimum.pdf) · [Data and verifier](manuscripts/squared-totients/minimum/README.md) · [Earlier version](manuscripts/squared-totients/bound.pdf)
 - **A Sylow subgroup question changes at derived length four.** Under Simon’s hypotheses, a normal abelian Sylow 2-subgroup is guaranteed through derived length three. At length four we give counterexamples of every Sylow class from two upward. [Hexagon preprint, v1](https://hexagonmath.org/2612.01835v1) · [Three-page proof](manuscripts/solvable-sylow/threshold.pdf) · [Five example checks](manuscripts/solvable-sylow/README.md) · [Additional checks for the minimum nonabelian Sylow orders](evidence/sylow-orders/)
 
-- **Two families of inversion sequences have the same size.** For every positive length n, both pattern-avoidance classes in Conjecture 2(1) of Callan, Jelínek and Mansour have exactly $\binom{2n-2}{n-1}$ members. Lean checks the original definitions and both counts. [Proof and replay](solves/inversion-gap-count/REPLAY.md) · [Hexagon preprint, v1](https://hexagonmath.org/2612.01523v1) · [Archived manuscript](solves/inversion-gap-count/class-110.pdf) · [Palomar proof verification passed](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49045345280)
+- **Two families of inversion sequences have the same size.** For every positive length n, both pattern-avoidance classes in Conjecture 2(1) of Callan, Jelínek and Mansour have exactly $\binom{2n-2}{n-1}$ members. Lean checks the original definitions and both counts. [Proof and replay](solves/inversion-gap-count/REPLAY.md) · [Hexagon preprint, v1](https://hexagonmath.org/2612.01523v1) · [Archived manuscript](solves/inversion-gap-count/class-110.pdf) · [Palomar proof verification passed](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49045345280) · Registration pending
 - **A missing entry in a proposed finite list.** The number 321,253,732,800 satisfies all four divisor conditions in the formal version of OEIS A328549. The number appears in related tables but is absent from the proposed list. [Question](https://oeis.org/A328549) · [Lean disproof](solves/left-to-solve/proofs/oeis-a328549.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/228690)
 
 - **Three divisor identities hold on the same infinite family.** Taking the divisor sum and counting divisors in either order gives 480. Counting distinct prime factors gives 6 in either order, and counting with multiplicity gives 12. [Two-page proof and arithmetic checks](manuscripts/divisor-commutation/README.md)
@@ -23,7 +23,7 @@ Proofs, published papers, and reproducible research records in circuit complexit
 
 - **A Brownian path spends a definite time outside an inner region before exit.** The mean is at least the squared boundary separation divided by four times the dimension. This makes two hypotheses of a proposed elliptic existence test incompatible. [Paper and Lean checks](manuscripts/annulus-exit/README.md)
 
-- **A large character degree still allows highly nonabelian Sylow subgroups.** Affine groups answer Simon’s question negatively in every nilpotency class from two upward. The order-2,880 example has a complete Lean disproof. [Paper and checked example](manuscripts/affine-sylow/README.md)
+- **A large character degree still allows highly nonabelian Sylow subgroups.** Affine groups answer Simon’s question negatively in every nilpotency class from two upward. The order-2,880 example has a complete Lean disproof. [Paper and checked example](manuscripts/affine-sylow/README.md) · [Palomar proof verification passed](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49045696787) · Registration pending
 
 - **Reordering outer distance bands strictly increases the permanent.** At order 300 the natural order beats all other arrangements of the last eleven bands. The theorem holds for every order from 48 onward. [Paper and exact checks](manuscripts/toeplitz-bands/README.md)
 
@@ -75,6 +75,8 @@ Proofs, published papers, and reproducible research records in circuit complexit
 The December 11 [replay archive](solves/left-to-solve/README.md) includes 134 proofs of statements or subproblems, 172 reductions, and one statement correction. Each entry links to its source file. The pinned checker and archived dependencies support local replay. Public submission decisions are recorded separately from the formal arguments.
 
 ## Cite this archive
+
+The DOI below identifies the December 6 archive only. Cite the individual preprints for later work.
 
 Ashtekar, S. (2026). *Sunidhi Ashtekar’s research archive* (Version 1.0.0) [Data set]. Zenodo. [10.5281/zenodo.24908767](https://doi.org/10.5281/zenodo.24908767)
 
