@@ -1,0 +1,29 @@
+✔ [18250/18252] Built Minimum (4.2s)
+Build completed successfully (18252 jobs).
+Kernel replay passed for Minimum
+def SquaredTotient.Hit : ℕ → ℕ → Prop :=
+fun n m => m + n ∣ m.totient ^ 2 + n.totient ^ 2
+SquaredTotient.witness : SquaredTotient.N ^ 2 < SquaredTotient.M ∧ SquaredTotient.Hit SquaredTotient.N SquaredTotient.M
+SquaredTotient.cofactor {n t q g a b : ℕ} (hn : n = g * a) (ht : t = g * b) (hq : Nat.Prime q) (hqt : ¬q ∣ t)
+  (w : SquaredTotient.Hit n (t * q)) : b * q + a ∣ (b * n.totient) ^ 2 + (t.totient * (a + b)) ^ 2
+SquaredTotient.strip {a b q K e R : ℕ} (cop : a.Coprime b) (hK : K ∣ b ^ e) (div : b * q + a ∣ K * R) : b * q + a ∣ R
+SquaredTotient.least_of_checks
+  (smooth :
+    ∀ (m : ℕ),
+      0 < m →
+        m < SquaredTotient.M → (∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ 500000) → ¬SquaredTotient.Hit SquaredTotient.N m)
+  (large :
+    ∀ (t q : ℕ),
+      0 < t →
+        t ≤ 498556 →
+          Nat.Prime q → 500000 < q → ¬q ∣ t → t * q < SquaredTotient.M → ¬SquaredTotient.Hit SquaredTotient.N (t * q)) :
+  IsLeast {m | 0 < m ∧ SquaredTotient.Hit SquaredTotient.N m} SquaredTotient.M
+SquaredTotient.refutes_bound (h : IsLeast {m | 0 < m ∧ SquaredTotient.Hit SquaredTotient.N m} SquaredTotient.M) :
+  ¬∀ (n : ℕ), 0 < n → n ≠ 33 → ∃ m, 0 < m ∧ m ≤ n ^ 2 ∧ SquaredTotient.Hit n m
+'SquaredTotient.totient_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredTotient.totient_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredTotient.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredTotient.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredTotient.strip' depends on axioms: [propext, Quot.sound]
+'SquaredTotient.least_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredTotient.refutes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

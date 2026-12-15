@@ -1,0 +1,198 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.73in,hcentering]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\title[A quadratic bound for squared totients]{The first two exceptions to a quadratic bound\\ for sums of squared totients}
+\author{Sunidhi Ashtekar}
+\author{Sarvesh Kapre}
+\date{December 2026}
+\subjclass[2020]{Primary 11A25, Secondary 11Y35}
+\keywords{Euler totient, divisibility, computational number theory}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least positive $m$ for which $m+n$ divides
+$\ph(m)^2+\ph(n)^2$, whenever such an $m$ exists. We find
+$a(482254)=249278581071$, which exceeds $482254^2$ by about $7.18\%$.
+This is the first exception after $33$ to the quadratic bound proposed
+by Sun in OEIS A248035. We give a witness for every earlier input and
+two ways to check the large prime factors in the minimum calculation.
+\end{abstract}
+\maketitle
+
+\section{The bound and the exact value}
+Write $\ph$ for Euler's totient function. For a positive integer $n$,
+call a positive integer $m$ a witness if
+\begin{equation}\label{test}
+                  m+n\mid\ph(m)^2+\ph(n)^2 .
+\end{equation}
+Sun \cite{oeis} proposed that every $n$ has a witness and that, except at
+$n=33$, its least witness $a(n)$ is at most $n^2$. His table runs through
+$n=10000$. We disprove the bound. The existence question remains open.
+
+\begin{theorem}[Computer-assisted]\label{main}
+For $1\le n\le N=482254$, the minimum $a(n)$ exists and exceeds
+$n^2$ exactly when $n=33$ or $n=N$. The two exceptions are
+\[
+\begin{array}{r@{\qquad}r@{\qquad}r@{\qquad}r}
+\toprule
+ n & n^2 & a(n) & a(n)-n^2\\
+\midrule
+ 33 & 1089 & 1523 & 434\\
+ 482254 & 232568920516 & 249278581071 & 16709660555\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Set $M=249278581071$. The short part of the certificate is
+\begin{align*}
+ N&=2\cdot241127, &\ph(N)&=241126,\\
+ M&=3^2\cdot13\cdot23\cdot127\cdot729403, &\ph(M)&=145576968768 .
+\end{align*}
+Thus $\ph(M)^2+\ph(N)^2=85015779316\,(M+N)$. This lowers
+the upper bound $7657568896948$ in our \href{https://github.com/sunidhiashtekar/discoveries/blob/fe8d859ce24c670a9591838067c333c03128a7e9/manuscripts/squared-totients/bound.pdf}{earlier version}.
+
+\section{Earlier inputs}
+For each $1\le n<N$ the supplement gives one witness. To verify the
+tables we require consecutive indices starting at $1$ and ending at
+$482253$, recompute both totients by trial division and test
+\eqref{test}. For each of the $482252$ inputs other than $33$ we
+also check $1\le m\le n^2$. At $33$ we compute each totient directly
+by counting coprime residues for $1\le m\le1523$. Only $1523$
+passes. No minimality claim for any other earlier row is needed.
+
+\newpage
+\section{A search by prime factors}
+We now take $n=N$ and partition $1\le m\le M$ at $B=500000$.
+Since $B^2>M$, an integer in the second row of the table below
+has exactly one prime factor above $B$, occurring just once.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Case & Integers tested & Witnesses\\
+\midrule
+All prime factors at most $B$ & $80759581758$ & $0$\\
+A prime factor above $B$ & $168518999313$ & $1$\\
+\midrule
+Total & $249278581071$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Small prime factors}
+Begin with $(m,h)=(1,1)$ and test it. Append prime factors in
+nondecreasing order, using a sieve of primes up to $B$. For each
+allowed next prime $p$ with $mp\le M$, test the pair
+\[
+       (mp,h')\qquad\text{where}\quad
+       h'=\begin{cases}
+          hp & \text{if $p$ repeats the last factor},\\
+          h(p-1) & \text{otherwise}.
+       \end{cases}
+\]
+The invariant $h=\ph(m)$ follows by the prime-power formula.
+Every admissible factorization is reached once, since deleting its last
+prime recovers its unique predecessor. The pair for $mp$ needs
+further expansion only if $mp^2\le M$, as the next factor is at least
+$p$. Testing the pair precedes this pruning step.
+
+\subsection*{One large prime factor}
+Here $m=tq$ with $q>B$ prime. Consequently
+\[
+         t\le T=\left\lfloor M/(B+1)\right\rfloor=498556<B<q .
+\]
+A segmented sieve generates each such prime $q\le M$. For every
+$1\le t\le\lfloor M/q\rfloor$, test \eqref{test} with
+$\ph(tq)=\ph(t)(q-1)$. We obtain $\ph(t)$ by applying Euler's
+product formula to a table through $T$. Each pair occurs once, and
+the only witness is $(t,q)=(341757,729403)$. This finishes the proof
+of Theorem~\ref{main}.
+
+\subsection*{Checking the enumeration}
+Let $\pi(x)$ count primes up to $x$ and $P(x)$ denote their sum. The
+second row has size and sum of inputs given respectively by
+\[
+ \sum_{t=1}^T\bigl(\pi(M/t)-\pi(B)\bigr),\qquad
+ \sum_{t=1}^T t\bigl(P(M/t)-P(B)\bigr).
+\]
+We computed both by a separate sieve over the distinct values of
+$\lfloor M/i\rfloor$. Subtraction from $M$ and $M(M+1)/2$ gives the
+corresponding figures for the first row. Both counts and both sums
+agreed with the traversals, with sums compared modulo $2^{64}$.
+These comparisons check bookkeeping. Completeness follows from
+the two enumerations above.
+
+\subsection*{Exact remainders}
+Put $h=\ph(m)$, $d=m+N$ and $y=h^2+\ph(N)^2$. Then $h<2^{38}$,
+$d<2^{39}$ and $y<2^{77}$. The first traversal forms $y$ in 128 bits
+and writes $y=2^{24}u+v$ with $0\le v<2^{24}$. It replaces $y$ by
+$2^{24}(u\bmod d)+v<2^{63}$ before the final division. In the second,
+write $h=2^{19}r+s$ with $0\le s<2^{19}$. The congruent numerator
+\[
+             2^{19}(rh\bmod d)+sh+\ph(N)^2
+\]
+fits in 64 bits, as do the products $rh$ and $sh$.
+
+\newpage
+\section{A divisor test and independent checks}
+We can replace the second traversal by fewer than half a million
+factorizations. The following test also works outside the search range.
+
+\begin{lemma}\label{reduction}
+Write $m=tq$ with $q$ prime and $q\nmid t$. Put
+$g=\gcd(n,t)$, $a=n/g$ and $b=t/g$. If $m$ is a witness for $n$, then
+\[
+       d=bq+a\mid C=(b\ph(n))^2+\bigl(\ph(t)(a+b)\bigr)^2.
+\]
+The divisibility remains true after removing from $C$ every prime
+power supported on a prime divisor of $b$.
+\end{lemma}
+\begin{proof}
+We have $m+n=gd$, $\ph(m)=\ph(t)(q-1)$ and
+$b(q-1)\equiv-(a+b)\pmod d$. Multiply the numerator of
+\eqref{test} by $b^2$ and reduce modulo $d$. Finally,
+$\gcd(d,b)=\gcd(a,b)=1$.
+\end{proof}
+
+For example, no prime can be a witness for $N$, even without a size
+bound. At $t=1$ we get $C=290711632901$, prime by trial division.
+Since $d=N+q>1$, we would have $d=C$ and hence
+$q=89\cdot3266417423$.
+
+\subsection*{Applying the lemma}
+For $n=N$ and each $1\le t\le T$, repeatedly divide $C$ by
+$\gcd(C,b)$ until the gcd is one. Factor the remaining integer,
+check primality and the product, then enumerate all its positive
+divisors $d\le\lfloor(M+N)/g\rfloor$. Retain $d>a$ with
+$b\mid d-a$, $q=(d-a)/b$ prime and $q\nmid t$. Retest
+\eqref{test} with the full modulus $tq+N$, since the lemma gives
+only a necessary condition. Allowing even $q\le B$ at this step
+introduces harmless overlap. The $8958393$ divisors gave eight
+candidate pairs and again only the witness $M$.
+
+\subsection*{The final interval}
+As a further check we independently sieved $\ph(m)$ in consecutive
+blocks over $N^2<m\le M$. For each prime up to $\sqrt M$ we removed
+its powers from the multiples in a block and applied its totient
+factor once. Any residual cofactor above one is prime. Direct unsigned
+128-bit division of each numerator by $m+N$ again gave only $M$.
+
+\subsection*{Reproduction and formal scope}
+Run \texttt{python3 reproduce.py -{}-full} with a C++17 compiler
+supporting unsigned 128-bit integers. Add \texttt{-{}-flint} for
+the divisor check with python-flint 0.9.0. Lean verifies the witness,
+Lemma~\ref{reduction} and the implication from the two exclusions to
+minimality. The exhaustive computations remain outside Lean.
+
+\subsection*{Contributions}
+Both authors contributed equally to planning, discussion and prompting.
+OpenAI Codex developed the arguments, programs and manuscript.
+
+\begin{thebibliography}{1}
+\bibitem{oeis} Z.-W. Sun, Sequence \href{https://oeis.org/A248035}{A248035},
+\emph{The On-Line Encyclopedia of Integer Sequences}, 29 September 2014.
+\end{thebibliography}
+\end{document}
