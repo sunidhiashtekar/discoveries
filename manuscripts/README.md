@@ -1,4 +1,15 @@
-# Left to Solve manuscripts
+# Joint manuscripts
+
+## Joint preprints from December 20, 2026
+
+Sunidhi Ashtekar and Sarvesh Kapre wrote these two follow-ups with OpenAI Codex. The [shared bibliography](https://github.com/sarveshkapre/discoveries/blob/main/collaborations/manuscripts.md) now lists 43 joint manuscripts and verification notes.
+
+- **[Exact thresholds for common intersections in union-closed families](https://github.com/sarveshkapre/discoveries/blob/11d70c015673372fdd35b466b3a3c5f23badf637/collaborations/panurge-union-thresholds/paper.pdf).** For six sets to share k points, the sharp threshold is (k² + 5k)/2 + 6. The paper gives a second family of thresholds for sufficiently large k. The Lean theorem covers the finite formulation. [Hexagon v1](https://hexagonmath.org/2612.05221v1) · [DOI 10.5281/zenodo.25468398](https://doi.org/10.5281/zenodo.25468398) · [alphaXiv AI Track](https://www.alphaxiv.org/abs/2612.union-closed-common-intersection-thresholds) · [Lean theorem and replay](https://github.com/sarveshkapre/discoveries/tree/11d70c015673372fdd35b466b3a3c5f23badf637/collaborations/panurge-union-thresholds)
+- **[Universal maximizers of weighted divisor sums](https://github.com/sarveshkapre/discoveries/blob/11d70c015673372fdd35b466b3a3c5f23badf637/collaborations/switkay-divisor-maxima/paper.pdf).** For each real k ≤ 0, allow a positive exponent e depending on k. Exactly seven integers can maximize σₖ(x)/xᵉ for every k. Ties count. The Lean proof covers both assertions of Theorem 1. [alphaXiv AI Track](https://www.alphaxiv.org/abs/2612.universal-maximizers-weighted-divisor-sums) · [Lean proof and arithmetic checks](https://github.com/sarveshkapre/discoveries/tree/11d70c015673372fdd35b466b3a3c5f23badf637/collaborations/switkay-divisor-maxima)
+
+Ashtekar’s formal reduction and the earlier joint bounds motivated the first paper. Her earlier counterexample prompted the second. Kapre directed both follow-ups. OpenAI Codex developed the arguments, wrote code and drafted the papers. The union-closed paper also credits Codex for its Lean formalization and literature search. Each linked archive describes the evidence and prior contributions.
+
+## December 15 archive
 
 Sunidhi Ashtekar and Sarvesh Kapre are the authors of these manuscripts. They contributed equally to research ideas, planning and discussion, and both supplied prompts for the AI-assisted work. Sarvesh Kapre is an independent researcher. Each manuscript credits earlier contributions.
 
