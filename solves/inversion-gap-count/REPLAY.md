@@ -6,7 +6,8 @@ avoiding `021`, `100`, and `101`. At length zero each class contains the
 empty sequence. This proves Conjecture 2(1) of Callan, Jelínek, and Mansour.
 [Original problem](https://doi.org/10.37236/11603)
 
-- [Manuscript draft](class-110.pdf) and [LaTeX source](class-110.tex)
+- [Hexagon preprint, v1](https://hexagonmath.org/2612.01523v1) · [Palomar registration, v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000044&version=1)
+- [Earlier manuscript draft](class-110.pdf) and [LaTeX source](class-110.tex)
 - [Exact conjecture and solution](Class110Solution.lean)
 - [Independent statement for Comparator](Challenge.lean)
 - [Detailed proof notes](class-110-proof.md)

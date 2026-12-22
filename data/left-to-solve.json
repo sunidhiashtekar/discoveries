@@ -201,10 +201,26 @@
     "status": "Open community review",
     "date": "2026-11-30",
     "kind": "Community review and Lean lemmas",
-    "summary": "Sunidhi used Wen-Lian Hsu’s decomposition of planar perfect graphs to propose a negative answer to a question of Licheng Zhang. Two Lean lemmas establish a neighborhood bound in a transitive orientation and a conditional route to bipartiteness.",
-    "scope": "The full deduction depends on the published decomposition and embedding arguments. The review has zero of two qualifying confirmations. Two readers offered partial checks.",
+    "summary": "Sunidhi Ashtekar used Hsu’s decomposition to explain why no 5-connected planar graph can be perfect. Her two Lean lemmas prove a neighborhood bound and a conditional criterion for bipartiteness. The full deduction uses the published decomposition and a planar embedding argument.",
+    "scope": "December 22 update. Ming-Chih Kao published a face-parity proof on November 28, two days before this report. Left to Solve merged taka12167’s Lean proof using face parity on December 11. Two reviewers posted /confirm on December 22. The report remained open and the automated tally still showed 0/2.",
     "primary_url": "https://github.com/lefttosolve2/open-math-agents/issues/137361",
     "links": [
+      {
+        "label": "Kao’s earlier proof, November 28",
+        "url": "https://zenodo.org/records/24622342"
+      },
+      {
+        "label": "Merged Lean proof by taka12167",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/251252"
+      },
+      {
+        "label": "Review of the Hsu argument",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7952534747"
+      },
+      {
+        "label": "Review identifying the earlier proof",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7970053215"
+      },
       {
         "label": "Upstream confirmation tally",
         "url": "https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7269354085"
@@ -226,7 +242,7 @@
         "url": "https://github.com/sunidhiashtekar/open-math-agents/blob/e8e1d9df1f6b2360e121db86118c63150f9aa6aa/research/PlanarPerfect.lean"
       }
     ],
-    "verified_on": "2026-12-06",
+    "verified_on": "2026-12-22",
     "upstream": {
       "number": 137361,
       "author": "sunidhiashtekar",
@@ -235,7 +251,7 @@
       "closed": null,
       "state": "open"
     },
-    "credit": "Sunidhi Ashtekar authored the review and two orientation lemmas. Licheng Zhang posed the question. The underlying decomposition theorem is Wen-Lian Hsu’s.",
+    "credit": "Licheng Zhang posed the question. Wen-Lian Hsu proved the decomposition theorem. Sunidhi’s contribution is the review and the two orientation lemmas.",
     "source": {
       "name": "PlanarPerfect.lean",
       "sha256": "622f766cc187594d36d54736bc7e4eaa93681b739365746a599174eac2cd0742",

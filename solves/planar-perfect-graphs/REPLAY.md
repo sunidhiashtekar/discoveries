@@ -2,17 +2,21 @@
 
 Open community review · 2026-11-30
 
-Sunidhi used Wen-Lian Hsu’s decomposition of planar perfect graphs to propose a negative answer to a question of Licheng Zhang. Two Lean lemmas establish a neighborhood bound in a transitive orientation and a conditional route to bipartiteness.
+Sunidhi Ashtekar used Hsu’s decomposition to explain why no 5-connected planar graph can be perfect. Her two Lean lemmas prove a neighborhood bound and a conditional criterion for bipartiteness. The full deduction uses the published decomposition and a planar embedding argument.
 
-The full deduction depends on the published decomposition and embedding arguments. The review has zero of two qualifying confirmations. Two readers offered partial checks.
+December 22 update. Ming-Chih Kao published a face-parity proof on November 28, two days before this report. Left to Solve merged taka12167’s Lean proof using face parity on December 11. Two reviewers posted /confirm on December 22. The report remained open and the automated tally still showed 0/2.
 
 ## Source and attribution
 
-Sunidhi Ashtekar authored the review and two orientation lemmas. Licheng Zhang posed the question. The underlying decomposition theorem is Wen-Lian Hsu’s.
+Licheng Zhang posed the question. Wen-Lian Hsu proved the decomposition theorem. Sunidhi’s contribution is the review and the two orientation lemmas.
 
 The author’s public companion file is reproduced here at her request. Its publication at the pinned commit is linked below. Repository terms and original notices remain with their respective authors.
 
 - [Upstream submission](https://github.com/lefttosolve2/open-math-agents/issues/137361)
+- [Kao’s earlier proof, November 28](https://zenodo.org/records/24622342)
+- [Merged Lean proof by taka12167](https://github.com/lefttosolve2/open-math-agents/pull/251252)
+- [Review of the Hsu argument](https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7952534747)
+- [Review identifying the earlier proof](https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7970053215)
 - [Upstream confirmation tally](https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7269354085)
 - [Partial review of the deduction](https://github.com/lefttosolve2/open-math-agents/issues/137361#issuecomment-7311751817)
 - [Original question](https://mathoverflow.net/questions/475406)
