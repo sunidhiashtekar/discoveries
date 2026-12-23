@@ -8,7 +8,7 @@ Results and research contributions grouped by subject. Each record links to the 
 - [Rank bounds for triangle-free matrices](records/triangle-free-matrix-rank.md) · Open PR
 - [A genus bound for Johnson graphs](records/johnson-graph-clique-gluing.md) · Open PR
 - [Second neighbors on the integer line](records/integer-line-neighbors.md) · Merged reduction
-- [A proposed obstruction to 5-connected planar perfect graphs](records/planar-perfect-graphs.md) · Open community review
+- [A proposed obstruction to 5-connected planar perfect graphs](records/planar-perfect-graphs.md) · Review credited
 - [Nonbacktracking traces on covers of a six-cycle](records/graph-library-lemmas.md) · Locally checked
 
 ## Topology
